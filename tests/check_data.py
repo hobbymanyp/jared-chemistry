@@ -190,18 +190,95 @@ def check_images():
     return count
 
 
+LANGS = ["zh", "es", "fr", "ja", "ru"]
+CJK = {"zh", "ja"}
+
+
+def js_json(path, marker):
+    text = path.read_text(encoding="utf-8")
+    i = text.index(marker) + len(marker)
+    start = min(x for x in (text.find("{", i), text.find("[", i)) if x >= 0)
+    end = max(text.rfind("}"), text.rfind("]")) + 1
+    return json.loads(text[start:end])
+
+
+def check_translations(elements, bank):
+    """Every language must cover every key, element and quiz statement, and quiz clues must not leak names."""
+    en_text = (DATA.parent / "i18n" / "en.js").read_text(encoding="utf-8")
+    # The English file is JavaScript, not JSON: read its keys with a regex.
+    en_keys = dict(re.findall(r'"([a-zA-Z0-9.\-]+)":\s*"((?:[^"\\]|\\.)*)"', en_text.split("learnHtml")[0]))
+    by_num = {e["number"]: e for e in elements}
+    done = []
+    for lang in LANGS:
+        folder = DATA.parent / "i18n" / lang
+        if not folder.exists():
+            continue
+        try:
+            pack = js_json(folder / "ui.js", f"I18N.{lang} =")
+            el = {}
+            for part in ("el-1", "el-2", "el-3"):
+                el.update(js_json(folder / f"{part}.js", "el,"))
+            tbank = js_json(folder / "bank.js", "bank =")
+        except (OSError, ValueError) as err:
+            problem(f"{lang}: could not read translation files ({err})")
+            continue
+        ui = pack.get("ui", {})
+        for key, text in en_keys.items():
+            if key not in ui:
+                problem(f"{lang}: missing ui key {key}")
+                continue
+            want = set(re.findall(r"\{(\w+)\}", text))
+            got = set(re.findall(r"\{(\w+)\}", ui[key]))
+            if want != got:
+                problem(f"{lang}: ui key {key} placeholders {sorted(got)} should be {sorted(want)}")
+        if not pack.get("learnHtml"):
+            problem(f"{lang}: missing learnHtml")
+        if sorted(int(k) for k in el) != list(range(1, 119)):
+            problem(f"{lang}: element translations must cover 1-118")
+        clues = {}
+        for k, tr in el.items():
+            n = int(k)
+            if not isinstance(tr, list) or len(tr) != 8:
+                problem(f"{lang} #{n}: entry must be [name, summary, uses, funFact, famousFor, prize, discoverer, caption]")
+                continue
+            name, summary, uses, fun, clue, prize, who, caption = tr
+            for label, val in (("name", name), ("summary", summary), ("funFact", fun), ("famousFor", clue), ("caption", caption)):
+                if not val:
+                    problem(f"{lang} #{n}: empty {label}")
+            if uses is not None and not (isinstance(uses, list) and 2 <= len(uses) <= 3 and all(uses)):
+                problem(f"{lang} #{n}: uses must be null or 2-3 items")
+            if not clue or not name:
+                continue
+            leak = name in clue if lang in CJK else re.search(r"\b" + re.escape(name) + r"\b", clue, re.I)
+            if leak or re.search(r"\b" + re.escape(by_num[n]["symbol"]) + r"\b", clue):
+                problem(f"{lang} #{n}: famousFor gives away the answer: {clue}")
+            if clue in clues:
+                problem(f"{lang} #{n}: famousFor duplicates #{clues[clue]}")
+            clues[clue] = n
+            if prize is None and by_num[n]["prize"] not in pack.get("common", {}):
+                problem(f"{lang} #{n}: prize needs a translation (or a common entry)")
+        if len(tbank) != len(bank):
+            problem(f"{lang}: quiz bank has {len(tbank)} statements, English has {len(bank)}")
+        for i, pair in enumerate(tbank):
+            if not (isinstance(pair, list) and len(pair) == 2 and all(pair)):
+                problem(f"{lang}: bank #{i} must be [statement, explanation]")
+        done.append(lang)
+    return done
+
+
 def main():
     elements = load_elements()
     if elements:
         check_elements(elements)
     bank = check_bank()
     image_count = check_images()
+    langs = check_translations(elements, bank) if elements and bank else []
     if problems:
         print(f"{len(problems)} data problem(s):")
         for p in problems:
             print("  - " + p)
         sys.exit(1)
-    print(f"118 elements OK, {len(bank)} quiz statements OK, {image_count} images OK")
+    print(f"118 elements OK, {len(bank)} quiz statements OK, {image_count} images OK, languages OK: en {' '.join(langs)}")
 
 
 if __name__ == "__main__":
