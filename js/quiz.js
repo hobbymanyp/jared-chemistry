@@ -80,15 +80,84 @@
     return trueFalse("bank", el, item.statement, item.answer, item.explain);
   }
 
+  /* ---------- Scientist (middle school) questions ---------- */
+  function protonsChoice(el, elements, rng) {
+    var right = el.number, pool = [];
+    for (var d = -6; d <= 6; d++) if (d && right + d >= 1 && right + d <= 118) pool.push(right + d);
+    var massNum = Math.round(parseFloat(String(el.mass).replace(/[\[\]]/g, "")));
+    var wrong = [];
+    if (massNum !== right && massNum <= 300) wrong.push(massNum); // the classic mix-up: mass instead of protons
+    shuffle(pool, rng).forEach(function (n) { if (wrong.length < 3 && wrong.indexOf(n) < 0) wrong.push(n); });
+    return choiceQuestion("protons", el, "How many protons are in one atom of " + el.name + "?",
+      String(right), wrong.map(String),
+      el.name + "’s atomic number is " + right + ", so every " + el.name.toLowerCase() + " atom has " + right +
+      " protons. The atomic number always equals the number of protons.", rng);
+  }
+
+  var STATE_WORDS = { solid: "Solid", liquid: "Liquid", gas: "Gas" };
+  function stateChoice(el, elements, rng) {
+    var st = window.Learn.state(el.number), options = ["Solid", "Liquid", "Gas"];
+    var q = { type: "choice", kind: "state", prompt: "At room temperature, is " + el.name + " a solid, a liquid or a gas?",
+      options: options, answerIndex: options.indexOf(STATE_WORDS[st]),
+      explain: el.name + " is a " + st + " at room temperature. Only 11 elements are gases and just 2 (mercury and bromine) are liquids.",
+      element: el.number };
+    return q;
+  }
+
+  var METAL_WORDS = { metal: "Metal", nonmetal: "Nonmetal", metalloid: "Metalloid" };
+  function metalChoice(el, elements, rng) {
+    var mt = window.Learn.metalType(el), options = ["Metal", "Nonmetal", "Metalloid"];
+    var why = { metal: "Metals are usually shiny, bendy and great at carrying electricity and heat.",
+      nonmetal: "Nonmetals are often gases or dull, brittle solids that don’t carry electricity well.",
+      metalloid: "Metalloids are in-between: a bit like metals, a bit like nonmetals. They sit along the ‘staircase’ in the table." }[mt];
+    return { type: "choice", kind: "metal", prompt: "Is " + el.name + " a metal, a nonmetal or a metalloid?",
+      options: options, answerIndex: options.indexOf(METAL_WORDS[mt]),
+      explain: el.name + " is a " + mt + ". " + why, element: el.number };
+  }
+
+  function positionChoice(el, elements, rng) {
+    var near = elements.filter(function (e) {
+      return e !== el && e.group && (e.period === el.period || e.group === el.group);
+    });
+    var wrong = shuffle(near, rng).slice(0, 3).map(function (e) { return e.name; });
+    return choiceQuestion("position", el, "Which element sits in period " + el.period + ", group " + el.group + "?",
+      el.name, wrong, "Rows are periods and columns are groups. " + el.name + " is in row (period) " + el.period +
+      " and column (group) " + el.group + ". Elements in the same group act alike.", rng);
+  }
+
   function byNumber(elements, n) {
     for (var i = 0; i < elements.length; i++) if (elements[i].number === n) return elements[i];
     return null;
   }
 
-  var ROUND_PATTERN = ["bank", "symbol", "famous", "bank", "discoverer", "bank", "symbol", "famous", "bank", "discoverer"];
+  var PATTERNS = {
+    explorer: ["bank", "symbol", "famous", "bank", "discoverer", "bank", "symbol", "famous", "bank", "discoverer"],
+    scientist: ["protons", "state", "metal", "position", "discoverer", "protons", "state", "metal", "position", "bank"]
+  };
 
-  function makeRound(elements, bank, rng, size) {
+  /* Picks an element for a school question, balancing the answers so "solid" or "metal" isn't always right. */
+  function schoolPick(kind, pool, rng) {
+    if (kind === "state") {
+      pool = pool.filter(function (e) { return window.Learn.state(e.number) !== "unknown"; });
+      var st = pick(["solid", "liquid", "gas", "gas"], rng);
+      var some = pool.filter(function (e) { return window.Learn.state(e.number) === st; });
+      return pick(some.length ? some : pool, rng);
+    }
+    if (kind === "metal") {
+      pool = pool.filter(function (e) { return window.Learn.metalType(e) !== "unknown"; });
+      var mt = pick(["metal", "nonmetal", "metalloid"], rng);
+      var these = pool.filter(function (e) { return window.Learn.metalType(e) === mt; });
+      return pick(these.length ? these : pool, rng);
+    }
+    if (kind === "position") pool = pool.filter(function (e) { return e.group && e.number <= 86; });
+    return pick(pool, rng);
+  }
+
+  var SCHOOL = { protons: protonsChoice, state: stateChoice, metal: metalChoice, position: positionChoice };
+
+  function makeRound(elements, bank, rng, size, level) {
     size = size || 10;
+    var ROUND_PATTERN = PATTERNS[level] || PATTERNS.explorer;
     var used = {}, questions = [];
     var bankOrder = shuffle(bank, rng), b = 0;
     var discoverable = elements.filter(function (e) { return e.year !== "Ancient"; });
@@ -101,8 +170,9 @@
       }
       if (!q) {
         var pool = (kind === "discoverer" ? discoverable : elements).filter(function (e) { return !used[e.number]; });
-        var el = pick(pool, rng);
-        q = kind === "symbol" ? symbolTF(el, elements, rng)
+        var el = SCHOOL[kind] ? schoolPick(kind, pool, rng) : pick(pool, rng);
+        q = SCHOOL[kind] ? SCHOOL[kind](el, elements, rng)
+          : kind === "symbol" ? symbolTF(el, elements, rng)
           : kind === "discoverer" ? discovererChoice(el, elements, rng)
           : famousForChoice(el, elements, rng);
       }
@@ -159,6 +229,7 @@
   window.Quiz = {
     mulberry32: mulberry32, shuffle: shuffle,
     symbolTF: symbolTF, famousForChoice: famousForChoice, discovererChoice: discovererChoice, bankTF: bankTF,
+    protonsChoice: protonsChoice, stateChoice: stateChoice, metalChoice: metalChoice, positionChoice: positionChoice,
     makeRound: makeRound, popQuestion: popQuestion, check: check,
     createSession: createSession, answer: answer, next: next, shouldPop: shouldPop
   };

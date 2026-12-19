@@ -54,3 +54,45 @@ test("learn: color modes cover every element", function () {
     });
   });
 });
+
+function sciRound(seed) { return Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(seed), 10, "scientist"); }
+
+test("scientist level: well-formed rounds", function () {
+  for (var seed = 1; seed <= 30; seed++) {
+    var qs = sciRound(seed);
+    assertEqual(qs.length, 10, "seed " + seed);
+    qs.forEach(function (q) {
+      var uniq = q.options.filter(function (o, i) { return q.options.indexOf(o) === i; });
+      assertEqual(uniq.length, q.options.length, "distinct options: " + q.options);
+      assert(q.options.length >= 2 && q.options.length <= 4, "2-4 options");
+      assert(q.answerIndex >= 0 && q.answerIndex < q.options.length, "answer among options");
+      assert(q.prompt && q.explain, "prompt and explain");
+    });
+  }
+});
+test("scientist level: uses school questions, never about unknowns", function () {
+  var kinds = {};
+  for (var seed = 1; seed <= 20; seed++) {
+    sciRound(seed).forEach(function (q) {
+      kinds[q.kind] = true;
+      var el = ELEMENTS[q.element - 1];
+      if (q.kind === "state") assert(Learn.state(el.number) !== "unknown", "state of " + el.symbol);
+      if (q.kind === "metal") assert(Learn.metalType(el) !== "unknown", "metal type of " + el.symbol);
+      if (q.kind === "protons") assertEqual(q.options[q.answerIndex], String(el.number));
+    });
+  }
+  ["protons", "state", "metal", "position"].forEach(function (k) { assert(kinds[k], "has " + k + " questions"); });
+});
+test("position question names the right element", function () {
+  var rng = Quiz.mulberry32(3);
+  for (var i = 0; i < 20; i++) {
+    var q = Quiz.positionChoice(ELEMENTS[Math.floor(rng() * 86)], ELEMENTS, rng);
+    var right = ELEMENTS.filter(function (e) { return e.name === q.options[q.answerIndex]; })[0];
+    assert(q.prompt.indexOf("period " + right.period) >= 0 && q.prompt.indexOf("group " + right.group) >= 0, q.prompt);
+  }
+});
+test("explorer level is the default and unchanged", function () {
+  var a = Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(9), 10);
+  var b = Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(9), 10, "explorer");
+  assertEqual(JSON.stringify(a), JSON.stringify(b));
+});
