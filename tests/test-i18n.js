@@ -28,5 +28,5 @@ test("i18n: localized bank keeps answers", function () {
 });
 test("i18n: every supported language is listed once", function () {
   var codes = i18n.LANGS.map(function (l) { return l.code; });
-  assertEqual(codes, ["en", "zh", "es", "fr", "ja", "ru"]);
+  assertEqual(codes, ["en", "zh", "es", "fr"]);
 });

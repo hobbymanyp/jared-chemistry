@@ -190,8 +190,8 @@ def check_images():
     return count
 
 
-LANGS = ["zh", "es", "fr", "ja", "ru"]
-CJK = {"zh", "ja"}
+LANGS = ["zh", "es", "fr"]
+CJK = {"zh"}
 
 
 def js_json(path, marker):

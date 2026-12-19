@@ -436,8 +436,5 @@ dialog::backdrop { background: rgba(10, 14, 40, 0.6); }
 .lang select:focus { border-color: var(--flame); outline: none; }
 html[lang="zh-Hans"] { --display: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --body: "Atkinson Hyperlegible", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-html[lang="ja"] { --display: "Bricolage Grotesque", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
-  --body: "Atkinson Hyperlegible", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif; }
-html[lang="ru"] { --display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-html[lang="zh-Hans"] .t-name, html[lang="ja"] .t-name { letter-spacing: 0; }
+html[lang="zh-Hans"] .t-name { letter-spacing: 0; }
 @media (max-width: 719px) { .lang { flex: 1 1 100%; } .lang select { width: 100%; } }

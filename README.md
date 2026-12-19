@@ -72,6 +72,25 @@ Prefer clicking? On github.com open the repo, go to **Settings → Pages**, pick
 
 No GitHub? Drag the whole folder onto <https://app.netlify.com/drop> to get a link instantly.
 
+## Languages
+
+The site speaks **English, 中文 (Chinese, Simplified), Español and Français**. Pick one from the 🌐 menu in the header. The choice is remembered, and a link can open a language directly: `…/jared-chemistry/?lang=zh` (or `es`, `fr`). On a first visit, the site follows the browser's language when it's one of these.
+
+Everything is translated: buttons, the Learn guide, quiz questions, element names, every element's story, the 121 true/false statements and the picture captions. Discoverers' personal names are left in their original spelling. Each language loads only when it's picked, so the English page stays fast.
+
+Where things live:
+
+| File | What it holds |
+|---|---|
+| `js/i18n/en.js` | English interface text and the Learn guide (the reference every language copies) |
+| `js/i18n/<code>/ui.js` | That language's interface text, Learn guide, and translations of repeated phrases (`common`) |
+| `js/i18n/<code>/el-1.js`, `el-2.js`, `el-3.js` | Elements 1–40, 41–80, 81–118: `[name, about, uses, fun fact, quiz clue, prize, discoverer, picture caption]`. `null` means "use the shared phrase or the original". |
+| `js/i18n/<code>/bank.js` | The true/false statements, in the same order as `js/data/quiz-bank.js` |
+
+To fix a translation, edit the line, run `bash scripts/test.sh`, then commit and push. The tests check that every language covers every key, element and statement, that `{placeholders}` match, and that no quiz clue gives away the element's name in that language.
+
+To add a language (Japanese or Russian were planned and skipped for now), copy `js/i18n/fr/` to a new folder such as `js/i18n/ja/`, translate it, add the code to `LANGS` in `js/i18n.js` and `tests/check_data.py`, and add it to the language list test in `tests/test-i18n.js`.
+
 ## For students and teachers (grades 4–8)
 
 - **📘 Learn:** a short guide covering what an element is, how to read a tile, what's inside an atom, rows (periods) and columns (groups), metals and nonmetals, solids, liquids and gases, a word list, and "Try this" scavenger-hunt challenges.

@@ -6,9 +6,7 @@
     { code: "en", label: "English" },
     { code: "zh", label: "中文（简体）" },
     { code: "es", label: "Español" },
-    { code: "fr", label: "Français" },
-    { code: "ja", label: "日本語" },
-    { code: "ru", label: "Русский" }
+    { code: "fr", label: "Français" }
   ];
   var FILES = ["ui", "el-1", "el-2", "el-3", "bank"];
   var lang = "en";
