@@ -1,0 +1,56 @@
+function bySym(s) { return ELEMENTS.filter(function (e) { return e.symbol === s; })[0]; }
+
+test("learn: electron shells for regular and irregular elements", function () {
+  var expect = { Fe: [2, 8, 14, 2], Cu: [2, 8, 18, 1], Cr: [2, 8, 13, 1], Pd: [2, 8, 18, 18], Au: [2, 8, 18, 32, 18, 1],
+    U: [2, 8, 18, 32, 21, 9, 2], Lr: [2, 8, 18, 32, 32, 8, 3], Og: [2, 8, 18, 32, 32, 18, 8], H: [1], Na: [2, 8, 1], Lu: [2, 8, 18, 32, 9, 2] };
+  Object.keys(expect).forEach(function (s) { assertEqual(Learn.shells(bySym(s).number), expect[s], s); });
+});
+test("learn: shells always add up to the atomic number", function () {
+  for (var n = 1; n <= 118; n++) {
+    var sum = Learn.shells(n).reduce(function (a, b) { return a + b; }, 0);
+    assertEqual(sum, n, "element " + n);
+  }
+});
+test("learn: protons, neutrons, electrons", function () {
+  assertEqual(Learn.particles(bySym("C")), { protons: 6, neutrons: 6, electrons: 6 });
+  assertEqual(Learn.particles(bySym("Cl")), { protons: 17, neutrons: 18, electrons: 17 });
+  assertEqual(Learn.particles(bySym("Og")), { protons: 118, neutrons: 176, electrons: 118 });
+  assertEqual(Learn.particles(bySym("H")), { protons: 1, neutrons: 0, electrons: 1 });
+});
+test("learn: state at room temperature", function () {
+  ["Br", "Hg"].forEach(function (s) { assertEqual(Learn.state(bySym(s).number), "liquid", s); });
+  ["H", "He", "N", "O", "F", "Ne", "Cl", "Ar", "Kr", "Xe", "Rn"].forEach(function (s) { assertEqual(Learn.state(bySym(s).number), "gas", s); });
+  assertEqual(Learn.state(26), "solid");
+  assertEqual(Learn.state(118), "unknown");
+  var gases = ELEMENTS.filter(function (e) { return Learn.state(e.number) === "gas"; }).length;
+  assertEqual(gases, 11);
+});
+test("learn: metal types", function () {
+  assertEqual(Learn.metalType(bySym("Na")), "metal");
+  assertEqual(Learn.metalType(bySym("Si")), "metalloid");
+  assertEqual(Learn.metalType(bySym("O")), "nonmetal");
+  assertEqual(Learn.metalType(bySym("Og")), "unknown");
+});
+test("learn: discovery years and time machine", function () {
+  assertEqual(Learn.year({ year: "Ancient" }), -Infinity);
+  assertEqual(Learn.year({ year: "c. 1250" }), 1250);
+  assertEqual(Learn.year({ year: "1898" }), 1898);
+  var known = Learn.knownBy(ELEMENTS, 1800);
+  assert(known.indexOf(26) >= 0 && known.indexOf(8) >= 0, "iron and oxygen known by 1800");
+  assert(known.indexOf(2) < 0, "helium not known in 1800");
+  assertEqual(Learn.knownBy(ELEMENTS, 2026).length, 118);
+});
+test("learn: shell diagram draws one dot per electron", function () {
+  var svg = Learn.bohrSvg(11, "Na", "#FF9E9E");
+  assertEqual((svg.match(/class="e"/g) || []).length, 11);
+  assert(svg.indexOf("<svg") === 0, "is an svg");
+});
+test("learn: color modes cover every element", function () {
+  Learn.COLOR_MODES.forEach(function (mode) {
+    ELEMENTS.forEach(function (e) {
+      var c = Learn.colorFor(mode.key, e);
+      assert(/^#[0-9A-F]{6}$/i.test(c.color), mode.key + " color for " + e.symbol);
+      assert(c.key, mode.key + " key for " + e.symbol);
+    });
+  });
+});
