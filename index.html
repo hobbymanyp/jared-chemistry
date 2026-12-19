@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A fun, interactive periodic table: all 118 elements with fun facts, who discovered them, what they do, and a quiz.">
+  <meta name="theme-color" content="#17215C">
+  <title>Element Party: the periodic table with stories</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFE38A'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%2317215C'>Ep</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#ptable">Skip to the table</a>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Element Party</h1>
+      <p class="tagline" id="tagline">118 elements, 118 weird stories. Hover over one to hear its secret.</p>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span class="visually-hidden">Search elements by name, symbol or number</span>
+        <input id="search" type="search" placeholder="Search: gold, Au, 79" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="surprise" class="btn ghost" type="button">🎲 Surprise me</button>
+      <button id="quizBtn" class="btn primary" type="button">Quiz me</button>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Fun filters">
+    <span class="filters-label">Find elements that…</span>
+    <div id="tagChips" class="chips"></div>
+  </nav>
+
+  <div class="viewbar">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="table" aria-pressed="true">Table</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="popToggle">
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>Pop quizzes</span>
+    </label>
+    <p id="status" class="status" aria-live="polite"></p>
+  </div>
+
+  <main>
+    <div class="table-scroller" id="tableScroller">
+      <div class="ptable" id="ptable">
+        <section class="spotlight" id="spotlight" aria-live="polite" aria-label="Spotlight"></section>
+      </div>
+    </div>
+    <p class="swipe-hint" id="swipeHint">Swipe sideways to see all 118 →</p>
+    <div id="list" class="list" hidden></div>
+    <p id="empty" class="empty" hidden></p>
+    <div class="legend" id="legend" aria-label="Element families"></div>
+  </main>
+
+  <footer class="foot">
+    <p>Atomic weights follow IUPAC standard values. Bracketed numbers like [294] are the mass of the longest-lived form of a radioactive element. Spot a mistake? Fix it in <code>js/data/</code> and the whole site updates.</p>
+  </footer>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="dName">
+    <div class="drawer-inner">
+      <div class="drawer-head" id="dHead">
+        <div class="d-card">
+          <span class="d-num" id="dNum"></span>
+          <span class="d-sym" id="dSym"></span>
+          <span class="d-mass" id="dMass"></span>
+        </div>
+        <div class="d-titles">
+          <h2 id="dName"></h2>
+          <p class="d-cat" id="dCat"></p>
+        </div>
+        <div class="d-nav">
+          <button type="button" class="icon-btn" id="dPrev" aria-label="Previous element">‹</button>
+          <button type="button" class="icon-btn" id="dNext" aria-label="Next element">›</button>
+          <button type="button" class="icon-btn" id="dClose" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <section class="d-fun">
+          <h3><span id="dEmoji" aria-hidden="true"></span> Fun fact</h3>
+          <p id="dFun"></p>
+        </section>
+        <section>
+          <h3>About</h3>
+          <p id="dAbout"></p>
+        </section>
+        <section>
+          <h3>What it does and where we use it</h3>
+          <ul id="dUses" class="d-uses"></ul>
+          <div id="dTags" class="chips small"></div>
+        </section>
+        <section>
+          <h3>Discovery</h3>
+          <dl class="d-facts">
+            <dt>Discovered by</dt><dd id="dWho"></dd>
+            <dt>When</dt><dd id="dWhen"></dd>
+            <dt>Prize</dt><dd id="dPrize"></dd>
+          </dl>
+        </section>
+        <p class="d-keys">Tip: use ← and → to flip through the elements.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="quiz" class="quiz" aria-labelledby="qTitle">
+    <div class="quiz-head">
+      <h2 id="qTitle">Quiz time</h2>
+      <span class="q-streak" id="qStreak" aria-live="polite"></span>
+      <button type="button" class="icon-btn" id="qClose" aria-label="Close quiz">✕</button>
+    </div>
+    <div class="q-progress" aria-hidden="true"><span id="qBar"></span></div>
+    <div id="qPlay">
+      <p class="q-count" id="qCount"></p>
+      <p class="q-prompt" id="qPrompt"></p>
+      <div class="q-options" id="qOptions"></div>
+      <div class="q-feedback" id="qFeedback" aria-live="polite" hidden></div>
+      <div class="q-actions">
+        <button type="button" class="btn primary" id="qNext" hidden>Next question</button>
+      </div>
+    </div>
+    <div id="qEnd" class="q-end" hidden>
+      <p class="q-score" id="qScore"></p>
+      <p id="qVerdict"></p>
+      <p class="q-best" id="qBest"></p>
+      <div class="q-actions">
+        <button type="button" class="btn primary" id="qAgain">Play again</button>
+        <button type="button" class="btn ghost" id="qDone">Back to the table</button>
+      </div>
+    </div>
+  </dialog>
+
+  <aside id="pop" class="pop" hidden aria-labelledby="popTitle" aria-live="polite">
+    <div class="pop-head">
+      <h2 id="popTitle">Pop quiz!</h2>
+      <button type="button" class="icon-btn" id="popClose" aria-label="Dismiss pop quiz">✕</button>
+    </div>
+    <p class="q-prompt" id="popPrompt"></p>
+    <div class="q-options" id="popOptions"></div>
+    <div class="q-feedback" id="popFeedback" hidden></div>
+    <button type="button" class="linkish" id="popOff">Turn off pop quizzes</button>
+  </aside>
+
+  <div id="burst" class="burst" aria-hidden="true"></div>
+
+  <script src="js/data/elements-1.js"></script>
+  <script src="js/data/elements-2.js"></script>
+  <script src="js/data/elements-3.js"></script>
+  <script src="js/data/quiz-bank.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
