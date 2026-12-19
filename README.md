@@ -1,0 +1,130 @@
+# Element Party
+
+A fun, interactive periodic table for curious kids (and grown-ups). All 118 elements, each with:
+
+- its atomic number, symbol, name and atomic weight
+- who discovered it, when, and what prize (if any) they won
+- what it is, what it does and where we use it
+- a funny fact that pops up when you hover (or tap on a phone)
+
+Plus a 10-question quiz, surprise "pop quizzes" while you explore, fun filters ("goes boom", "helps things fly", "in your food"…), search, and a list view for phones.
+
+It's a plain static website: HTML, CSS and JavaScript with no build step and nothing to install.
+
+## Run it on your computer
+
+Either double-click `index.html`, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Try it on your phone (before publishing)
+
+Put the phone and the laptop on the same Wi-Fi, then on the laptop run:
+
+```bash
+python3 -m http.server 8000 --bind 0.0.0.0
+ipconfig getifaddr en0          # prints the laptop's address, e.g. 192.168.1.23
+```
+
+Open `http://192.168.1.23:8000` (your address) in the phone's browser.
+
+## How it works on phones and laptops
+
+One site adapts to the screen:
+
+| Screen | What you get |
+|---|---|
+| Laptop (1100px and wider) | The full table fits the screen. Hovering a tile shows its fun fact in the spotlight in the table's empty top area. Clicking opens the details on the right. |
+| Tablet (720–1099px) | Same idea with smaller tiles. |
+| Phone (under 720px) | Finger-sized tiles in a table you swipe sideways. Tapping a tile opens a bottom sheet with the fun fact first. The **List** button shows every element as an easy scrolling list. |
+
+## Test it
+
+```bash
+bash scripts/test.sh          # data checks (Python) + logic tests (headless Chrome)
+bash scripts/screenshot.sh    # laptop/tablet/phone screenshots into screenshots/
+```
+
+`scripts/test.sh` checks that all 118 elements have every field, that quiz clues don't give away the answer, that well-known values (H 1.008, Fe 55.845, Au 196.97…) are right, and that the grid, search and quiz logic work. GitHub runs the same tests on every push (`.github/workflows/test.yml`).
+
+Note: headless Chrome won't make windows narrower than about 500px, so the "phone" screenshot is wider than a real phone. Use the Wi-Fi method above to see the real thing.
+
+## Publish it (one time) with GitHub Pages
+
+Free, HTTPS, and works on any phone or laptop browser. These steps make the site public.
+
+```bash
+# 1. Create a public GitHub repo from this folder and push it
+gh repo create jared-chemistry --public --source . --push
+
+# 2. Turn on GitHub Pages, serving the main branch's root folder
+gh api -X POST "repos/$(gh api user -q .login)/jared-chemistry/pages" \
+  -f "source[branch]=main" -f "source[path]=/"
+```
+
+After about a minute the site is live at `https://<your-github-username>.github.io/jared-chemistry/`.
+Check progress with `gh api "repos/$(gh api user -q .login)/jared-chemistry/pages/builds/latest" -q .status` (`built` means done).
+
+Prefer clicking? On github.com open the repo, go to **Settings → Pages**, pick **Deploy from a branch → main → / (root)**, and save.
+
+No GitHub? Drag the whole folder onto <https://app.netlify.com/drop> to get a link instantly.
+
+## Update it later
+
+1. Edit the content:
+   - Element facts: `js/data/elements-1.js` (1–40), `elements-2.js` (41–80), `elements-3.js` (81–118)
+   - Quiz true/false statements: `js/data/quiz-bank.js`
+   - Look and feel: `css/styles.css`; behavior: `js/app.js`
+2. Check it: `bash scripts/test.sh` (and open `index.html` to look).
+3. Publish it:
+   ```bash
+   git add -A
+   git commit -m "Add a better fun fact for boron"
+   git push
+   ```
+4. GitHub Pages redeploys in about a minute. If you still see the old version, hard-refresh (Cmd+Shift+R on a Mac, Ctrl+Shift+R on Windows, or pull down to refresh on a phone). GitHub caches files for up to 10 minutes.
+
+## The data, field by field
+
+Each element in `js/data/elements-*.js` looks like this. The files must stay valid JSON inside the `concat([...])` wrapper: double quotes, no trailing commas.
+
+| Field | Meaning |
+|---|---|
+| `number`, `symbol`, `name` | Atomic number, symbol, name |
+| `mass` | Atomic weight as text, e.g. `"55.845"`. For radioactive elements, the mass of the longest-lived form in brackets, e.g. `"[294]"` |
+| `category` | Family: `alkali-metal`, `alkaline-earth`, `transition-metal`, `post-transition`, `metalloid`, `nonmetal`, `halogen`, `noble-gas`, `lanthanide`, `actinide`, `unknown` |
+| `period`, `group` | Row and column (`group` is `null` for elements 58–71 and 90–103) |
+| `discoverer`, `year` | Who found it and when (`"Ancient"` if nobody knows) |
+| `prize` | Any real prize connected to the discovery. Say so honestly when there wasn't one |
+| `summary` | What the element is (max 300 characters) |
+| `uses` | 2–3 short "what it does / where we use it" lines |
+| `funFact` | The funny fact shown on hover (max 240 characters) |
+| `famousFor` | A quiz clue that must NOT contain the element's name or symbol, and must be unique |
+| `emoji` | One emoji |
+| `tags` | Fun filters: `food`, `body`, `boom`, `flight`, `tech`, `medicine`, `glow`, `money` |
+
+Quiz statements in `js/data/quiz-bank.js` look like:
+
+```json
+{"statement": "Gallium can melt in your hand.", "answer": true,
+ "explain": "It melts at about 30 °C, which is cooler than your body.", "element": 31}
+```
+
+Keep roughly half of them false, and make false ones clearly false.
+
+## Project layout
+
+```
+index.html               page structure
+css/styles.css           all styling (design tokens at the top)
+js/data/                 element facts and quiz statements
+js/table.js              grid layout, search, filters, safe storage
+js/quiz.js               quiz questions, scoring, pop-quiz timing
+js/app.js                connects everything to the page
+tests/                   data checks + browser logic tests
+scripts/                 test.sh, screenshot.sh
+docs/superpowers/plans/  the build plan and its five review passes
+```

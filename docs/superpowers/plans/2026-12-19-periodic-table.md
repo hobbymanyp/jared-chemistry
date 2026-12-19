@@ -164,9 +164,9 @@ Text is left-aligned everywhere. Only tile contents are centered.
 - Produces: `scripts/test.sh` runs `python3 tests/check_data.py`, then `"$CHROME" --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom file://…/tests/index.html`, and greps for `ALL TESTS PASSED`. `$CHROME` defaults to `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`, then `google-chrome` on Linux.
 - Produces: `.github/workflows/test.yml` runs `bash scripts/test.sh` on every push and pull request (ubuntu-latest has Chrome and Python), so a broken data edit is caught before anyone notices on the live site.
 
-- [ ] Step 1: Write the runner with one sanity test (`1 + 1 === 2`).
-- [ ] Step 2: Run `bash scripts/test.sh`. Expected: `ALL TESTS PASSED (1)`.
-- [ ] Step 3: Commit `chore: scaffold project and test harness`.
+- [x] Step 1: Write the runner with one sanity test (`1 + 1 === 2`).
+- [x] Step 2: Run `bash scripts/test.sh`. Expected: `ALL TESTS PASSED (1)`.
+- [x] Step 3: Commit `chore: scaffold project and test harness`.
 
 ### Task 2: Element data (118 records)
 
@@ -175,12 +175,12 @@ Text is left-aligned everywhere. Only tile contents are centered.
 **Interfaces:**
 - Produces: `window.ELEMENTS`, an array of 118 records matching the schema, built with `window.ELEMENTS = (window.ELEMENTS || []).concat([...]);` in each file.
 
-- [ ] Step 1: Write data checks: exactly 118 records; numbers 1–118 each once; unique symbols; every field present and non-empty; `category` in the allowed set; `period` 1–7; `group` 1–18 or null; `uses` has 2–3 items; `famousFor` contains neither name nor symbol (whole word) and is unique; length limits from the schema hold; `tags` only uses allowed keys; `group` is null exactly for 58–71 and 90–103.
+- [x] Step 1: Write data checks: exactly 118 records; numbers 1–118 each once; unique symbols; every field present and non-empty; `category` in the allowed set; `period` 1–7; `group` 1–18 or null; `uses` has 2–3 items; `famousFor` contains neither name nor symbol (whole word) and is unique; length limits from the schema hold; `tags` only uses allowed keys; `group` is null exactly for 58–71 and 90–103.
   Spot checks against reference values: mass H `1.008`, C `12.011`, Fe `55.845`, Au `196.97`, U `238.03`, Og `[294]`; year F `1886`, Ra `1898`, Ar `1894`, Nh `2004`; category He `noble-gas`, Si `metalloid`, Cl `halogen`. Every tag has at least 3 elements (e.g. `boom` includes N, K, Pu, U; `flight` includes Ti, Al, Ni, Re; `food` includes Na, K, Ca, Fe).
-- [ ] Step 2: Run `python3 tests/check_data.py`. Expected: FAIL (files missing).
-- [ ] Step 3: Write records 1–40, then 41–80, then 81–118.
-- [ ] Step 4: Run the checks. Expected: `118 elements OK`.
-- [ ] Step 5: Commit `feat: add data for all 118 elements`.
+- [x] Step 2: Run `python3 tests/check_data.py`. Expected: FAIL (files missing).
+- [x] Step 3: Write records 1–40, then 41–80, then 81–118.
+- [x] Step 4: Run the checks. Expected: `118 elements OK`.
+- [x] Step 5: Commit `feat: add data for all 118 elements`.
 
 ### Task 3: Table helpers (`js/table.js`)
 
@@ -192,11 +192,11 @@ Text is left-aligned everywhere. Only tile contents are centered.
 - Produces: `PT.store.get(key, fallback) -> any` and `PT.store.set(key, value)`: JSON in localStorage under the prefix `elementParty.`; never throws.
 - Search rules: trim and lowercase the query; empty → all; all digits → that number if 1–118, else `[]`; otherwise match the symbol exactly, or the name contains the query.
 
-- [ ] Step 1: Tests: H → (1,1); He → (18,1); La → (3,9); Lu → (17,9); Ac → (3,10); Og → (18,7); Fe → (8,4). Search "fe" includes 26; `"  fe "` includes 26; "26" → [26]; "200" → []; "!!" → []; "" → all 118. `filterByTag(…, "boom")` includes 7. `store survives throwing storage`: with `localStorage.getItem` replaced by a throwing function, `PT.store.get("x", 5)` returns 5 and `set` doesn't throw.
-- [ ] Step 2: Run tests. Expected: FAIL (`PT` undefined).
-- [ ] Step 3: Implement.
-- [ ] Step 4: Run tests. Expected: PASS.
-- [ ] Step 5: Commit `feat: add grid placement and search helpers`.
+- [x] Step 1: Tests: H → (1,1); He → (18,1); La → (3,9); Lu → (17,9); Ac → (3,10); Og → (18,7); Fe → (8,4). Search "fe" includes 26; `"  fe "` includes 26; "26" → [26]; "200" → []; "!!" → []; "" → all 118. `filterByTag(…, "boom")` includes 7. `store survives throwing storage`: with `localStorage.getItem` replaced by a throwing function, `PT.store.get("x", 5)` returns 5 and `set` doesn't throw.
+- [x] Step 2: Run tests. Expected: FAIL (`PT` undefined).
+- [x] Step 3: Implement.
+- [x] Step 4: Run tests. Expected: PASS.
+- [x] Step 5: Commit `feat: add grid placement and search helpers`.
 
 ### Task 4: Quiz engine (`js/quiz.js`)
 
@@ -210,39 +210,39 @@ Text is left-aligned everywhere. Only tile contents are centered.
 - Produces: `Quiz.shouldPop({enabled, viewedSinceLast, drawerOpen, quizOpen, popOpen}) -> boolean`: true only when enabled, `viewedSinceLast >= 5` and nothing else is open.
 - Generators: `symbolTF` (true or a swapped symbol), `famousForChoice` (one clue, four element names), `discovererChoice` (four element names, one discoverer; distractors must have a different discoverer string), `bankTF` (from the bank). A round mixes about 4 bank, 2 symbol, 2 famous-for and 2 discoverer questions, shuffled.
 
-- [ ] Step 1: Tests: a seeded round has 10 questions; every `choice` question has 4 distinct options and the answer among them; every `truefalse` has options `["True","False"]`; `check` returns true only for `answerIndex`; same seed gives same round; `answer twice counts once` (score is 1 after two correct answers to the same question); the streak resets on a wrong answer; `next` returns false after question 10; `shouldPop` is false when `drawerOpen` or `quizOpen` or `popOpen` is true, and when `viewedSinceLast` is 4; `popQuestion(79, …)` mentions gold or Au.
-- [ ] Step 2: Run. Expected: FAIL.
-- [ ] Step 3: Implement.
-- [ ] Step 4: Run. Expected: PASS.
-- [ ] Step 5: Write `js/data/quiz-bank.js` (at least 40 statements, 40–60% false) and add bank checks to `check_data.py`: `answer` is boolean, `explain` non-empty, `element` is 1–118, no duplicate statements. False statements must be clearly false (a common myth or a swapped fact), never "technically sort of true".
-- [ ] Step 6: Commit `feat: add quiz engine and question bank`.
+- [x] Step 1: Tests: a seeded round has 10 questions; every `choice` question has 4 distinct options and the answer among them; every `truefalse` has options `["True","False"]`; `check` returns true only for `answerIndex`; same seed gives same round; `answer twice counts once` (score is 1 after two correct answers to the same question); the streak resets on a wrong answer; `next` returns false after question 10; `shouldPop` is false when `drawerOpen` or `quizOpen` or `popOpen` is true, and when `viewedSinceLast` is 4; `popQuestion(79, …)` mentions gold or Au.
+- [x] Step 2: Run. Expected: FAIL.
+- [x] Step 3: Implement.
+- [x] Step 4: Run. Expected: PASS.
+- [x] Step 5: Write `js/data/quiz-bank.js` (at least 40 statements, 40–60% false) and add bank checks to `check_data.py`: `answer` is boolean, `explain` non-empty, `element` is 1–118, no duplicate statements. False statements must be clearly false (a common myth or a swapped fact), never "technically sort of true".
+- [x] Step 6: Commit `feat: add quiz engine and question bank`.
 
 ### Task 5: Page, styles and interaction
 
 **Files:** `index.html`, `css/styles.css`, `js/app.js`
 
-- [ ] Step 1: Render tiles into the CSS grid from `gridPosition`; each tile is a `<button>` showing number, symbol, name and mass.
-- [ ] Step 2: Hovering or focusing a tile shows its fun fact in the spotlight inside the table's empty area (rows 1–3, columns 3–12).
-- [ ] Step 3: Clicking opens the detail drawer. Order: big symbol card (number, symbol, name, mass, category), "Fun fact" first, then "About", "What it does and where we use it" (the `uses` list plus tag chips), then "Discovery" (who, when, prize). It has ‹ › buttons and ←/→ keys to move to the previous/next element, and closes with ✕, Esc or a backdrop click.
-- [ ] Step 4: Category legend highlights a category when clicked (click again to clear); the search box dims non-matches as you type. No match shows: "No element matches “xyz”. Try a name like gold or a symbol like Au." "🎲 Surprise me" opens a random element.
-- [ ] Step 5: Quiz dialog: progress ("Question 3 of 10"), streak counter, question, big tappable options. After answering, all options lock, the right one turns green with ✓, a wrong pick turns pink with ✗, and the explanation plus a "See this element" link appears. A "Next question" button follows, and the final screen shows the score, the best score (localStorage) and "Play again". A 10/10 round triggers the one emoji burst.
-- [ ] Step 5a: Fun filter chips from `PT.TAGS` highlight matching elements.
-- [ ] Step 5b: Pop quiz: when the toggle is on and someone has opened 5 different elements since the last pop quiz, a small card slides in with `Quiz.popQuestion` about one of them. It can be answered or dismissed.
-- [ ] Step 5c: List view toggle (Table / List), remembered in localStorage.
-- [ ] Step 6: Screenshot at 1440×900 (laptop), 1024×768 (tablet) and 390×844 (phone) with `bash scripts/screenshot.sh`. Check: no tile text overflows; the spotlight text fits; the phone table scrolls and tiles are ≥ 44px; the drawer becomes a bottom sheet on the phone; the quiz options are full-width on the phone. Fix and re-shoot until clean.
-- [ ] Step 7: Commit `feat: interactive periodic table page`.
+- [x] Step 1: Render tiles into the CSS grid from `gridPosition`; each tile is a `<button>` showing number, symbol, name and mass.
+- [x] Step 2: Hovering or focusing a tile shows its fun fact in the spotlight inside the table's empty area (rows 1–3, columns 3–12).
+- [x] Step 3: Clicking opens the detail drawer. Order: big symbol card (number, symbol, name, mass, category), "Fun fact" first, then "About", "What it does and where we use it" (the `uses` list plus tag chips), then "Discovery" (who, when, prize). It has ‹ › buttons and ←/→ keys to move to the previous/next element, and closes with ✕, Esc or a backdrop click.
+- [x] Step 4: Category legend highlights a category when clicked (click again to clear); the search box dims non-matches as you type. No match shows: "No element matches “xyz”. Try a name like gold or a symbol like Au." "🎲 Surprise me" opens a random element.
+- [x] Step 5: Quiz dialog: progress ("Question 3 of 10"), streak counter, question, big tappable options. After answering, all options lock, the right one turns green with ✓, a wrong pick turns pink with ✗, and the explanation plus a "See this element" link appears. A "Next question" button follows, and the final screen shows the score, the best score (localStorage) and "Play again". A 10/10 round triggers the one emoji burst.
+- [x] Step 5a: Fun filter chips from `PT.TAGS` highlight matching elements.
+- [x] Step 5b: Pop quiz: when the toggle is on and someone has opened 5 different elements since the last pop quiz, a small card slides in with `Quiz.popQuestion` about one of them. It can be answered or dismissed.
+- [x] Step 5c: List view toggle (Table / List), remembered in localStorage.
+- [x] Step 6: Screenshot at 1440×900 (laptop), 1024×768 (tablet) and 390×844 (phone) with `bash scripts/screenshot.sh`. Check: no tile text overflows; the spotlight text fits; the phone table scrolls and tiles are ≥ 44px; the drawer becomes a bottom sheet on the phone; the quiz options are full-width on the phone. Fix and re-shoot until clean.
+- [x] Step 7: Commit `feat: interactive periodic table page`.
 
 ### Task 6: README with publish and update steps
 
-- [ ] Step 1: Write the README sections:
+- [x] Step 1: Write the README sections:
   - **Run it:** double-click `index.html`, or `python3 -m http.server 8000` and open `http://localhost:8000`.
   - **Try it on your phone:** `python3 -m http.server 8000 --bind 0.0.0.0`, find the laptop's IP with `ipconfig getifaddr en0`, and open `http://<that-ip>:8000` on a phone on the same Wi-Fi.
   - **Test it:** `bash scripts/test.sh`.
   - **Publish (one time), GitHub Pages:** `gh repo create jared-chemistry --public --source . --push`, then `gh api -X POST repos/<owner>/jared-chemistry/pages -f "source[branch]=main" -f "source[path]=/"`. The site goes live at `https://<owner>.github.io/jared-chemistry/` in about a minute. It's free, has HTTPS, and works on any phone or laptop browser. Alternative: drag the folder onto Netlify Drop.
   - **Update later:** edit a record in `js/data/…` (or add a quiz statement), run `bash scripts/test.sh`, `git commit`, `git push`. Pages redeploys in about a minute; CI re-runs the tests. If the old version still shows, hard-refresh (Cmd+Shift+R, or pull to refresh on a phone), because GitHub Pages caches files for up to 10 minutes.
   - **How the data is organized:** the field meanings from the Data Schema, so anyone can add a fun fact.
-- [ ] Step 2: Commit `docs: add README with publish and update steps`.
-- [ ] Step 3: Publishing makes the site public, so ask the user before running the `gh repo create` / Pages commands.
+- [x] Step 2: Commit `docs: add README with publish and update steps`.
+- [x] Step 3: Publishing makes the site public, so ask the user before running the `gh repo create` / Pages commands.
 
 ---
 
@@ -285,3 +285,17 @@ Each pass re-read the whole plan through one lens and changed the plan in place.
 - Proportion: the plan stays decisions-only. No function bodies, only signatures, values and tests.
 
 **Result:** v1 → v5. The plan now covers all requirements R1–R12 (plus R6a), pins its facts to sources, has a deliberate design, works on touch and narrow screens, and defines how to ship and maintain the site.
+
+---
+
+## Execution Notes (2026-12-19)
+
+All six tasks are done and committed. Final check: `bash scripts/test.sh` reports 118 elements OK, 53 quiz statements OK, and 18 of 18 logic tests passing.
+
+Where the build differed from the plan, and why:
+- **Prize wording.** For discoveries with no prize, the data says "No Nobel. That prize didn't exist until 1901." (or "No Nobel for this one" for later discoveries) instead of a flat "no prize". Some discoverers received lesser honors we didn't want to deny by accident, and "no Nobel" is always checkable.
+- **`Question.kind`.** Questions carry a `kind` field (`bank`, `symbol`, `famous`, `discoverer`) so tests can check a round's mix.
+- **`scripts/test.sh`** runs both suites even if the first fails, so one failure can't hide another.
+- **Phone screenshots.** Headless Chrome won't make windows narrower than about 500px, so the true 390px phone check renders the page inside a 390px iframe. Verified: no horizontal page overflow; the table scrolls sideways inside its own container.
+- **Phone header.** The first phone screenshot showed the fun-filter chips pushing the table halfway down the screen. On phones the chips are now one sideways-scrolling row.
+- **Interaction checks run in headless Chrome:** the drawer opens on laptop and phone; the quiz ignores a double answer; the "goes boom" filter finds 15 elements; a search with no results shows the help message; a pop quiz appears after 5 viewed elements, can be answered, and "Turn off pop quizzes" persists; List view shows 118 rows, or 14 with "In your food".
