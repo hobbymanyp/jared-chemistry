@@ -1,0 +1,1543 @@
+{
+ "1": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Space Shuttle main engine",
+    "caption": "Liquid hydrogen fueled the Space Shuttle’s main engines"
+   }
+  ],
+  "people": [
+   "Henry Cavendish"
+  ]
+ },
+ "2": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Balloon",
+    "caption": "Helium makes party balloons float"
+   }
+  ],
+  "people": [
+   "Pierre Janssen",
+   "Norman Lockyer",
+   "William Ramsay"
+  ]
+ },
+ "3": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lithium-ion battery",
+    "caption": "Lithium-ion batteries power phones, laptops and electric cars"
+   }
+  ],
+  "people": [
+   "Johan August Arfwedson"
+  ]
+ },
+ "4": {
+  "photo": null,
+  "things": [
+   {
+    "article": "James Webb Space Telescope",
+    "caption": "The James Webb Space Telescope’s mirrors are gold-coated beryllium"
+   }
+  ],
+  "people": [
+   "Louis Nicolas Vauquelin"
+  ]
+ },
+ "5": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Borax",
+    "caption": "Borax, a boron mineral, is the secret ingredient in slime"
+   }
+  ],
+  "people": [
+   "Humphry Davy",
+   "Joseph Louis Gay-Lussac",
+   "Louis Jacques Thénard"
+  ]
+ },
+ "6": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Brilliant (diamond cut)",
+    "caption": "A sparkling diamond is pure carbon"
+   },
+   {
+    "article": "Pencil",
+    "caption": "Pencil ‘lead’ is graphite, another form of carbon"
+   }
+  ],
+  "people": []
+ },
+ "7": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Liquid nitrogen",
+    "caption": "Liquid nitrogen is cold enough to freeze things in a flash"
+   }
+  ],
+  "people": [
+   "Daniel Rutherford"
+  ]
+ },
+ "8": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Oxygen therapy",
+    "caption": "Hospital oxygen helps patients breathe"
+   },
+   {
+    "article": "Rocket",
+    "caption": "Rockets burn their fuel with liquid oxygen"
+   }
+  ],
+  "people": [
+   "Carl Wilhelm Scheele",
+   "Joseph Priestley"
+  ]
+ },
+ "9": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Toothpaste",
+    "caption": "Fluoride toothpaste protects your teeth"
+   }
+  ],
+  "people": [
+   "Henri Moissan"
+  ]
+ },
+ "10": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Neon sign",
+    "caption": "Classic glowing neon signs"
+   }
+  ],
+  "people": [
+   "William Ramsay",
+   "Morris Travers"
+  ]
+ },
+ "11": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Sodium chloride",
+    "caption": "Table salt is sodium chloride"
+   },
+   {
+    "article": "Salt",
+    "caption": "Table salt is sodium chloride"
+   }
+  ],
+  "people": [
+   "Humphry Davy"
+  ]
+ },
+ "12": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Leaf",
+    "caption": "Every green leaf has magnesium inside its chlorophyll"
+   }
+  ],
+  "people": [
+   "Humphry Davy"
+  ]
+ },
+ "13": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Beverage can",
+    "caption": "Soda cans are made of aluminum"
+   },
+   {
+    "article": "Aluminium foil",
+    "caption": "Kitchen foil is aluminum"
+   }
+  ],
+  "people": [
+   "Hans Christian Ørsted"
+  ]
+ },
+ "14": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Integrated circuit",
+    "caption": "Computer chips are made from silicon"
+   },
+   {
+    "article": "Wafer (electronics)",
+    "caption": "Silicon wafers become computer chips"
+   }
+  ],
+  "people": [
+   "Jöns Jacob Berzelius"
+  ]
+ },
+ "15": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Match",
+    "caption": "Match heads and striking strips use phosphorus"
+   }
+  ],
+  "people": [
+   "Hennig Brand"
+  ]
+ },
+ "16": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Kawah Ijen",
+    "caption": "Sulfur collects around volcanic vents like Kawah Ijen in Indonesia"
+   }
+  ],
+  "people": []
+ },
+ "17": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Swimming pool",
+    "caption": "Chlorine keeps swimming pools germ-free"
+   }
+  ],
+  "people": [
+   "Carl Wilhelm Scheele"
+  ]
+ },
+ "18": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Incandescent light bulb",
+    "caption": "Argon fills light bulbs so the filament doesn’t burn up"
+   }
+  ],
+  "people": [
+   "John William Strutt, 3rd Baron Rayleigh",
+   "William Ramsay"
+  ]
+ },
+ "19": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Banana",
+    "caption": "Bananas are rich in potassium"
+   }
+  ],
+  "people": [
+   "Humphry Davy"
+  ]
+ },
+ "20": {
+  "photo": null,
+  "things": [
+   {
+    "article": "White cliffs of Dover",
+    "caption": "The White Cliffs of Dover are chalk: calcium carbonate"
+   }
+  ],
+  "people": [
+   "Humphry Davy"
+  ]
+ },
+ "21": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Baseball bat",
+    "caption": "Light scandium-aluminum alloys make baseball bats and bike frames"
+   }
+  ],
+  "people": [
+   "Lars Fredrik Nilson"
+  ]
+ },
+ "22": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lockheed SR-71 Blackbird",
+    "caption": "The SR-71 Blackbird spy plane was built mostly of titanium"
+   }
+  ],
+  "people": [
+   "William Gregor"
+  ]
+ },
+ "23": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Wrench",
+    "caption": "Tough wrenches are made of chrome-vanadium steel"
+   }
+  ],
+  "people": [
+   "Andrés Manuel del Río",
+   "Nils Gabriel Sefström"
+  ]
+ },
+ "24": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Chrome plating",
+    "caption": "Shiny chrome plating"
+   }
+  ],
+  "people": [
+   "Louis Nicolas Vauquelin"
+  ]
+ },
+ "25": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lascaux",
+    "caption": "Prehistoric cave art like Lascaux used manganese black"
+   }
+  ],
+  "people": [
+   "Johan Gottlieb Gahn"
+  ]
+ },
+ "26": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Eiffel Tower",
+    "caption": "The Eiffel Tower is made of iron"
+   }
+  ],
+  "people": []
+ },
+ "27": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cobalt blue",
+    "caption": "Cobalt gives glass and paint a deep blue"
+   },
+   {
+    "article": "Cobalt glass",
+    "caption": "Cobalt glass gets its deep blue from cobalt"
+   }
+  ],
+  "people": [
+   "Georg Brandt"
+  ]
+ },
+ "28": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Nickel (United States coin)",
+    "caption": "A US nickel is 75% copper and 25% nickel"
+   }
+  ],
+  "people": [
+   "Axel Fredrik Cronstedt"
+  ]
+ },
+ "29": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Statue of Liberty",
+    "caption": "The Statue of Liberty’s green skin is copper"
+   }
+  ],
+  "people": []
+ },
+ "30": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Sunscreen",
+    "caption": "Zinc oxide sunscreen"
+   }
+  ],
+  "people": [
+   "Andreas Sigismund Marggraf"
+  ]
+ },
+ "31": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Light-emitting diode",
+    "caption": "Blue and white LEDs use gallium nitride"
+   }
+  ],
+  "people": [
+   "Paul-Émile Lecoq de Boisbaudran"
+  ]
+ },
+ "32": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Optical fiber",
+    "caption": "Fiber-optic cables use germanium-doped glass"
+   }
+  ],
+  "people": [
+   "Clemens Winkler"
+  ]
+ },
+ "33": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Orpiment",
+    "caption": "Orpiment, a bright arsenic mineral once used as paint"
+   }
+  ],
+  "people": [
+   "Albertus Magnus"
+  ]
+ },
+ "34": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Brazil nut",
+    "caption": "Brazil nuts are packed with selenium"
+   }
+  ],
+  "people": [
+   "Jöns Jacob Berzelius"
+  ]
+ },
+ "35": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Tyrian purple",
+    "caption": "Royal Tyrian purple dye is a bromine compound made from sea snails"
+   }
+  ],
+  "people": [
+   "Antoine Jérôme Balard"
+  ]
+ },
+ "36": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Metre",
+    "caption": "Krypton’s orange light once defined the length of a metre"
+   },
+   {
+    "article": "Window",
+    "caption": "Krypton gas insulates energy-saving windows"
+   }
+  ],
+  "people": [
+   "William Ramsay",
+   "Morris Travers"
+  ]
+ },
+ "37": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cell site",
+    "caption": "Rubidium atomic clocks help keep cell towers in sync"
+   },
+   {
+    "article": "GPS Block III",
+    "caption": "GPS satellites carry atomic clocks, some using rubidium"
+   }
+  ],
+  "people": [
+   "Robert Bunsen",
+   "Gustav Kirchhoff"
+  ]
+ },
+ "38": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Fireworks",
+    "caption": "Strontium turns fireworks red"
+   }
+  ],
+  "people": []
+ },
+ "39": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ytterby mine",
+    "caption": "The Ytterby mine in Sweden gave its name to four elements"
+   },
+   {
+    "article": "Ytterby",
+    "caption": "The village of Ytterby, Sweden"
+   }
+  ],
+  "people": [
+   "Johan Gadolin"
+  ]
+ },
+ "40": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cubic zirconia",
+    "caption": "Cubic zirconia, the sparkly fake diamond"
+   }
+  ],
+  "people": [
+   "Martin Heinrich Klaproth"
+  ]
+ },
+ "41": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Body jewelry",
+    "caption": "Niobium is used for allergy-friendly piercings and jewelry"
+   },
+   {
+    "article": "Apollo command and service module",
+    "caption": "The Apollo service module’s rocket nozzle used a niobium alloy"
+   }
+  ],
+  "people": [
+   "Charles Hatchett"
+  ]
+ },
+ "42": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Root nodule",
+    "caption": "Bean root nodules use molybdenum to pull nitrogen from the air"
+   },
+   {
+    "article": "Soybean",
+    "caption": "Bean plants like soybeans rely on a molybdenum enzyme to make their own fertilizer"
+   }
+  ],
+  "people": [
+   "Carl Wilhelm Scheele"
+  ]
+ },
+ "43": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Bone scintigraphy",
+    "caption": "Technetium tracers light up bones in medical scans"
+   }
+  ],
+  "people": [
+   "Carlo Perrier",
+   "Emilio Segrè"
+  ]
+ },
+ "44": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Hard disk drive",
+    "caption": "Hard drives store data in thin layers that include ruthenium"
+   }
+  ],
+  "people": [
+   "Karl Ernst Claus"
+  ]
+ },
+ "45": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Catalytic converter",
+    "caption": "Catalytic converters clean car exhaust with rhodium"
+   }
+  ],
+  "people": [
+   "William Hyde Wollaston"
+  ]
+ },
+ "46": {
+  "photo": null,
+  "things": [
+   {
+    "article": "2 Pallas",
+    "caption": "Named after the asteroid Pallas"
+   }
+  ],
+  "people": [
+   "William Hyde Wollaston"
+  ]
+ },
+ "47": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Olympic medal",
+    "caption": "Second place wins silver"
+   },
+   {
+    "article": "Silver coin",
+    "caption": "Silver coins"
+   }
+  ],
+  "people": []
+ },
+ "48": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cadmium pigments",
+    "caption": "Bright cadmium yellow and orange paints"
+   }
+  ],
+  "people": [
+   "Friedrich Stromeyer"
+  ]
+ },
+ "49": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Touchscreen",
+    "caption": "Touchscreens work thanks to see-through indium tin oxide"
+   }
+  ],
+  "people": [
+   "Ferdinand Reich",
+   "Hieronymous Theodor Richter"
+  ]
+ },
+ "50": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Tin can",
+    "caption": "‘Tin’ cans are steel with a thin tin coat"
+   }
+  ],
+  "people": []
+ },
+ "51": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Stibnite",
+    "caption": "Stibnite, the antimony mineral ancient Egyptians used as eyeliner"
+   }
+  ],
+  "people": []
+ },
+ "52": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cadmium telluride photovoltaics",
+    "caption": "Cadmium telluride solar panels"
+   }
+  ],
+  "people": [
+   "Franz-Joseph Müller von Reichenstein"
+  ]
+ },
+ "53": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Iodised salt",
+    "caption": "Iodized salt keeps your thyroid healthy"
+   }
+  ],
+  "people": []
+ },
+ "54": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ion thruster",
+    "caption": "Xenon ion engines glow blue as they push spacecraft"
+   },
+   {
+    "article": "Dawn (spacecraft)",
+    "caption": "NASA’s Dawn spacecraft flew on xenon ion engines"
+   }
+  ],
+  "people": [
+   "William Ramsay",
+   "Morris Travers"
+  ]
+ },
+ "55": {
+  "photo": null,
+  "things": [
+   {
+    "article": "NIST-F1",
+    "caption": "NIST-F1, a cesium fountain clock that helped keep official time"
+   }
+  ],
+  "people": [
+   "Robert Bunsen",
+   "Gustav Kirchhoff"
+  ]
+ },
+ "56": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Upper gastrointestinal series",
+    "caption": "A barium drink makes the stomach show up on X-rays"
+   },
+   {
+    "article": "Barium sulfate",
+    "caption": "Barium sulfate is the chalky stuff in a ‘barium meal’ for X-rays"
+   },
+   {
+    "article": "Radiography",
+    "caption": "Barium helps the gut show up on X-rays"
+   }
+  ],
+  "people": [
+   "Humphry Davy"
+  ]
+ },
+ "57": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Toyota Prius",
+    "caption": "Hybrid car batteries contain lanthanum"
+   }
+  ],
+  "people": [
+   "Carl Gustaf Mosander"
+  ]
+ },
+ "58": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ferrocerium",
+    "caption": "Ferrocerium fire starters throw sparks"
+   }
+  ],
+  "people": [
+   "Jöns Jacob Berzelius",
+   "Wilhelm Hisinger"
+  ]
+ },
+ "59": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Glassblowing",
+    "caption": "Glassblowers wear goggles made with praseodymium glass"
+   }
+  ],
+  "people": [
+   "Carl Auer von Welsbach"
+  ]
+ },
+ "60": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Neodymium magnet",
+    "caption": "Super-strong neodymium magnets"
+   }
+  ],
+  "people": [
+   "Carl Auer von Welsbach"
+  ]
+ },
+ "61": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Prometheus",
+    "caption": "Named after Prometheus, who stole fire from the gods"
+   }
+  ],
+  "people": [
+   "Jacob A. Marinsky",
+   "Lawrence E. Glendenin",
+   "Charles D. Coryell"
+  ]
+ },
+ "62": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Samarskite",
+    "caption": "Samarskite, the mineral samarium is named after"
+   }
+  ],
+  "people": [
+   "Paul-Émile Lecoq de Boisbaudran"
+  ]
+ },
+ "63": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Euro banknotes",
+    "caption": "Euro banknotes glow under UV light"
+   }
+  ],
+  "people": [
+   "Eugène-Anatole Demarçay"
+  ]
+ },
+ "64": {
+  "photo": null,
+  "things": [
+   {
+    "article": "MRI contrast agent",
+    "caption": "Gadolinium contrast dye sharpens MRI scans"
+   },
+   {
+    "article": "Control rod",
+    "caption": "Gadolinium control rods help keep nuclear reactors in check"
+   }
+  ],
+  "people": [
+   "Jean Charles Galissard de Marignac"
+  ]
+ },
+ "65": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Compact fluorescent lamp",
+    "caption": "Energy-saving bulbs get their green glow from terbium"
+   }
+  ],
+  "people": [
+   "Carl Gustaf Mosander"
+  ]
+ },
+ "66": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Wind turbine",
+    "caption": "Wind turbine magnets use dysprosium to stay strong when hot"
+   }
+  ],
+  "people": [
+   "Paul-Émile Lecoq de Boisbaudran"
+  ]
+ },
+ "67": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Kidney stone disease",
+    "caption": "Holmium lasers break up kidney stones"
+   }
+  ],
+  "people": [
+   "Jacques-Louis Soret",
+   "Marc Delafontaine",
+   "Per Teodor Cleve"
+  ]
+ },
+ "68": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Submarine communications cable",
+    "caption": "Undersea internet cables use erbium to boost their light"
+   },
+   {
+    "article": "Fiber-optic communication",
+    "caption": "Long-distance fiber-optic links use erbium to boost their light"
+   }
+  ],
+  "people": [
+   "Carl Gustaf Mosander"
+  ]
+ },
+ "69": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Thule",
+    "caption": "Named after Thule, the mythical far north"
+   }
+  ],
+  "people": [
+   "Per Teodor Cleve"
+  ]
+ },
+ "70": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ytterby",
+    "caption": "The village of Ytterby, Sweden, its namesake"
+   }
+  ],
+  "people": [
+   "Jean Charles Galissard de Marignac"
+  ]
+ },
+ "71": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Paris",
+    "caption": "Named after Lutetia, the Roman name for Paris"
+   }
+  ],
+  "people": [
+   "Georges Urbain"
+  ]
+ },
+ "72": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Copenhagen",
+    "caption": "Named after Hafnia, the Latin name for Copenhagen"
+   }
+  ],
+  "people": [
+   "Dirk Coster",
+   "George de Hevesy"
+  ]
+ },
+ "73": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Tantalum capacitor",
+    "caption": "Tiny tantalum capacitors inside electronics"
+   }
+  ],
+  "people": [
+   "Anders Gustaf Ekeberg"
+  ]
+ },
+ "74": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Drill bit",
+    "caption": "Tough drill bits are made of tungsten carbide"
+   }
+  ],
+  "people": [
+   "Juan José Elhuyar",
+   "Fausto Elhuyar"
+  ]
+ },
+ "75": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Jet engine",
+    "caption": "Jet engine turbine blades contain rhenium"
+   }
+  ],
+  "people": [
+   "Walter Noddack",
+   "Ida Noddack"
+  ]
+ },
+ "76": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Fountain pen",
+    "caption": "Fountain-pen nib tips use osmium alloys"
+   }
+  ],
+  "people": []
+ },
+ "77": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cretaceous–Paleogene boundary",
+    "caption": "This rock layer, rich in iridium, marks the asteroid that ended the dinosaurs"
+   }
+  ],
+  "people": []
+ },
+ "78": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Wedding ring",
+    "caption": "Platinum is popular for wedding rings"
+   }
+  ],
+  "people": [
+   "Antonio de Ulloa"
+  ]
+ },
+ "79": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Mask of Tutankhamun",
+    "caption": "Tutankhamun’s golden mask still shines after 3,300 years"
+   }
+  ],
+  "people": []
+ },
+ "80": {
+  "photo": "Mercury (element)",
+  "things": [
+   {
+    "article": "Mercury-in-glass thermometer",
+    "caption": "Old-fashioned mercury thermometers"
+   }
+  ],
+  "people": []
+ },
+ "81": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Crookes tube",
+    "caption": "Thallium’s discoverer, William Crookes, also invented this glowing tube"
+   }
+  ],
+  "people": [
+   "William Crookes"
+  ]
+ },
+ "82": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lead–acid battery",
+    "caption": "Car batteries are lead–acid batteries"
+   }
+  ],
+  "people": []
+ },
+ "83": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Fire sprinkler",
+    "caption": "Some fire sprinklers have bismuth-alloy plugs that melt in a fire"
+   }
+  ],
+  "people": [
+   "Claude François Geoffroy"
+  ]
+ },
+ "84": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lunokhod 1",
+    "caption": "Polonium heaters kept the Soviet Lunokhod Moon rovers warm"
+   }
+  ],
+  "people": [
+   "Marie Curie",
+   "Pierre Curie"
+  ]
+ },
+ "85": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Cyclotron",
+    "caption": "Astatine is made in cyclotrons"
+   }
+  ],
+  "people": [
+   "Dale R. Corson",
+   "Emilio Segrè"
+  ]
+ },
+ "86": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Basement",
+    "caption": "Radon can seep into basements from the ground"
+   }
+  ],
+  "people": [
+   "Friedrich Ernst Dorn"
+  ]
+ },
+ "87": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Musée Curie",
+    "caption": "Discovered at Marie Curie’s lab in Paris, now the Curie Museum"
+   },
+   {
+    "article": "Paris",
+    "caption": "Discovered in Paris by Marguerite Perey"
+   }
+  ],
+  "people": [
+   "Marguerite Perey"
+  ]
+ },
+ "88": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Radium Girls",
+    "caption": "Radium paint once made watch dials glow, harming the workers who painted them"
+   }
+  ],
+  "people": [
+   "Marie Curie",
+   "Pierre Curie"
+  ]
+ },
+ "89": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Radiation therapy",
+    "caption": "Actinium is being tested in cancer treatments"
+   }
+  ],
+  "people": [
+   "André-Louis Debierne"
+  ]
+ },
+ "90": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Thor",
+    "caption": "Named after Thor, the Norse god of thunder"
+   },
+   {
+    "article": "Gas lighting",
+    "caption": "Old gas lights glowed with thorium-coated mantles"
+   }
+  ],
+  "people": [
+   "Jöns Jacob Berzelius"
+  ]
+ },
+ "91": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Seabed",
+    "caption": "Protactinium helps scientists date ocean-floor mud"
+   }
+  ],
+  "people": [
+   "Kasimir Fajans",
+   "Otto Hahn",
+   "Lise Meitner"
+  ]
+ },
+ "92": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Nuclear power plant",
+    "caption": "Uranium fuels nuclear power plants"
+   }
+  ],
+  "people": [
+   "Martin Heinrich Klaproth"
+  ]
+ },
+ "93": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Neptune",
+    "caption": "Named after the planet Neptune"
+   }
+  ],
+  "people": [
+   "Edwin McMillan",
+   "Philip Abelson"
+  ]
+ },
+ "94": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Voyager program",
+    "caption": "The Voyager probes still run on plutonium power"
+   },
+   {
+    "article": "Voyager 1",
+    "caption": "Voyager 1 still runs on plutonium power"
+   }
+  ],
+  "people": [
+   "Glenn T. Seaborg",
+   "Edwin McMillan"
+  ]
+ },
+ "95": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Smoke detector",
+    "caption": "Most home smoke detectors hold a speck of americium"
+   }
+  ],
+  "people": [
+   "Glenn T. Seaborg",
+   "Albert Ghiorso"
+  ]
+ },
+ "96": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Alpha particle X-ray spectrometer",
+    "caption": "Mars rovers analyze rocks with a curium-powered instrument"
+   },
+   {
+    "article": "Sojourner (rover)",
+    "caption": "Mars rovers analyze rocks with a curium-powered instrument"
+   }
+  ],
+  "people": [
+   "Glenn T. Seaborg",
+   "Albert Ghiorso"
+  ]
+ },
+ "97": {
+  "photo": null,
+  "things": [
+   {
+    "article": "University of California, Berkeley",
+    "caption": "Named after Berkeley, California"
+   },
+   {
+    "article": "Berkeley, California",
+    "caption": "Named after Berkeley, California"
+   }
+  ],
+  "people": [
+   "Stanley Gerald Thompson",
+   "Albert Ghiorso",
+   "Glenn T. Seaborg"
+  ]
+ },
+ "98": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Golden Gate Bridge",
+    "caption": "Named after California"
+   }
+  ],
+  "people": [
+   "Stanley Gerald Thompson",
+   "Albert Ghiorso",
+   "Glenn T. Seaborg"
+  ]
+ },
+ "99": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ivy Mike",
+    "caption": "Found in the debris of the Ivy Mike hydrogen bomb test"
+   }
+  ],
+  "people": [
+   "Albert Ghiorso"
+  ]
+ },
+ "100": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Chicago Pile-1",
+    "caption": "Named after Enrico Fermi, who built the first nuclear reactor, Chicago Pile-1"
+   },
+   {
+    "article": "Enrico Fermi",
+    "caption": "Named after Enrico Fermi, who built the first nuclear reactor"
+   }
+  ],
+  "people": [
+   "Albert Ghiorso"
+  ]
+ },
+ "101": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Dmitri Mendeleev",
+    "caption": "Named after Dmitri Mendeleev, father of the periodic table"
+   }
+  ],
+  "people": [
+   "Albert Ghiorso",
+   "Glenn T. Seaborg"
+  ]
+ },
+ "102": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Alfred Nobel",
+    "caption": "Named after Alfred Nobel, founder of the Nobel Prizes"
+   }
+  ],
+  "people": [
+   "Georgy Flyorov"
+  ]
+ },
+ "103": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ernest Lawrence",
+    "caption": "Named after Ernest Lawrence, inventor of the cyclotron"
+   }
+  ],
+  "people": [
+   "Albert Ghiorso"
+  ]
+ },
+ "104": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Ernest Rutherford",
+    "caption": "Named after Ernest Rutherford, who discovered the atomic nucleus"
+   }
+  ],
+  "people": [
+   "Georgy Flyorov",
+   "Albert Ghiorso"
+  ]
+ },
+ "105": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "caption": "Made at the Joint Institute for Nuclear Research in Dubna, Russia"
+   },
+   {
+    "article": "Dubna",
+    "caption": "Named after Dubna, Russia"
+   }
+  ],
+  "people": [
+   "Georgy Flyorov",
+   "Albert Ghiorso"
+  ]
+ },
+ "106": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Glenn T. Seaborg",
+    "caption": "Named after Glenn Seaborg, who helped discover ten elements"
+   }
+  ],
+  "people": [
+   "Albert Ghiorso"
+  ]
+ },
+ "107": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Niels Bohr",
+    "caption": "Named after Niels Bohr, who explained electron shells"
+   }
+  ],
+  "people": [
+   "Peter Armbruster",
+   "Gottfried Münzenberg"
+  ]
+ },
+ "108": {
+  "photo": null,
+  "things": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "caption": "Made at the GSI lab in Hesse, Germany"
+   },
+   {
+    "article": "Hesse",
+    "caption": "Named after the German state of Hesse"
+   }
+  ],
+  "people": [
+   "Peter Armbruster",
+   "Gottfried Münzenberg"
+  ]
+ },
+ "109": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lise Meitner",
+    "caption": "Named after Lise Meitner, a pioneer of nuclear fission"
+   }
+  ],
+  "people": [
+   "Peter Armbruster",
+   "Gottfried Münzenberg"
+  ]
+ },
+ "110": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Darmstadt",
+    "caption": "Named after Darmstadt, Germany"
+   }
+  ],
+  "people": [
+   "Sigurd Hofmann"
+  ]
+ },
+ "111": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Wilhelm Röntgen",
+    "caption": "Named after Wilhelm Röntgen, who discovered X-rays"
+   }
+  ],
+  "people": [
+   "Sigurd Hofmann"
+  ]
+ },
+ "112": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Nicolaus Copernicus",
+    "caption": "Named after Nicolaus Copernicus, who put the Sun at the center"
+   }
+  ],
+  "people": [
+   "Sigurd Hofmann"
+  ]
+ },
+ "113": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Riken",
+    "caption": "Discovered at RIKEN in Japan"
+   },
+   {
+    "article": "Wako, Saitama",
+    "caption": "Discovered at RIKEN in Wako, Japan"
+   },
+   {
+    "article": "Mount Fuji",
+    "caption": "Nihonium is named after Japan (Nihon)"
+   }
+  ],
+  "people": [
+   "Kosuke Morita"
+  ]
+ },
+ "114": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Georgy Flyorov",
+    "caption": "Named after physicist Georgy Flyorov"
+   }
+  ],
+  "people": [
+   "Yuri Oganessian"
+  ]
+ },
+ "115": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Dubna",
+    "caption": "Made in Dubna, in the Moscow region"
+   }
+  ],
+  "people": [
+   "Yuri Oganessian"
+  ]
+ },
+ "116": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Lawrence Livermore National Laboratory",
+    "caption": "Named after Lawrence Livermore National Laboratory in California"
+   }
+  ],
+  "people": [
+   "Yuri Oganessian"
+  ]
+ },
+ "117": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Oak Ridge National Laboratory",
+    "caption": "Oak Ridge National Laboratory in Tennessee made the berkelium needed to create it"
+   }
+  ],
+  "people": [
+   "Yuri Oganessian"
+  ]
+ },
+ "118": {
+  "photo": null,
+  "things": [
+   {
+    "article": "Flerov Laboratory of Nuclear Reactions",
+    "caption": "Made at the Flerov Laboratory in Dubna, Russia"
+   },
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "caption": "Made at the Joint Institute for Nuclear Research in Dubna, Russia"
+   }
+  ],
+  "people": [
+   "Yuri Oganessian"
+  ]
+ }
+}

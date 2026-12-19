@@ -1,6 +1,6 @@
 # Element Images Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Show pictures in the element details: a photo of the element itself, a photo of something that contains or uses it, and a portrait of each discoverer.
 
@@ -37,17 +37,24 @@
 | `tests/check_data.py` | Validates `images.js` |
 
 ### Task 1: Picks and fetch script
-- [ ] Write `image-picks.json` for all 118 elements (things with fallbacks; people for every non-ancient element).
-- [ ] Write `fetch_images.py`: batch 50 titles per request, follow redirects, `pilicense=free`, skip SVG, request `iiurlwidth` 500 (photo/thing) and 250 (people), and strip HTML from the artist credit.
-- [ ] Run it and read the miss report.
-- [ ] Build a contact sheet (scratch HTML), screenshot it, and replace any wrong or odd pick. Re-run until clean.
-- [ ] Add `images.js` checks to `check_data.py`: keys within 1–118; every `src` on `https://upload.wikimedia.org/`; `credit`, `license` and `page` non-empty; captions ≤ 110 chars.
-- [ ] Commit `feat: fetch free element, use and discoverer images from Wikimedia`.
+- [x] Write `image-picks.json` for all 118 elements (things with fallbacks; people for every non-ancient element).
+- [x] Write `fetch_images.py`: batch 50 titles per request, follow redirects, `pilicense=free`, skip SVG, request `iiurlwidth` 500 (photo/thing) and 250 (people), and strip HTML from the artist credit.
+- [x] Run it and read the miss report.
+- [x] Build a contact sheet (scratch HTML), screenshot it, and replace any wrong or odd pick. Re-run until clean.
+- [x] Add `images.js` checks to `check_data.py`: keys within 1–118; every `src` on `https://upload.wikimedia.org/`; `credit`, `license` and `page` non-empty; captions ≤ 110 chars.
+- [x] Commit `feat: fetch free element, use and discoverer images from Wikimedia`.
 
 ### Task 2: Show the pictures
-- [ ] Drawer: element photo at the top of the body; the "thing" photo with its caption inside "What it does…"; discoverer portraits (round, with names) inside "Discovery"; a "Photo credits" line at the bottom.
-- [ ] Spotlight (≥ 1100px): the element photo as a third column when it has one.
-- [ ] `loading="lazy"`, `decoding="async"`, width/height attributes, alt text, and `onerror` hides the figure.
-- [ ] Screenshots at laptop and phone sizes; fix layout issues.
-- [ ] Update the README (where images come from, how to change a pick and re-run the script).
-- [ ] Commit, push, and verify the live site.
+- [x] Drawer: element photo at the top of the body; the "thing" photo with its caption inside "What it does…"; discoverer portraits (round, with names) inside "Discovery"; a "Photo credits" line at the bottom.
+- [x] Spotlight (≥ 1100px): the element photo as a third column when it has one.
+- [x] `loading="lazy"`, `decoding="async"`, width/height attributes, alt text, and `onerror` hides the figure.
+- [x] Screenshots at laptop and phone sizes; fix layout issues.
+- [x] Update the README (where images come from, how to change a pick and re-run the script).
+- [x] Commit, push, and verify the live site.
+
+## Execution Notes
+
+- Result: 95 element photos, 118 thing photos and 129 portraits (342 images), all checked by `tests/check_data.py`.
+- Contact-sheet review replaced 10 off-topic picks (a map of diamond mines, diagrams, a logo, a duplicate image) and removed 4 "portraits" that were really plaques, booklets or equipment drawings.
+- Wikipedia throttles bursts of requests, so the script works in batches of 20, honors `Retry-After`, and builds standard 500px/250px thumbnail addresses itself instead of asking the server to render them. The API's new `utm_` tracking parameters are stripped.
+- The user also asked for "Built by Jared Yue" on the first page. It's a sticker next to the title and also appears in the footer.

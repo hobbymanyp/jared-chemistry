@@ -72,6 +72,22 @@ Prefer clicking? On github.com open the repo, go to **Settings → Pages**, pick
 
 No GitHub? Drag the whole folder onto <https://app.netlify.com/drop> to get a link instantly.
 
+## Pictures
+
+Each element card can show three kinds of pictures, all freely licensed from Wikimedia Commons and credited at the bottom of the card:
+
+- a photo of the element itself (95 elements; most superheavy elements have never been seen)
+- a photo of something that contains or uses it, or, for lab-made elements, where it was made or who it's named after (all 118)
+- portraits of the people who discovered it (when a free portrait exists)
+
+The pictures are chosen in `scripts/image-picks.json` and turned into `js/data/images.js` by a script. To change a picture:
+
+1. Edit `scripts/image-picks.json`. `things` is an ordered list of Wikipedia articles plus captions (the first one with a free photo wins); `people` lists the discoverers' Wikipedia article titles; `photo` overrides the element's own article.
+2. Run `python3 scripts/fetch_images.py` (needs internet, takes a couple of minutes; it prints anything it couldn't find).
+3. Run `bash scripts/test.sh`, look at the cards, then commit and push.
+
+The images are loaded straight from `upload.wikimedia.org`, so they need an internet connection. Without one, the cards still work, just without pictures.
+
 ## Update it later
 
 1. Edit the content:

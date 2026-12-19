@@ -155,17 +155,53 @@ def check_bank():
     return bank
 
 
+def check_images():
+    path = DATA / "images.js"
+    if not path.exists():
+        problem("missing js/data/images.js (run scripts/fetch_images.py)")
+        return 0
+    text = path.read_text(encoding="utf-8")
+    images = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    count = 0
+
+    def check_img(where, img, extra=()):
+        nonlocal count
+        count += 1
+        if not str(img.get("src", "")).startswith("https://upload.wikimedia.org/"):
+            problem(f"{where}: image must come from upload.wikimedia.org")
+        if "utm_" in img.get("src", ""):
+            problem(f"{where}: image address still has tracking parameters")
+        for f in ("page", "credit", "license", "alt", "width", "height") + tuple(extra):
+            if not img.get(f):
+                problem(f"{where}: image is missing {f}")
+
+    for key, entry in images.items():
+        if not key.isdigit() or not 1 <= int(key) <= 118:
+            problem(f"images.js: bad element key {key}")
+            continue
+        if "photo" in entry:
+            check_img(f"#{key} photo", entry["photo"])
+        if "thing" in entry:
+            check_img(f"#{key} thing", entry["thing"], ("caption",))
+            if len(entry["thing"].get("caption", "")) > 110:
+                problem(f"#{key} thing: caption over 110 chars")
+        for person in entry.get("people", []):
+            check_img(f"#{key} person", person, ("name",))
+    return count
+
+
 def main():
     elements = load_elements()
     if elements:
         check_elements(elements)
     bank = check_bank()
+    image_count = check_images()
     if problems:
         print(f"{len(problems)} data problem(s):")
         for p in problems:
             print("  - " + p)
         sys.exit(1)
-    print(f"118 elements OK, {len(bank)} quiz statements OK")
+    print(f"118 elements OK, {len(bank)} quiz statements OK, {image_count} images OK")
 
 
 if __name__ == "__main__":

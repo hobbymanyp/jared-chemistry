@@ -2,6 +2,7 @@
 (function () {
   var ELEMENTS = window.ELEMENTS.slice().sort(function (a, b) { return a.number - b.number; });
   var BANK = window.QUIZ_BANK;
+  var IMAGES = window.IMAGES || {};
   var byN = {};
   ELEMENTS.forEach(function (e) { byN[e.number] = e; });
 
@@ -27,6 +28,23 @@
     if (cls) n.className = cls;
     if (html != null) n.innerHTML = html;
     return n;
+  }
+
+  /* ---------- Pictures (free Wikimedia images, see scripts/fetch_images.py) ---------- */
+  function imgTag(img, cls) {
+    return '<img class="' + (cls || "") + '" src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" width="' + img.width +
+      '" height="' + img.height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\') ? this.closest(\'figure\').hidden = true : this.remove()">';
+  }
+  function fillFigure(fig, img, caption) {
+    if (!img) { fig.hidden = true; fig.innerHTML = ""; return; }
+    fig.innerHTML = imgTag(img) + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
+    fig.hidden = false;
+  }
+  function creditsHtml(pics) {
+    if (!pics.length) return "";
+    return "Photos: " + pics.map(function (p) {
+      return '<a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.label) + "</a> by " + esc(p.credit) + " (" + esc(p.license) + ")";
+    }).join("; ") + ", via Wikimedia Commons.";
   }
 
   /* ---------- Table ---------- */
@@ -77,13 +95,16 @@
 
   function spotlight(e, isDaily) {
     var s = $("spotlight");
+    var pic = (IMAGES[e.number] || {}).photo;
     s.style.setProperty("--tile-bg", colorOf(e));
+    s.classList.toggle("has-photo", !!pic);
     s.innerHTML =
       '<div class="sp-card"><span class="t-num">' + e.number + '</span><span class="sp-sym">' + esc(e.symbol) +
       '</span><span class="sp-mass">' + esc(e.mass) + "</span></div>" +
       '<div class="sp-text"><p class="sp-kicker">' + (isDaily ? "Element of the day" : esc(PT.categoryInfo(e.category).label.replace(/s$/, ""))) +
       '</p><h2 class="sp-name">' + esc(e.name) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
-      '</p><p class="sp-use">Used for: ' + esc(e.uses[0]) + ". " + (canHover ? "Click for the full story." : "Tap for the full story.") + "</p></div>";
+      '</p><p class="sp-use">Used for: ' + esc(e.uses[0]) + ". " + (canHover ? "Click for the full story." : "Tap for the full story.") + "</p></div>" +
+      (pic ? '<figure class="sp-photo">' + imgTag(pic) + "</figure>" : "");
   }
 
   /* ---------- Filters, search, legend, list ---------- */
@@ -195,7 +216,7 @@
     if (state.current) tiles[state.current].classList.remove("is-active");
     state.current = e.number;
     tiles[e.number].classList.add("is-active");
-    $("dHead").style.setProperty("--tile-bg", colorOf(e));
+    drawer.style.setProperty("--tile-bg", colorOf(e));
     $("dNum").textContent = e.number;
     $("dSym").textContent = e.symbol;
     $("dMass").textContent = e.mass;
@@ -209,6 +230,18 @@
     $("dWho").textContent = e.discoverer;
     $("dWhen").textContent = e.year;
     $("dPrize").textContent = e.prize;
+    var pics = IMAGES[e.number] || {}, credits = [];
+    fillFigure($("dPhoto"), pics.photo, null);
+    if (pics.photo) credits.push(Object.assign({ label: e.name }, pics.photo));
+    fillFigure($("dThing"), pics.thing, pics.thing && pics.thing.caption);
+    if (pics.thing) credits.push(Object.assign({ label: pics.thing.article }, pics.thing));
+    var people = pics.people || [];
+    $("dPeople").innerHTML = people.map(function (p) {
+      credits.push(Object.assign({ label: p.name }, p));
+      return '<figure class="person">' + imgTag(p) + "<figcaption>" + esc(p.name) + "</figcaption></figure>";
+    }).join("");
+    $("dPeople").hidden = !people.length;
+    $("dCredits").innerHTML = creditsHtml(credits);
     $("dPrev").disabled = e.number === 1;
     $("dNext").disabled = e.number === 118;
     drawer.querySelector(".drawer-body").scrollTop = 0;
