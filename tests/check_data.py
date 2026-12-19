@@ -245,6 +245,8 @@ def check_translations(elements, bank):
             for label, val in (("name", name), ("summary", summary), ("funFact", fun), ("famousFor", clue), ("caption", caption)):
                 if not val:
                     problem(f"{lang} #{n}: empty {label}")
+            if any("<" in str(v) for v in (name, summary, uses, fun, clue, prize, who, caption)):
+                problem(f"{lang} #{n}: element text is shown as plain text, so it must not contain HTML")
             if uses is not None and not (isinstance(uses, list) and 2 <= len(uses) <= 3 and all(uses)):
                 problem(f"{lang} #{n}: uses must be null or 2-3 items")
             if not clue or not name:
