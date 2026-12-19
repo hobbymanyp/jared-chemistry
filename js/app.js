@@ -32,6 +32,9 @@
   localize();
 
   function catLabel(key) { return t("cat." + key); }
+  /* The name plus how to say it (Chinese shows pinyin, e.g. "铁 tiě"). */
+  function nameSay(e) { return e.pron ? e.name + " " + e.pron : e.name; }
+  function nameSayHtml(e) { return esc(e.name) + (e.pron ? ' <span class="pron">' + esc(e.pron) + "</span>" : ""); }
   function catOne(key) { return t("catOne." + key); }
   function tagLabel(key) { var tg = PT.tagInfo(key); return tg.emoji + " " + t("tag." + key); }
   function yearText(e) { return e.year === "Ancient" ? t("year.ancient") : e.year; }
@@ -115,8 +118,8 @@
   function relabelTiles() {
     ELEMENTS.forEach(function (e) {
       var b = tiles[e.number];
-      b.querySelector(".t-name").textContent = e.name;
-      b.setAttribute("aria-label", t("tile.aria", { name: e.name, symbol: e.symbol, number: e.number, cat: catOne(e.category) }));
+      b.querySelector(".t-name").textContent = nameSay(e);
+      b.setAttribute("aria-label", t("tile.aria", { name: nameSay(e), symbol: e.symbol, number: e.number, cat: catOne(e.category) }));
     });
   }
 
@@ -131,7 +134,7 @@
       '<div class="sp-card"><span class="t-num">' + e.number + '</span><span class="sp-sym">' + esc(e.symbol) +
       '</span><span class="sp-mass">' + esc(e.mass) + "</span></div>" +
       '<div class="sp-text"><p class="sp-kicker">' + esc(isDaily ? t("spot.daily") : catOne(e.category)) +
-      '</p><h2 class="sp-name">' + esc(e.name) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
+      '</p><h2 class="sp-name">' + nameSayHtml(e) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
       '</p><p class="sp-use">' + esc(t("spot.usedFor", { use: e.uses[0] })) + " " + esc(t(canHover ? "spot.moreHover" : "spot.moreTap")) + "</p></div>" +
       (pic ? '<figure class="sp-photo">' + imgTag(pic, t("img.sample", { name: e.name })) + "</figure>" : "");
   }
@@ -280,7 +283,7 @@
       if (filtering && !set[e.number]) return;
       var r = el("button", "row",
         '<span class="row-chip" style="--tile-bg:' + colorOf(e) + '"><b>' + esc(e.symbol) + "</b><small>" + e.number + "</small></span>" +
-        '<span class="row-title">' + esc(e.name) + " " + e.emoji + '</span><span class="row-fun">' + esc(e.funFact) + "</span>");
+        '<span class="row-title">' + nameSayHtml(e) + " " + e.emoji + '</span><span class="row-fun">' + esc(e.funFact) + "</span>");
       r.type = "button";
       r.addEventListener("click", function () { openDrawer(e.number, r); });
       list.appendChild(r);
@@ -297,7 +300,7 @@
     $("dNum").textContent = e.number;
     $("dSym").textContent = e.symbol;
     $("dMass").textContent = e.mass;
-    $("dName").textContent = e.name;
+    $("dName").innerHTML = nameSayHtml(e);
     $("dCat").textContent = catOne(e.category) + " · " +
       (e.group ? t("drawer.place", { period: e.period, group: e.group }) : t("drawer.placeF", { period: e.period }));
     $("dEmoji").textContent = e.emoji;

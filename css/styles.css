@@ -438,3 +438,7 @@ html[lang="zh-Hans"] { --display: "Bricolage Grotesque", "PingFang SC", "Hiragin
   --body: "Atkinson Hyperlegible", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 html[lang="zh-Hans"] .t-name { letter-spacing: 0; }
 @media (max-width: 719px) { .lang { flex: 1 1 100%; } .lang select { width: 100%; } }
+
+/* Pronunciation next to a name (pinyin on the Chinese page) */
+.pron { font-family: var(--body); font-weight: 400; font-size: 0.6em; opacity: 0.85; letter-spacing: 0.01em; }
+.row-title .pron { font-size: 0.75em; }

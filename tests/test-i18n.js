@@ -20,6 +20,11 @@ test("i18n: localized elements keep numbers and English name", function () {
   assert(PT.searchElements(loc, "fer").indexOf(26) >= 0, "search finds the translated name");
   assert(PT.searchElements(loc, "iron").indexOf(26) >= 0, "search still finds the English name");
 });
+test("i18n: pronunciation is passed through when a language has it", function () {
+  var loc = i18n.localizeElements(ELEMENTS, { pron: { 26: "tiě" }, el: {} });
+  assertEqual([loc[25].pron, loc[0].pron], ["tiě", undefined]);
+  assertEqual(i18n.localizeElements(ELEMENTS, window.I18N.en)[25].pron, undefined, "English has no pronunciation line");
+});
 test("i18n: localized bank keeps answers", function () {
   var loc = i18n.localizeBank(QUIZ_BANK, { bank: [["Énoncé", "Explication"]] });
   assertEqual([loc[0].statement, loc[0].explain, loc[0].answer, loc[0].element],

@@ -46,12 +46,13 @@
 
   /* Returns copies of the English element records with this language's text swapped in. */
   function localizeElements(base, pack) {
-    var common = (pack && pack.common) || {}, el = (pack && pack.el) || {};
+    var common = (pack && pack.common) || {}, el = (pack && pack.el) || {}, pron = (pack && pack.pron) || {};
     function c(s) { return common[s] != null ? common[s] : s; }
     return base.map(function (e) {
       var tr = el[e.number], out = {};
       for (var k in e) out[k] = e[k];
       out.nameEn = e.name;
+      if (pron[e.number]) out.pron = pron[e.number]; // how to say the name, e.g. pinyin in Chinese
       out.prize = c(e.prize);
       out.discoverer = c(e.discoverer);
       out.uses = e.uses.map(c);

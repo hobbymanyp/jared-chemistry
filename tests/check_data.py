@@ -231,6 +231,13 @@ def check_translations(elements, bank):
             got = set(re.findall(r"\{(\w+)\}", ui[key]))
             if want != got:
                 problem(f"{lang}: ui key {key} placeholders {sorted(got)} should be {sorted(want)}")
+        pron = pack.get("pron")
+        if lang == "zh":
+            if sorted(int(k) for k in (pron or {})) != list(range(1, 119)):
+                problem("zh: pinyin (pron) must cover elements 1-118")
+            for k, v in (pron or {}).items():
+                if not re.fullmatch(r"[a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ]+", v):
+                    problem(f"zh #{k}: pinyin looks wrong: {v!r}")
         if not pack.get("learnHtml"):
             problem(f"{lang}: missing learnHtml")
         if sorted(int(k) for k in el) != list(range(1, 119)):
