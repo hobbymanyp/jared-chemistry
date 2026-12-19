@@ -86,7 +86,8 @@ test("scientist level: uses school questions, never about unknowns", function ()
 test("position question names the right element", function () {
   var rng = Quiz.mulberry32(3);
   for (var i = 0; i < 20; i++) {
-    var q = Quiz.positionChoice(ELEMENTS[Math.floor(rng() * 86)], ELEMENTS, rng);
+    var withGroup = ELEMENTS.filter(function (e) { return e.group && e.number <= 86; });
+    var q = Quiz.positionChoice(withGroup[Math.floor(rng() * withGroup.length)], ELEMENTS, rng);
     var right = ELEMENTS.filter(function (e) { return e.name === q.options[q.answerIndex]; })[0];
     assert(q.prompt.indexOf("period " + right.period) >= 0 && q.prompt.indexOf("group " + right.group) >= 0, q.prompt);
   }
@@ -95,4 +96,8 @@ test("explorer level is the default and unchanged", function () {
   var a = Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(9), 10);
   var b = Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(9), 10, "explorer");
   assertEqual(JSON.stringify(a), JSON.stringify(b));
+});
+test("position question falls back for elements without a group", function () {
+  var q = Quiz.positionChoice(ELEMENTS[59], ELEMENTS, Quiz.mulberry32(1));
+  assertEqual(q.kind, "protons");
 });

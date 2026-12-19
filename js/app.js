@@ -1,10 +1,9 @@
-/* Wires the data, table helpers and quiz engine to the page. */
+/* Wires the data, table helpers, lessons, quiz engine and languages to the page. */
 (function () {
-  var ELEMENTS = window.ELEMENTS.slice().sort(function (a, b) { return a.number - b.number; });
-  var BANK = window.QUIZ_BANK;
+  var BASE = window.ELEMENTS.slice().sort(function (a, b) { return a.number - b.number; });
+  var BASE_BANK = window.QUIZ_BANK;
   var IMAGES = window.IMAGES || {};
-  var byN = {};
-  ELEMENTS.forEach(function (e) { byN[e.number] = e; });
+  var ELEMENTS = BASE, BANK = BASE_BANK, byN = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var canHover = window.matchMedia("(hover: hover)").matches;
@@ -22,9 +21,24 @@
     session: null
   };
 
+  /* ---------- Language ---------- */
+  function localize() {
+    var pack = i18n.pack();
+    ELEMENTS = i18n.localizeElements(BASE, pack);
+    BANK = i18n.localizeBank(BASE_BANK, pack);
+    byN = {};
+    ELEMENTS.forEach(function (e) { byN[e.number] = e; });
+  }
+  localize();
+
+  function catLabel(key) { return t("cat." + key); }
+  function catOne(key) { return t("catOne." + key); }
+  function tagLabel(key) { var tg = PT.tagInfo(key); return tg.emoji + " " + t("tag." + key); }
+  function yearText(e) { return e.year === "Ancient" ? t("year.ancient") : e.year; }
+
   function colorOf(el) { return Learn.colorFor(state.colorMode, el).color; }
   function legendLabel(key) {
-    if (state.colorMode === "family") return PT.categoryInfo(key).label;
+    if (state.colorMode === "family") return catLabel(key);
     return t((state.colorMode === "state" ? "state." : "metal.") + key);
   }
   function esc(s) {
@@ -38,20 +52,24 @@
   }
 
   /* ---------- Pictures (free Wikimedia images, see scripts/fetch_images.py) ---------- */
-  function imgTag(img, cls) {
-    return '<img class="' + (cls || "") + '" src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" width="' + img.width +
+  function imgTag(img, alt) {
+    return '<img src="' + esc(img.src) + '" alt="' + esc(alt || img.alt) + '" width="' + img.width +
       '" height="' + img.height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\') ? this.closest(\'figure\').hidden = true : this.remove()">';
   }
-  function fillFigure(fig, img, caption) {
+  function fillFigure(fig, img, caption, alt) {
     if (!img) { fig.hidden = true; fig.innerHTML = ""; return; }
-    fig.innerHTML = imgTag(img) + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
+    fig.innerHTML = imgTag(img, alt) + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
     fig.hidden = false;
   }
   function creditsHtml(pics) {
     if (!pics.length) return "";
-    return "Photos: " + pics.map(function (p) {
-      return '<a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.label) + "</a> by " + esc(p.credit) + " (" + esc(p.license) + ")";
-    }).join("; ") + ", via Wikimedia Commons.";
+    var list = pics.map(function (p) {
+      return t("credits.item", {
+        label: '<a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(p.label) + "</a>",
+        credit: esc(p.credit), license: esc(p.license)
+      });
+    }).join("; ");
+    return t("credits.all", { list: list });
   }
 
   /* ---------- Table ---------- */
@@ -61,14 +79,11 @@
       var p = PT.gridPosition(e);
       var b = el("button", "tile",
         '<span class="t-num">' + e.number + '</span><span class="t-sym">' + esc(e.symbol) +
-        '</span><span class="t-name">' + esc(e.name) + '</span><span class="t-mass">' + esc(e.mass) + "</span>");
+        '</span><span class="t-name"></span><span class="t-mass">' + esc(e.mass) + "</span>");
       b.type = "button";
       b.style.gridColumn = p.col;
       b.style.gridRow = p.row;
-      b.style.setProperty("--tile-bg", colorOf(e));
       b.dataset.n = e.number;
-      b.setAttribute("aria-label", e.name + ", " + e.symbol + ", atomic number " + e.number + ", " +
-        PT.categoryInfo(e.category).label.replace(/s$/, "").toLowerCase());
       table.appendChild(b);
       tiles[e.number] = b;
     });
@@ -81,24 +96,31 @@
     });
 
     table.addEventListener("click", function (ev) {
-      var t = ev.target.closest(".tile");
-      if (t) openDrawer(+t.dataset.n, t);
+      var tile = ev.target.closest(".tile");
+      if (tile) openDrawer(+tile.dataset.n, tile);
     });
     table.addEventListener("mouseover", function (ev) {
-      var t = ev.target.closest(".tile");
-      if (t && canHover) spotlight(byN[+t.dataset.n]);
+      var tile = ev.target.closest(".tile");
+      if (tile && canHover) spotlight(byN[+tile.dataset.n]);
     });
     table.addEventListener("focusin", function (ev) {
-      var t = ev.target.closest(".tile");
-      if (t) spotlight(byN[+t.dataset.n]);
+      var tile = ev.target.closest(".tile");
+      if (tile) spotlight(byN[+tile.dataset.n]);
     });
     table.addEventListener("mouseleave", function () { if (canHover) spotlight(dailyElement(), true); });
 
-    var scroller = $("tableScroller");
-    scroller.addEventListener("scroll", function () { $("swipeHint").classList.add("is-gone"); }, { passive: true });
+    $("tableScroller").addEventListener("scroll", function () { $("swipeHint").classList.add("is-gone"); }, { passive: true });
   }
 
-  function dailyElement() { return ELEMENTS[Math.floor(Date.now() / 86400000) % ELEMENTS.length]; }
+  function relabelTiles() {
+    ELEMENTS.forEach(function (e) {
+      var b = tiles[e.number];
+      b.querySelector(".t-name").textContent = e.name;
+      b.setAttribute("aria-label", t("tile.aria", { name: e.name, symbol: e.symbol, number: e.number, cat: catOne(e.category) }));
+    });
+  }
+
+  function dailyElement() { return byN[BASE[Math.floor(Date.now() / 86400000) % BASE.length].number]; }
 
   function spotlight(e, isDaily) {
     var s = $("spotlight");
@@ -108,20 +130,20 @@
     s.innerHTML =
       '<div class="sp-card"><span class="t-num">' + e.number + '</span><span class="sp-sym">' + esc(e.symbol) +
       '</span><span class="sp-mass">' + esc(e.mass) + "</span></div>" +
-      '<div class="sp-text"><p class="sp-kicker">' + (isDaily ? "Element of the day" : esc(PT.categoryInfo(e.category).label.replace(/s$/, ""))) +
+      '<div class="sp-text"><p class="sp-kicker">' + esc(isDaily ? t("spot.daily") : catOne(e.category)) +
       '</p><h2 class="sp-name">' + esc(e.name) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
-      '</p><p class="sp-use">Used for: ' + esc(e.uses[0]) + ". " + (canHover ? "Click for the full story." : "Tap for the full story.") + "</p></div>" +
-      (pic ? '<figure class="sp-photo">' + imgTag(pic) + "</figure>" : "");
+      '</p><p class="sp-use">' + esc(t("spot.usedFor", { use: e.uses[0] })) + " " + esc(t(canHover ? "spot.moreHover" : "spot.moreTap")) + "</p></div>" +
+      (pic ? '<figure class="sp-photo">' + imgTag(pic, t("img.sample", { name: e.name })) + "</figure>" : "");
   }
 
   /* ---------- Filters, search, legend, list ---------- */
   function buildFilters() {
     var chips = $("tagChips");
-    PT.TAGS.forEach(function (t) {
-      var b = el("button", "chip", t.emoji + " " + esc(t.label));
+    PT.TAGS.forEach(function (tg) {
+      var b = el("button", "chip");
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
-      b.dataset.tag = t.key;
+      b.dataset.tag = tg.key;
       chips.appendChild(b);
     });
     chips.addEventListener("click", function (ev) {
@@ -131,9 +153,7 @@
       applyFilters();
     });
 
-    var legend = $("legend");
-    buildLegend();
-    legend.addEventListener("click", function (ev) {
+    $("legend").addEventListener("click", function (ev) {
       var b = ev.target.closest(".chip");
       if (!b) return;
       state.cat = state.cat === b.dataset.cat ? null : b.dataset.cat;
@@ -152,7 +172,7 @@
 
     var colorBy = $("colorBy");
     Learn.COLOR_MODES.forEach(function (m) {
-      var b = el("button", null, esc(t("colorBy." + m.key)));
+      var b = el("button");
       b.type = "button";
       b.dataset.mode = m.key;
       colorBy.appendChild(b);
@@ -181,6 +201,12 @@
     toggle.addEventListener("change", function () { setPop(toggle.checked); });
   }
 
+  function relabelControls() {
+    document.querySelectorAll("#tagChips .chip").forEach(function (b) { b.textContent = tagLabel(b.dataset.tag); });
+    document.querySelectorAll("#colorBy [data-mode]").forEach(function (b) { b.textContent = t("colorBy." + b.dataset.mode); });
+    buildLegend();
+  }
+
   function buildLegend() {
     var legend = $("legend"), items;
     if (state.colorMode === "family") items = PT.CATEGORIES.map(function (c) { return { key: c.key, color: c.color }; });
@@ -190,7 +216,7 @@
       var b = el("button", "chip", '<span class="swatch" style="--sw:' + c.color + '"></span>' + esc(legendLabel(c.key)));
       b.type = "button";
       b.dataset.cat = c.key;
-      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-pressed", String(c.key === state.cat));
       legend.appendChild(b);
     });
   }
@@ -213,7 +239,8 @@
   }
 
   function applyFilters() {
-    var set = matches(), count = Object.keys(set).length, filtering = !!(state.query.trim() || state.tag || state.cat || state.year != null);
+    var set = matches(), count = Object.keys(set).length, q = state.query.trim();
+    var filtering = !!(q || state.tag || state.cat || state.year != null);
     ELEMENTS.forEach(function (e) { tiles[e.number].classList.toggle("is-dim", filtering && !set[e.number]); });
     document.querySelectorAll("#tagChips .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tag === state.tag)); });
     document.querySelectorAll("#legend .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)); });
@@ -224,20 +251,19 @@
     $("yearReset").hidden = state.year == null;
 
     var parts = [];
-    if (state.tag) { var tg = PT.tagInfo(state.tag); parts.push(tg.emoji + " " + tg.label); }
+    if (state.tag) parts.push(tagLabel(state.tag));
     if (state.cat) parts.push(legendLabel(state.cat));
     if (state.year != null) parts.push("⏳ " + state.year);
-    if (state.query.trim()) parts.push("“" + state.query.trim() + "”");
+    if (q) parts.push("“" + q + "”");
     $("status").textContent = filtering
-      ? parts.join(" + ") + ": " + count + (count === 1 ? " element" : " elements") + (count ? ". " + (canHover ? "Click" : "Tap") + " one to see why." : "")
+      ? t(count === 1 ? "status.count1" : "status.count", { filters: parts.join(" + "), count: count }) +
+        (count ? " " + t(canHover ? "status.hintHover" : "status.hintTap") : "")
       : "";
 
     var empty = $("empty");
     if (filtering && count === 0) {
       empty.hidden = false;
-      empty.textContent = state.query.trim()
-        ? "No element matches “" + state.query.trim() + "”" + (state.tag || state.cat ? " with that filter" : "") + ". Try a name like gold or a symbol like Au."
-        : "No element fits both filters. Try turning one off.";
+      empty.textContent = q ? t(state.tag || state.cat || state.year != null ? "empty.searchFilter" : "empty.search", { q: q }) : t("empty.filters");
     } else empty.hidden = true;
 
     var isList = state.view === "list";
@@ -272,15 +298,17 @@
     $("dSym").textContent = e.symbol;
     $("dMass").textContent = e.mass;
     $("dName").textContent = e.name;
-    $("dCat").textContent = PT.categoryInfo(e.category).label.replace(/s$/, "") + " · period " + e.period + (e.group ? " · group " + e.group : "");
+    $("dCat").textContent = catOne(e.category) + " · " +
+      (e.group ? t("drawer.place", { period: e.period, group: e.group }) : t("drawer.placeF", { period: e.period }));
     $("dEmoji").textContent = e.emoji;
     $("dFun").textContent = e.funFact;
     $("dAbout").textContent = e.summary;
     $("dUses").innerHTML = e.uses.map(function (u) { return "<li>" + esc(u) + "</li>"; }).join("");
-    $("dTags").innerHTML = e.tags.map(function (k) { var t = PT.tagInfo(k); return '<span class="chip">' + t.emoji + " " + esc(t.label) + "</span>"; }).join("");
+    $("dTags").innerHTML = e.tags.map(function (k) { return '<span class="chip">' + esc(tagLabel(k)) + "</span>"; }).join("");
     $("dWho").textContent = e.discoverer;
-    $("dWhen").textContent = e.year;
+    $("dWhen").textContent = yearText(e);
     $("dPrize").textContent = e.prize;
+
     var pt = Learn.particles(e), sh = Learn.shells(e.number), st = Learn.state(e.number), mt = Learn.metalType(e);
     $("dBohr").innerHTML = Learn.bohrSvg(e.number, e.symbol, colorOf(e));
     $("dParticles").innerHTML =
@@ -290,15 +318,17 @@
       "<dt>" + esc(t("atom.shells")) + "</dt><dd>" + sh.join(", ") + "</dd>" +
       "<dt>" + esc(t("atom.state")) + "</dt><dd>" + esc(t("state." + st)) + "</dd>" +
       "<dt>" + esc(t("atom.type")) + "</dt><dd>" + esc(t("metal." + mt)) + "</dd>";
+
     var pics = IMAGES[e.number] || {}, credits = [];
-    fillFigure($("dPhoto"), pics.photo, null);
-    if (pics.photo) credits.push(Object.assign({ label: e.name }, pics.photo));
-    fillFigure($("dThing"), pics.thing, pics.thing && pics.thing.caption);
-    if (pics.thing) credits.push(Object.assign({ label: pics.thing.article }, pics.thing));
+    fillFigure($("dPhoto"), pics.photo, null, t("img.sample", { name: e.name }));
+    if (pics.photo) credits.push(Object.assign({}, pics.photo, { label: e.name }));
+    var caption = pics.thing && (e.caption || pics.thing.caption);
+    fillFigure($("dThing"), pics.thing, caption, caption);
+    if (pics.thing) credits.push(Object.assign({}, pics.thing, { label: pics.thing.article }));
     var people = pics.people || [];
     $("dPeople").innerHTML = people.map(function (p) {
-      credits.push(Object.assign({ label: p.name }, p));
-      return '<figure class="person">' + imgTag(p) + "<figcaption>" + esc(p.name) + "</figcaption></figure>";
+      credits.push(Object.assign({}, p, { label: p.name }));
+      return '<figure class="person">' + imgTag(p, t("img.portrait", { name: p.name })) + "<figcaption>" + esc(p.name) + "</figcaption></figure>";
     }).join("");
     $("dPeople").hidden = !people.length;
     $("dCredits").innerHTML = creditsHtml(credits);
@@ -355,21 +385,14 @@
   }
 
   function feedbackHtml(q, correct, withLink) {
-    var right = q.options[q.answerIndex];
-    var head = correct ? "✓ You got it!" : "✗ Not quite. The answer is " + right + ".";
+    var head = correct ? t("quiz.right") : t("quiz.wrong", { answer: q.options[q.answerIndex] });
     return "<strong>" + esc(head) + "</strong><p>" + esc(q.explain) + "</p>" +
-      (withLink ? '<button type="button" class="linkish" data-see="' + q.element + '">See ' + esc(byN[q.element].name) + " on the table</button>" : "");
+      (withLink ? '<button type="button" class="linkish" data-see="' + q.element + '">' + esc(t("quiz.see", { name: byN[q.element].name })) + "</button>" : "");
   }
 
   /* ---------- Quiz dialog ---------- */
   var quiz = $("quiz");
-  var VERDICTS = [
-    [10, "Perfect score! You’re officially an element wizard. 🧙"],
-    [8, "Brilliant! The periodic table fears you."],
-    [6, "Nice work! A few more taps around the table and you’ll ace it."],
-    [3, "Good start! Explore some elements and try again."],
-    [0, "Every chemist starts somewhere. Explore the table and come back!"]
-  ];
+  var VERDICTS = [10, 8, 6, 3, 0];
 
   function startQuiz() {
     hidePop();
@@ -395,12 +418,14 @@
     renderQuestion();
   }
 
+  function streakText(s) { return s.streak >= 2 ? t("quiz.streak", { n: s.streak }) : ""; }
+
   function renderQuestion() {
     var s = state.session, q = s.questions[s.index];
-    $("qCount").textContent = "Question " + (s.index + 1) + " of " + s.questions.length + (q.type === "truefalse" ? ": true or false?" : ": pick one");
+    $("qCount").textContent = t(q.type === "truefalse" ? "quiz.countTF" : "quiz.countPick", { n: s.index + 1, total: s.questions.length });
     $("qPrompt").textContent = q.prompt;
     $("qBar").style.width = (s.index / s.questions.length * 100) + "%";
-    $("qStreak").textContent = s.streak >= 2 ? "🔥 " + s.streak + " in a row" : "";
+    $("qStreak").textContent = streakText(s);
     $("qFeedback").hidden = true;
     $("qNext").hidden = true;
     renderOptions($("qOptions"), q, onQuizPick);
@@ -417,10 +442,10 @@
     fb.className = "q-feedback " + (res.correct ? "is-right" : "is-wrong");
     fb.innerHTML = feedbackHtml(q, res.correct, true);
     fb.hidden = false;
-    $("qStreak").textContent = s.streak >= 2 ? "🔥 " + s.streak + " in a row" : "";
+    $("qStreak").textContent = streakText(s);
     $("qBar").style.width = ((s.index + 1) / s.questions.length * 100) + "%";
     var nextBtn = $("qNext");
-    nextBtn.textContent = s.index + 1 < s.questions.length ? "Next question" : "See my score";
+    nextBtn.textContent = t(s.index + 1 < s.questions.length ? "quiz.next" : "quiz.score");
     nextBtn.hidden = false;
     nextBtn.focus();
   }
@@ -433,8 +458,8 @@
     $("qEnd").hidden = false;
     $("qStreak").textContent = "";
     $("qScore").textContent = s.score + " / " + total;
-    for (var i = 0; i < VERDICTS.length; i++) if (s.score >= VERDICTS[i][0]) { $("qVerdict").textContent = VERDICTS[i][1]; break; }
-    $("qBest").textContent = "Your best: " + best + " / " + total + ". Longest streak this round: " + s.bestStreak + ".";
+    for (var i = 0; i < VERDICTS.length; i++) if (s.score >= VERDICTS[i]) { $("qVerdict").textContent = t("verdict." + VERDICTS[i]); break; }
+    $("qBest").textContent = t("quiz.best", { best: best, total: total, streak: s.bestStreak });
     $("qAgain").focus();
     if (s.score === total) burst();
   }
@@ -487,7 +512,7 @@
     var n = state.viewed[Math.floor(rng() * state.viewed.length)];
     state.viewed = [];
     var q = Quiz.popQuestion(n, ELEMENTS, BANK, rng);
-    $("popTitle").textContent = "Pop quiz! You just met " + byN[n].name + ".";
+    $("popTitle").textContent = t("pop.title", { name: byN[n].name });
     $("popPrompt").textContent = q.prompt;
     $("popFeedback").hidden = true;
     renderOptions($("popOptions"), q, function (i) {
@@ -509,10 +534,11 @@
 
   /* ---------- Learn guide ---------- */
   var learn = $("learn");
+  function fillLearn() { $("learnBody").innerHTML = i18n.pack().learnHtml || window.I18N.en.learnHtml; }
   function setupLearn() {
     $("learnBtn").addEventListener("click", function () {
       hidePop();
-      $("learnBody").innerHTML = i18n.pack().learnHtml || window.I18N.en.learnHtml;
+      fillLearn();
       learn.showModal();
       $("learnBody").scrollTop = 0;
     });
@@ -520,32 +546,68 @@
     learn.addEventListener("click", function (ev) { if (ev.target === learn) learn.close(); });
   }
 
+  /* ---------- Static text and language switching ---------- */
   function applyStaticText() {
-    $("learnBtn").textContent = t("learn.button");
-    $("learnTitle").textContent = t("learn.title");
-    $("colorByLabel").textContent = t("colorBy.label");
-    $("yearLabel").textContent = t("time.label");
-    $("yearReset").textContent = t("time.reset");
-    $("dAtomTitle").textContent = t("atom.title");
-    $("dAtomNote").textContent = t("atom.note");
-    $("qChoose").textContent = t("quiz.chooseLevel");
-    $("qExplorer").textContent = t("quiz.explorer");
-    $("qExplorerHint").textContent = t("quiz.explorerHint");
-    $("qScientist").textContent = t("quiz.scientist");
-    $("qScientistHint").textContent = t("quiz.scientistHint");
-    $("qLevel").textContent = t("quiz.changeLevel");
+    document.documentElement.lang = i18n.lang() === "zh" ? "zh-Hans" : i18n.lang();
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (n) {
+      n.dataset.i18nAttr.split(";").forEach(function (pair) {
+        var kv = pair.split(":");
+        n.setAttribute(kv[0], t(kv[1]));
+      });
+    });
+    $("tagline").textContent = t(canHover ? "tagline.hover" : "tagline.tap");
+    document.title = t("title") + " · " + t("maker");
+  }
+
+  function renderAll() {
+    applyStaticText();
+    relabelTiles();
+    relabelControls();
+    recolor();
+    spotlight(dailyElement(), true);
+    applyFilters();
+    if (drawer.open && state.current) fillDrawer(byN[state.current]);
+    if (learn.open) fillLearn();
+    if (quiz.open) quiz.close();
+    hidePop();
+  }
+
+  function setLanguage(code) {
+    var select = $("lang");
+    select.disabled = true;
+    i18n.load(code, function (err) {
+      select.disabled = false;
+      var got = err ? "en" : code;
+      i18n.setLang(got);
+      select.value = got;
+      PT.store.set("lang", got);
+      localize();
+      renderAll();
+    });
+  }
+
+  function setupLanguages() {
+    var select = $("lang");
+    i18n.LANGS.forEach(function (l) {
+      var o = document.createElement("option");
+      o.value = l.code;
+      o.textContent = l.label;
+      select.appendChild(o);
+    });
+    select.addEventListener("change", function () { setLanguage(select.value); });
   }
 
   /* ---------- Start ---------- */
-  $("tagline").textContent = "118 elements, 118 weird stories. " + (canHover ? "Hover over one to hear its secret." : "Tap one to hear its secret.");
   buildTable();
   buildFilters();
   setupDrawer();
   setupQuiz();
   setupPop();
   setupLearn();
-  applyStaticText();
-  recolor();
-  spotlight(dailyElement(), true);
-  applyFilters();
+  setupLanguages();
+  $("lang").value = "en";
+  renderAll();
+  var startLang = i18n.initial(PT.store.get("lang", null));
+  if (startLang !== "en") setLanguage(startLang);
 })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="A fun, interactive periodic table: all 118 elements with fun facts, who discovered them, what they do, and a quiz.">
+  <meta name="description" content="A fun, interactive periodic table: all 118 elements with fun facts, photos, who discovered them, what they do, lessons and quizzes. Built by Jared Yue.">
   <meta name="theme-color" content="#17215C">
   <title>Element Party: the periodic table with stories</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFE38A'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%2317215C'>Ep</text></svg>">
@@ -13,51 +13,56 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#ptable">Skip to the table</a>
+  <a class="skip" href="#ptable" data-i18n="skip">Skip to the table</a>
 
   <header class="top">
     <div class="brand">
       <div class="title-row">
-        <h1>Element Party</h1>
-        <span class="maker">Built by Jared Yue</span>
+        <h1 data-i18n="title">Element Party</h1>
+        <span class="maker" data-i18n="maker">Built by Jared Yue</span>
       </div>
       <p class="tagline" id="tagline">118 elements, 118 weird stories. Hover over one to hear its secret.</p>
     </div>
     <div class="tools">
       <label class="search">
-        <span class="visually-hidden">Search elements by name, symbol or number</span>
-        <input id="search" type="search" placeholder="Search: gold, Au, 79" autocomplete="off" spellcheck="false">
+        <span class="visually-hidden" data-i18n="search.label">Search elements by name, symbol or number</span>
+        <input id="search" type="search" placeholder="Search: gold, Au, 79" data-i18n-attr="placeholder:search.placeholder" autocomplete="off" spellcheck="false">
       </label>
-      <button id="surprise" class="btn ghost" type="button">🎲 Surprise me</button>
-      <button id="learnBtn" class="btn ghost" type="button">📘 Learn</button>
-      <button id="quizBtn" class="btn primary" type="button">Quiz me</button>
+      <button id="surprise" class="btn ghost" type="button" data-i18n="surprise">🎲 Surprise me</button>
+      <button id="learnBtn" class="btn ghost" type="button" data-i18n="learn.button">📘 Learn</button>
+      <button id="quizBtn" class="btn primary" type="button" data-i18n="quiz.button">Quiz me</button>
+      <label class="lang">
+        <span aria-hidden="true">🌐</span>
+        <span class="visually-hidden" data-i18n="lang.label">Language</span>
+        <select id="lang"></select>
+      </label>
     </div>
   </header>
 
-  <nav class="filters" aria-label="Fun filters">
-    <span class="filters-label">Find elements that…</span>
+  <nav class="filters" aria-label="Fun filters" data-i18n-attr="aria-label:filters.aria">
+    <span class="filters-label" data-i18n="filters.label">Find elements that…</span>
     <div id="tagChips" class="chips"></div>
   </nav>
 
   <div class="viewbar">
-    <div class="seg" role="group" aria-label="View">
-      <button type="button" data-view="table" aria-pressed="true">Table</button>
-      <button type="button" data-view="list" aria-pressed="false">List</button>
+    <div class="seg" role="group" aria-label="View" data-i18n-attr="aria-label:view.label">
+      <button type="button" data-view="table" aria-pressed="true" data-i18n="view.table">Table</button>
+      <button type="button" data-view="list" aria-pressed="false" data-i18n="view.list">List</button>
     </div>
     <div class="colorby">
-      <span class="colorby-label" id="colorByLabel">Color by</span>
+      <span class="colorby-label" id="colorByLabel" data-i18n="colorBy.label">Color by</span>
       <div class="seg" role="group" aria-labelledby="colorByLabel" id="colorBy"></div>
     </div>
     <div class="timemachine">
-      <label for="year" id="yearLabel">Time machine</label>
+      <label for="year" id="yearLabel" data-i18n="time.label">Time machine</label>
       <input type="range" id="year" min="1660" max="2026" step="1" value="2026">
       <output id="yearOut" for="year"></output>
-      <button type="button" class="linkish" id="yearReset" hidden>Back to today</button>
+      <button type="button" class="linkish" id="yearReset" hidden data-i18n="time.reset">Back to today</button>
     </div>
     <label class="switch">
       <input type="checkbox" id="popToggle">
       <span class="switch-track" aria-hidden="true"></span>
-      <span>Pop quizzes</span>
+      <span data-i18n="pop.toggle">Pop quizzes</span>
     </label>
     <p id="status" class="status" aria-live="polite"></p>
   </div>
@@ -65,17 +70,17 @@
   <main>
     <div class="table-scroller" id="tableScroller">
       <div class="ptable" id="ptable">
-        <section class="spotlight" id="spotlight" aria-live="polite" aria-label="Spotlight"></section>
+        <section class="spotlight" id="spotlight" aria-live="polite" aria-label="Spotlight" data-i18n-attr="aria-label:spot.aria"></section>
       </div>
     </div>
-    <p class="swipe-hint" id="swipeHint">Swipe sideways to see all 118 →</p>
+    <p class="swipe-hint" id="swipeHint" data-i18n="swipe">Swipe sideways to see all 118 →</p>
     <div id="list" class="list" hidden></div>
     <p id="empty" class="empty" hidden></p>
-    <div class="legend" id="legend" aria-label="Element families"></div>
+    <div class="legend" id="legend" aria-label="Element families" data-i18n-attr="aria-label:legend.aria"></div>
   </main>
 
   <footer class="foot">
-    <p>Built by Jared Yue. Photos come from Wikimedia Commons, credited on each element’s card. Atomic weights follow IUPAC standard values. Bracketed numbers like [294] are the mass of the longest-lived form of a radioactive element. Spot a mistake? Fix it in <code>js/data/</code> and the whole site updates.</p>
+    <p data-i18n="footer">Built by Jared Yue. Photos come from Wikimedia Commons, credited on each element’s card. Atomic weights follow IUPAC standard values.</p>
   </footer>
 
   <dialog id="drawer" class="drawer" aria-labelledby="dName">
@@ -91,45 +96,45 @@
           <p class="d-cat" id="dCat"></p>
         </div>
         <div class="d-nav">
-          <button type="button" class="icon-btn" id="dPrev" aria-label="Previous element">‹</button>
-          <button type="button" class="icon-btn" id="dNext" aria-label="Next element">›</button>
-          <button type="button" class="icon-btn" id="dClose" aria-label="Close">✕</button>
+          <button type="button" class="icon-btn" id="dPrev" aria-label="Previous element" data-i18n-attr="aria-label:drawer.prev">‹</button>
+          <button type="button" class="icon-btn" id="dNext" aria-label="Next element" data-i18n-attr="aria-label:drawer.next">›</button>
+          <button type="button" class="icon-btn" id="dClose" aria-label="Close" data-i18n-attr="aria-label:close">✕</button>
         </div>
       </div>
       <div class="drawer-body">
         <figure class="d-photo" id="dPhoto" hidden></figure>
         <section class="d-fun">
-          <h3><span id="dEmoji" aria-hidden="true"></span> Fun fact</h3>
+          <h3><span id="dEmoji" aria-hidden="true"></span> <span data-i18n="drawer.fun">Fun fact</span></h3>
           <p id="dFun"></p>
         </section>
         <section>
-          <h3>About</h3>
+          <h3 data-i18n="drawer.about">About</h3>
           <p id="dAbout"></p>
         </section>
         <section>
-          <h3 id="dAtomTitle">Inside the atom</h3>
+          <h3 id="dAtomTitle" data-i18n="atom.title">Inside the atom</h3>
           <div class="d-atom">
             <div class="d-bohr" id="dBohr"></div>
             <dl class="d-facts" id="dParticles"></dl>
           </div>
-          <p class="d-note" id="dAtomNote"></p>
+          <p class="d-note" id="dAtomNote" data-i18n="atom.note"></p>
         </section>
         <section>
-          <h3>What it does and where we use it</h3>
+          <h3 data-i18n="drawer.uses">What it does and where we use it</h3>
           <ul id="dUses" class="d-uses"></ul>
           <figure class="d-thing" id="dThing" hidden></figure>
           <div id="dTags" class="chips small"></div>
         </section>
         <section>
-          <h3>Discovery</h3>
+          <h3 data-i18n="drawer.discovery">Discovery</h3>
           <div class="d-people" id="dPeople"></div>
           <dl class="d-facts">
-            <dt>Discovered by</dt><dd id="dWho"></dd>
-            <dt>When</dt><dd id="dWhen"></dd>
-            <dt>Prize</dt><dd id="dPrize"></dd>
+            <dt data-i18n="drawer.who">Discovered by</dt><dd id="dWho"></dd>
+            <dt data-i18n="drawer.when">When</dt><dd id="dWhen"></dd>
+            <dt data-i18n="drawer.prize">Prize</dt><dd id="dPrize"></dd>
           </dl>
         </section>
-        <p class="d-keys">Tip: use ← and → to flip through the elements.</p>
+        <p class="d-keys" data-i18n="drawer.keys">Tip: use ← and → to flip through the elements.</p>
         <p class="d-credits" id="dCredits"></p>
       </div>
     </div>
@@ -137,15 +142,15 @@
 
   <dialog id="quiz" class="quiz" aria-labelledby="qTitle">
     <div class="quiz-head">
-      <h2 id="qTitle">Quiz time</h2>
+      <h2 id="qTitle" data-i18n="quiz.title">Quiz time</h2>
       <span class="q-streak" id="qStreak" aria-live="polite"></span>
-      <button type="button" class="icon-btn" id="qClose" aria-label="Close quiz">✕</button>
+      <button type="button" class="icon-btn" id="qClose" aria-label="Close quiz" data-i18n-attr="aria-label:quiz.close">✕</button>
     </div>
     <div id="qStart" class="q-start" hidden>
-      <p class="q-prompt" id="qChoose">Pick your level</p>
+      <p class="q-prompt" data-i18n="quiz.chooseLevel">Pick your level</p>
       <div class="q-levels">
-        <button type="button" class="q-level" data-level="explorer"><b id="qExplorer">🧭 Explorer</b><span id="qExplorerHint"></span></button>
-        <button type="button" class="q-level" data-level="scientist"><b id="qScientist">🔬 Scientist</b><span id="qScientistHint"></span></button>
+        <button type="button" class="q-level" data-level="explorer"><b data-i18n="quiz.explorer">🧭 Explorer</b><span data-i18n="quiz.explorerHint"></span></button>
+        <button type="button" class="q-level" data-level="scientist"><b data-i18n="quiz.scientist">🔬 Scientist</b><span data-i18n="quiz.scientistHint"></span></button>
       </div>
     </div>
     <div class="q-progress" id="qProgress" aria-hidden="true"><span id="qBar"></span></div>
@@ -155,7 +160,7 @@
       <div class="q-options" id="qOptions"></div>
       <div class="q-feedback" id="qFeedback" aria-live="polite" hidden></div>
       <div class="q-actions">
-        <button type="button" class="btn primary" id="qNext" hidden>Next question</button>
+        <button type="button" class="btn primary" id="qNext" hidden></button>
       </div>
     </div>
     <div id="qEnd" class="q-end" hidden>
@@ -163,30 +168,30 @@
       <p id="qVerdict"></p>
       <p class="q-best" id="qBest"></p>
       <div class="q-actions">
-        <button type="button" class="btn primary" id="qAgain">Play again</button>
-        <button type="button" class="btn ghost" id="qLevel">Change level</button>
-        <button type="button" class="btn ghost" id="qDone">Back to the table</button>
+        <button type="button" class="btn primary" id="qAgain" data-i18n="quiz.again">Play again</button>
+        <button type="button" class="btn ghost" id="qLevel" data-i18n="quiz.changeLevel">Change level</button>
+        <button type="button" class="btn ghost" id="qDone" data-i18n="quiz.done">Back to the table</button>
       </div>
     </div>
   </dialog>
 
   <dialog id="learn" class="learn" aria-labelledby="learnTitle">
     <div class="learn-head">
-      <h2 id="learnTitle">How the periodic table works</h2>
-      <button type="button" class="icon-btn" id="learnClose" aria-label="Close">✕</button>
+      <h2 id="learnTitle" data-i18n="learn.title">How the periodic table works</h2>
+      <button type="button" class="icon-btn" id="learnClose" aria-label="Close" data-i18n-attr="aria-label:close">✕</button>
     </div>
     <div class="learn-body" id="learnBody"></div>
   </dialog>
 
   <aside id="pop" class="pop" hidden aria-labelledby="popTitle" aria-live="polite">
     <div class="pop-head">
-      <h2 id="popTitle">Pop quiz!</h2>
-      <button type="button" class="icon-btn" id="popClose" aria-label="Dismiss pop quiz">✕</button>
+      <h2 id="popTitle"></h2>
+      <button type="button" class="icon-btn" id="popClose" aria-label="Dismiss pop quiz" data-i18n-attr="aria-label:pop.dismiss">✕</button>
     </div>
     <p class="q-prompt" id="popPrompt"></p>
     <div class="q-options" id="popOptions"></div>
     <div class="q-feedback" id="popFeedback" hidden></div>
-    <button type="button" class="linkish" id="popOff">Turn off pop quizzes</button>
+    <button type="button" class="linkish" id="popOff" data-i18n="pop.off">Turn off pop quizzes</button>
   </aside>
 
   <div id="burst" class="burst" aria-hidden="true"></div>

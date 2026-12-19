@@ -27,6 +27,16 @@
     return shuffle(pool.filter(ok), rng).slice(0, count);
   }
 
+  /* All wording comes from the language files via window.t (see js/i18n.js). */
+  function T(key, vars) { return window.t ? window.t(key, vars) : key; }
+  function V(el, extra) {
+    var v = { name: el.name, nameLower: el.name.toLowerCase(), symbol: el.symbol, number: el.number,
+      fun: el.funFact, period: el.period, group: el.group };
+    for (var k in extra) v[k] = extra[k];
+    return v;
+  }
+  function yearOf(el) { return el.year === "Ancient" ? T("year.ancient") : el.year; }
+
   function choiceQuestion(kind, el, prompt, rightLabel, wrongLabels, explain, rng) {
     var options = shuffle([rightLabel].concat(wrongLabels), rng);
     return { type: "choice", kind: kind, prompt: prompt, options: options,
@@ -34,7 +44,7 @@
   }
 
   function trueFalse(kind, el, prompt, isTrue, explain) {
-    return { type: "truefalse", kind: kind, prompt: prompt, options: ["True", "False"],
+    return { type: "truefalse", kind: kind, prompt: prompt, options: [T("q.true"), T("q.false")],
       answerIndex: isTrue ? 0 : 1, explain: explain, element: el.number };
   }
 
@@ -42,19 +52,18 @@
     var isTrue = rng() < 0.5;
     var shown = el.symbol;
     if (!isTrue) {
-      var first = el.name[0].toUpperCase();
+      var first = (el.nameEn || el.name)[0].toUpperCase();
       // Prefer a believable fake: another symbol starting with the same letter.
       var lookalikes = elements.filter(function (e) { return e.symbol !== el.symbol && e.symbol[0] === first; });
       shown = (lookalikes.length ? pick(lookalikes, rng) : pick(elements.filter(function (e) { return e !== el; }), rng)).symbol;
     }
-    return trueFalse("symbol", el, "The chemical symbol for " + el.name + " is " + shown + ".", isTrue,
-      el.name + "’s symbol is " + el.symbol + ". " + el.funFact);
+    return trueFalse("symbol", el, T("q.symbol", V(el, { symbol: shown })), isTrue, T("q.symbolExplain", V(el)));
   }
 
   function famousForChoice(el, elements, rng) {
     var wrong = sample(elements, 3, rng, function (e) { return e !== el; }).map(function (e) { return e.name; });
-    return choiceQuestion("famous", el, "Which element is famous for this? “" + el.famousFor + "”",
-      el.name, wrong, "It’s " + el.name + " (" + el.symbol + "). " + el.funFact, rng);
+    return choiceQuestion("famous", el, T("q.famous", V(el, { clue: el.famousFor })),
+      el.name, wrong, T("q.famousExplain", V(el)), rng);
   }
 
   var NOT_NAMES = { Known: 1, Team: 1, Laboratory: 1, National: 1, Joint: 1, Institute: 1, Nuclear: 1,
@@ -70,9 +79,8 @@
       var theirs = nameWords(e.discoverer);
       return !theirs.some(function (w) { return words.indexOf(w) >= 0; });
     }).map(function (e) { return e.name; });
-    return choiceQuestion("discoverer", el,
-      "Which element was discovered by " + el.discoverer + " (" + el.year + ")?",
-      el.name, wrong, el.discoverer + " found " + el.name + " in " + el.year + ". Prize: " + el.prize, rng);
+    var v = V(el, { who: el.discoverer, year: yearOf(el), prize: el.prize });
+    return choiceQuestion("discoverer", el, T("q.discoverer", v), el.name, wrong, T("q.discovererExplain", v), rng);
   }
 
   function bankTF(item, elements) {
@@ -88,41 +96,32 @@
     var wrong = [];
     if (massNum !== right && massNum <= 300) wrong.push(massNum); // the classic mix-up: mass instead of protons
     shuffle(pool, rng).forEach(function (n) { if (wrong.length < 3 && wrong.indexOf(n) < 0) wrong.push(n); });
-    return choiceQuestion("protons", el, "How many protons are in one atom of " + el.name + "?",
-      String(right), wrong.map(String),
-      el.name + "’s atomic number is " + right + ", so every " + el.name.toLowerCase() + " atom has " + right +
-      " protons. The atomic number always equals the number of protons.", rng);
+    return choiceQuestion("protons", el, T("q.protons", V(el)), String(right), wrong.map(String), T("q.protonsExplain", V(el)), rng);
   }
 
-  var STATE_WORDS = { solid: "Solid", liquid: "Liquid", gas: "Gas" };
+  var STATES = ["solid", "liquid", "gas"];
   function stateChoice(el, elements, rng) {
-    var st = window.Learn.state(el.number), options = ["Solid", "Liquid", "Gas"];
-    var q = { type: "choice", kind: "state", prompt: "At room temperature, is " + el.name + " a solid, a liquid or a gas?",
-      options: options, answerIndex: options.indexOf(STATE_WORDS[st]),
-      explain: el.name + " is a " + st + " at room temperature. Only 11 elements are gases and just 2 (mercury and bromine) are liquids.",
-      element: el.number };
-    return q;
+    var st = window.Learn.state(el.number);
+    return { type: "choice", kind: "state", prompt: T("q.state", V(el)),
+      options: STATES.map(function (k) { return T("state." + k); }), answerIndex: STATES.indexOf(st),
+      explain: T("q.stateExplain." + st, V(el)) + " " + T("q.stateExtra"), element: el.number };
   }
 
-  var METAL_WORDS = { metal: "Metal", nonmetal: "Nonmetal", metalloid: "Metalloid" };
+  var METALS = ["metal", "nonmetal", "metalloid"];
   function metalChoice(el, elements, rng) {
-    var mt = window.Learn.metalType(el), options = ["Metal", "Nonmetal", "Metalloid"];
-    var why = { metal: "Metals are usually shiny, bendy and great at carrying electricity and heat.",
-      nonmetal: "Nonmetals are often gases or dull, brittle solids that don’t carry electricity well.",
-      metalloid: "Metalloids are in-between: a bit like metals, a bit like nonmetals. They sit along the ‘staircase’ in the table." }[mt];
-    return { type: "choice", kind: "metal", prompt: "Is " + el.name + " a metal, a nonmetal or a metalloid?",
-      options: options, answerIndex: options.indexOf(METAL_WORDS[mt]),
-      explain: el.name + " is a " + mt + ". " + why, element: el.number };
+    var mt = window.Learn.metalType(el);
+    return { type: "choice", kind: "metal", prompt: T("q.metal", V(el)),
+      options: METALS.map(function (k) { return T("metal." + k); }), answerIndex: METALS.indexOf(mt),
+      explain: T("q.metalExplain." + mt, V(el)), element: el.number };
   }
 
   function positionChoice(el, elements, rng) {
+    if (!el.group) return protonsChoice(el, elements, rng); // lanthanides/actinides have no single group number
     var near = elements.filter(function (e) {
       return e !== el && e.group && (e.period === el.period || e.group === el.group);
     });
     var wrong = shuffle(near, rng).slice(0, 3).map(function (e) { return e.name; });
-    return choiceQuestion("position", el, "Which element sits in period " + el.period + ", group " + el.group + "?",
-      el.name, wrong, "Rows are periods and columns are groups. " + el.name + " is in row (period) " + el.period +
-      " and column (group) " + el.group + ". Elements in the same group act alike.", rng);
+    return choiceQuestion("position", el, T("q.position", V(el)), el.name, wrong, T("q.positionExplain", V(el)), rng);
   }
 
   function byNumber(elements, n) {

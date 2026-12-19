@@ -50,7 +50,8 @@
       return n >= 1 && n <= 118 ? [n] : [];
     }
     return elements.filter(function (e) {
-      return e.symbol.toLowerCase() === q || e.name.toLowerCase().indexOf(q) >= 0;
+      return e.symbol.toLowerCase() === q || e.name.toLowerCase().indexOf(q) >= 0 ||
+        (e.nameEn && e.nameEn.toLowerCase().indexOf(q) >= 0);
     }).map(function (e) { return e.number; });
   }
 
