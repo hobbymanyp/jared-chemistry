@@ -587,6 +587,7 @@
       PT.store.set("lang", got);
       localize();
       renderAll();
+      openFromAddress();
     });
   }
 
@@ -611,6 +612,14 @@
   setupLanguages();
   $("lang").value = "en";
   renderAll();
+  /* A link like ?el=26 opens that element's card (handy for sharing). */
+  var openedFromAddress = false;
+  function openFromAddress() {
+    if (openedFromAddress) return;
+    var m = /[?&]el=(\d{1,3})\b/.exec(window.location.search), n = m && parseInt(m[1], 10);
+    if (n >= 1 && n <= 118) { openedFromAddress = true; openDrawer(n, tiles[n]); }
+  }
   var startLang = i18n.initial(PT.store.get("lang", null));
   if (startLang !== "en") setLanguage(startLang);
+  else openFromAddress();
 })();

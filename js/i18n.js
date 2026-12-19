@@ -37,7 +37,7 @@
     (function next() {
       if (i >= FILES.length) return done(null);
       var s = document.createElement("script");
-      s.src = "js/i18n/" + code + "/" + FILES[i++] + ".js";
+      s.src = "js/i18n/" + code + "/" + FILES[i++] + ".js?v=" + (window.APP_VERSION || "0");
       s.onload = next;
       s.onerror = function () { done(new Error("Could not load " + s.src)); };
       document.head.appendChild(s);

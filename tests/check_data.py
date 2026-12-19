@@ -275,12 +275,26 @@ def check_translations(elements, bank):
     return done
 
 
+def check_versions():
+    """Every local script and stylesheet must carry the same ?v= tag as window.APP_VERSION."""
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    app = re.search(r'window\.APP_VERSION = "(\d+)"', html)
+    if not app:
+        problem("index.html: window.APP_VERSION is missing")
+        return
+    refs = re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', html)
+    for ref in refs:
+        if not ref.endswith("?v=" + app.group(1)):
+            problem(f"index.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+
+
 def main():
     elements = load_elements()
     if elements:
         check_elements(elements)
     bank = check_bank()
     image_count = check_images()
+    check_versions()
     langs = check_translations(elements, bank) if elements and bank else []
     if problems:
         print(f"{len(problems)} data problem(s):")

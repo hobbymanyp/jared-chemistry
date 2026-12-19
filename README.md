@@ -99,6 +99,10 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 - **Time machine:** slide back through history to see which elements people knew about in a given year.
 - **Quiz levels:** 🧭 Explorer (grade 4 and up: fun facts, symbols, discoveries) and 🔬 Scientist (middle school: protons, periods and groups, metals, states of matter).
 
+## Share a single element
+
+Add `?el=<number>` to the address to open that element's card directly, for example `https://hobbymanyp.github.io/jared-chemistry/?lang=zh&el=26` opens iron (铁 tiě) in Chinese.
+
 ## Pictures
 
 Each element card can show three kinds of pictures, all freely licensed from Wikimedia Commons and credited at the bottom of the card:
@@ -122,13 +126,17 @@ The images are loaded straight from `upload.wikimedia.org`, so they need an inte
    - Quiz true/false statements: `js/data/quiz-bank.js`
    - Look and feel: `css/styles.css`; behavior: `js/app.js`
 2. Check it: `bash scripts/test.sh` (and open `index.html` to look).
-3. Publish it:
+3. Stamp a new version, so phones and browsers fetch the new files instead of old cached copies:
+   ```bash
+   bash scripts/bump-version.sh
+   ```
+4. Publish it:
    ```bash
    git add -A
    git commit -m "Add a better fun fact for boron"
    git push
    ```
-4. GitHub Pages redeploys in about a minute. If you still see the old version, hard-refresh (Cmd+Shift+R on a Mac, Ctrl+Shift+R on Windows, or pull down to refresh on a phone). GitHub caches files for up to 10 minutes.
+5. GitHub Pages redeploys in about a minute. If you still see the old version, hard-refresh (Cmd+Shift+R on a Mac, Ctrl+Shift+R on Windows, or pull down to refresh on a phone). GitHub caches files for up to 10 minutes.
 
 ## The data, field by field
 
