@@ -1,6 +1,6 @@
 # Learning Features Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Make Element Party useful for school: students in grades 4–8 learn what the table means (atoms, protons, electrons, rows and columns, metals, states of matter, discovery history), not just fun facts.
 
@@ -36,19 +36,25 @@
 | `tests/test-learn.js` | Tests for `Learn` and the new quiz levels |
 
 ### Task 1: `Learn` helpers (test first)
-- [ ] Tests: shells Fe `[2,8,14,2]`, Cu `[2,8,18,1]`, Pd `[2,8,18,18]`, Au `[2,8,18,32,18,1]`, U `[2,8,18,32,21,9,2]`, Lr `[2,8,18,32,32,8,3]`, Og `[2,8,18,32,32,18,8]`, and the sum equals the atomic number for all 118. Particles C `{p:6,n:6,e:6}`, Cl `{p:17,n:18,e:17}`, Og `{p:118,n:176,e:118}`. States Br/Hg liquid, the 11 gases, Fe solid, Og unknown. Metal types Na metal, Si metalloid, O nonmetal, Og unknown. `year("Ancient") === -Infinity`, `year("c. 1250") === 1250`. `knownBy(1800)` includes Fe and O but not He. `bohrSvg` for Na has 11 electron dots.
-- [ ] Implement with the Madelung filling order plus an explicit exceptions table.
-- [ ] Commit.
+- [x] Tests: shells Fe `[2,8,14,2]`, Cu `[2,8,18,1]`, Pd `[2,8,18,18]`, Au `[2,8,18,32,18,1]`, U `[2,8,18,32,21,9,2]`, Lr `[2,8,18,32,32,8,3]`, Og `[2,8,18,32,32,18,8]`, and the sum equals the atomic number for all 118. Particles C `{p:6,n:6,e:6}`, Cl `{p:17,n:18,e:17}`, Og `{p:118,n:176,e:118}`. States Br/Hg liquid, the 11 gases, Fe solid, Og unknown. Metal types Na metal, Si metalloid, O nonmetal, Og unknown. `year("Ancient") === -Infinity`, `year("c. 1250") === 1250`. `knownBy(1800)` includes Fe and O but not He. `bohrSvg` for Na has 11 electron dots.
+- [x] Implement with the Madelung filling order plus an explicit exceptions table.
+- [x] Commit.
 
 ### Task 2: Scientist quiz level (test first)
-- [ ] Tests: `makeRound(…, "scientist")` returns 10 well-formed questions; no question about an `unknown` state or metal type; the protons answer equals the atomic number; `makeRound` without a level still behaves exactly as before ("explorer").
-- [ ] Implement the generators and the level patterns.
-- [ ] Commit.
+- [x] Tests: `makeRound(…, "scientist")` returns 10 well-formed questions; no question about an `unknown` state or metal type; the protons answer equals the atomic number; `makeRound` without a level still behaves exactly as before ("explorer").
+- [x] Implement the generators and the level patterns.
+- [x] Commit.
 
 ### Task 3: UI
-- [ ] A Learn button opens the guide: what an element is, how to read a tile (labeled example), inside an atom, rows and columns, metals/nonmetals/metalloids, solid/liquid/gas, a glossary, and "Try this" scavenger-hunt challenges.
-- [ ] "Color by: Family / Solid-liquid-gas / Metal or not", with the legend following the mode.
-- [ ] "Time machine" slider: dims elements not yet discovered by the chosen year and shows the count.
-- [ ] Drawer: an "Inside the atom" section with the shell diagram, protons/neutrons/electrons, state and metal type.
-- [ ] Quiz start screen: Explorer (grade 4+) or Scientist (middle school); the choice is remembered.
-- [ ] Screenshots at laptop and phone sizes; fix issues; commit; publish.
+- [x] A Learn button opens the guide: what an element is, how to read a tile (labeled example), inside an atom, rows and columns, metals/nonmetals/metalloids, solid/liquid/gas, a glossary, and "Try this" scavenger-hunt challenges.
+- [x] "Color by: Family / Solid-liquid-gas / Metal or not", with the legend following the mode.
+- [x] "Time machine" slider: dims elements not yet discovered by the chosen year and shows the count.
+- [x] Drawer: an "Inside the atom" section with the shell diagram, protons/neutrons/electrons, state and metal type.
+- [x] Quiz start screen: Explorer (grade 4+) or Scientist (middle school); the choice is remembered.
+- [x] Screenshots at laptop and phone sizes; fix issues; commit; publish.
+
+## Execution Notes
+
+- 30 logic tests pass, including electron shells for every element (sums checked for all 118, irregular ones pinned) and the Scientist level.
+- Bug found while driving the page: a local `var t` in `applyFilters` hid the new `t()` text helper, which blanked the time-machine label. Renamed.
+- The view toggle used to select every `.seg button`, which would have caught the new Color-by buttons; it now targets `[data-view]`.

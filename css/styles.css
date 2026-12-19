@@ -358,3 +358,71 @@ dialog::backdrop { background: rgba(10, 14, 40, 0.6); }
   .sp-photo { display: block; margin: 0; }
   .sp-photo img { display: block; width: clamp(110px, 11vw, 170px); height: clamp(110px, 11vw, 170px); object-fit: cover; border-radius: 14px; transform: rotate(2deg); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25); }
 }
+
+/* ---------- Learning tools: color by, time machine ---------- */
+.colorby, .timemachine { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.colorby-label, .timemachine label { color: var(--chalk-dim); font-size: var(--s-14); }
+.timemachine input[type="range"] { width: 160px; accent-color: var(--flame); }
+.timemachine output { font-size: var(--s-14); font-weight: 700; min-width: 11ch; }
+.timemachine .linkish { color: var(--flame); }
+@media (max-width: 719px) {
+  .colorby, .timemachine { width: 100%; }
+  .colorby .seg { overflow-x: auto; max-width: 100%; }
+  .colorby .seg button { white-space: nowrap; }
+  .timemachine input[type="range"] { flex: 1; min-width: 120px; }
+}
+
+/* ---------- Drawer: inside the atom ---------- */
+.d-atom { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; align-items: center; }
+.d-bohr svg { width: 170px; height: 170px; display: block; }
+.d-atom .d-facts { grid-template-columns: max-content 1fr; }
+.d-note { font-size: var(--s-14); color: #6A6F9C; margin-top: 8px !important; }
+@media (max-width: 420px) {
+  .d-atom { grid-template-columns: 1fr; justify-items: center; }
+  .d-atom .d-facts { width: 100%; }
+}
+
+/* ---------- Quiz level picker ---------- */
+.q-start .q-prompt { margin-top: 14px; }
+.q-levels { display: grid; gap: 12px; }
+.q-level {
+  text-align: left; border: 2px solid #D5D7EE; background: #fff; color: var(--ink);
+  border-radius: 16px; padding: 16px 18px; display: grid; gap: 4px;
+}
+.q-level b { font-family: var(--display); font-size: 1.35rem; }
+.q-level span { color: #4A5190; }
+.q-level:hover { border-color: var(--ink); }
+.q-level.is-last { box-shadow: inset 0 0 0 2px var(--flame); border-color: var(--flame); }
+
+/* ---------- Learn guide ---------- */
+.learn {
+  width: min(760px, 96vw); max-height: 92vh; border-radius: var(--radius-panel);
+  background: #FBFAFF; padding: 0; overflow: hidden;
+}
+.learn[open] { display: flex; flex-direction: column; }
+.learn-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px 10px; }
+.learn-head h2 { flex: 1; font-size: var(--s-28); font-weight: 800; }
+.learn-body { overflow-y: auto; padding: 0 22px 24px; }
+.learn-body section { margin-top: 18px; }
+.learn-body h3 { font-size: var(--s-20); font-weight: 800; margin-bottom: 6px; }
+.learn-body p { margin: 6px 0; max-width: 66ch; }
+.tile-anatomy { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.big-tile {
+  width: 132px; height: 148px; border-radius: 14px; background: #FFE38A; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 5px 0 rgba(0,0,0,.2);
+}
+.bt-num { position: absolute; top: 8px; left: 10px; font-weight: 700; }
+.bt-sym { font-family: var(--display); font-size: 3.4rem; font-weight: 800; line-height: 1; }
+.bt-name { font-weight: 700; }
+.bt-mass { font-size: 0.85rem; }
+.anatomy-list { margin: 0; padding-left: 1.1em; }
+.anatomy-list li { margin: 6px 0; }
+.glossary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.glossary dt { font-weight: 700; color: #4A5190; }
+.glossary dd { margin: 0; }
+.challenges li { margin: 6px 0; }
+@media (max-width: 560px) {
+  .tile-anatomy { grid-template-columns: 1fr; justify-items: start; }
+  .glossary { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}

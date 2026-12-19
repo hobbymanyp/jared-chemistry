@@ -29,6 +29,7 @@
         <input id="search" type="search" placeholder="Search: gold, Au, 79" autocomplete="off" spellcheck="false">
       </label>
       <button id="surprise" class="btn ghost" type="button">🎲 Surprise me</button>
+      <button id="learnBtn" class="btn ghost" type="button">📘 Learn</button>
       <button id="quizBtn" class="btn primary" type="button">Quiz me</button>
     </div>
   </header>
@@ -42,6 +43,16 @@
     <div class="seg" role="group" aria-label="View">
       <button type="button" data-view="table" aria-pressed="true">Table</button>
       <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+    <div class="colorby">
+      <span class="colorby-label" id="colorByLabel">Color by</span>
+      <div class="seg" role="group" aria-labelledby="colorByLabel" id="colorBy"></div>
+    </div>
+    <div class="timemachine">
+      <label for="year" id="yearLabel">Time machine</label>
+      <input type="range" id="year" min="1660" max="2026" step="1" value="2026">
+      <output id="yearOut" for="year"></output>
+      <button type="button" class="linkish" id="yearReset" hidden>Back to today</button>
     </div>
     <label class="switch">
       <input type="checkbox" id="popToggle">
@@ -96,6 +107,14 @@
           <p id="dAbout"></p>
         </section>
         <section>
+          <h3 id="dAtomTitle">Inside the atom</h3>
+          <div class="d-atom">
+            <div class="d-bohr" id="dBohr"></div>
+            <dl class="d-facts" id="dParticles"></dl>
+          </div>
+          <p class="d-note" id="dAtomNote"></p>
+        </section>
+        <section>
           <h3>What it does and where we use it</h3>
           <ul id="dUses" class="d-uses"></ul>
           <figure class="d-thing" id="dThing" hidden></figure>
@@ -122,7 +141,14 @@
       <span class="q-streak" id="qStreak" aria-live="polite"></span>
       <button type="button" class="icon-btn" id="qClose" aria-label="Close quiz">✕</button>
     </div>
-    <div class="q-progress" aria-hidden="true"><span id="qBar"></span></div>
+    <div id="qStart" class="q-start" hidden>
+      <p class="q-prompt" id="qChoose">Pick your level</p>
+      <div class="q-levels">
+        <button type="button" class="q-level" data-level="explorer"><b id="qExplorer">🧭 Explorer</b><span id="qExplorerHint"></span></button>
+        <button type="button" class="q-level" data-level="scientist"><b id="qScientist">🔬 Scientist</b><span id="qScientistHint"></span></button>
+      </div>
+    </div>
+    <div class="q-progress" id="qProgress" aria-hidden="true"><span id="qBar"></span></div>
     <div id="qPlay">
       <p class="q-count" id="qCount"></p>
       <p class="q-prompt" id="qPrompt"></p>
@@ -138,9 +164,18 @@
       <p class="q-best" id="qBest"></p>
       <div class="q-actions">
         <button type="button" class="btn primary" id="qAgain">Play again</button>
+        <button type="button" class="btn ghost" id="qLevel">Change level</button>
         <button type="button" class="btn ghost" id="qDone">Back to the table</button>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="learn" class="learn" aria-labelledby="learnTitle">
+    <div class="learn-head">
+      <h2 id="learnTitle">How the periodic table works</h2>
+      <button type="button" class="icon-btn" id="learnClose" aria-label="Close">✕</button>
+    </div>
+    <div class="learn-body" id="learnBody"></div>
   </dialog>
 
   <aside id="pop" class="pop" hidden aria-labelledby="popTitle" aria-live="polite">
@@ -161,7 +196,10 @@
   <script src="js/data/elements-3.js"></script>
   <script src="js/data/quiz-bank.js"></script>
   <script src="js/data/images.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n/en.js"></script>
   <script src="js/table.js"></script>
+  <script src="js/learn.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/app.js"></script>
 </body>

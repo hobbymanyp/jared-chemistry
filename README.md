@@ -72,6 +72,14 @@ Prefer clicking? On github.com open the repo, go to **Settings → Pages**, pick
 
 No GitHub? Drag the whole folder onto <https://app.netlify.com/drop> to get a link instantly.
 
+## For students and teachers (grades 4–8)
+
+- **📘 Learn:** a short guide covering what an element is, how to read a tile, what's inside an atom, rows (periods) and columns (groups), metals and nonmetals, solids, liquids and gases, a word list, and "Try this" scavenger-hunt challenges.
+- **Inside the atom:** every element card shows its protons, neutrons and electrons, its electron shells, and a shell diagram.
+- **Color by:** recolor the table by family, by solid/liquid/gas at room temperature, or by metal/nonmetal/metalloid.
+- **Time machine:** slide back through history to see which elements people knew about in a given year.
+- **Quiz levels:** 🧭 Explorer (grade 4 and up: fun facts, symbols, discoveries) and 🔬 Scientist (middle school: protons, periods and groups, metals, states of matter).
+
 ## Pictures
 
 Each element card can show three kinds of pictures, all freely licensed from Wikimedia Commons and credited at the bottom of the card:
