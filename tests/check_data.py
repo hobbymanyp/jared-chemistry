@@ -171,6 +171,9 @@ def check_images():
             problem(f"{where}: image must come from upload.wikimedia.org")
         if "utm_" in img.get("src", ""):
             problem(f"{where}: image address still has tracking parameters")
+        local = img.get("local")
+        if not local or not local.startswith("assets/pics/") or not (ROOT / local).is_file():
+            problem(f"{where}: no saved copy in assets/pics (run scripts/save_images.py)")
         for f in ("page", "credit", "license", "alt", "width", "height") + tuple(extra):
             if not img.get(f):
                 problem(f"{where}: image is missing {f}")

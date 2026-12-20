@@ -350,6 +350,15 @@ dialog::backdrop { background: rgba(10, 14, 40, 0.6); }
   box-shadow: 0 0 0 3px var(--tile-bg, #FFE38A);
 }
 .person figcaption { font-size: 0.78rem; line-height: 1.25; }
+/* Drawings stand in where no free photo exists (or a photo fails to load). */
+.art-swap { display: block; }
+.art-swap svg { display: block; width: 100%; height: auto; }
+.d-photo .art-swap svg, .d-thing .art-swap svg, .sp-photo .art-swap svg { max-height: 230px; border-radius: 14px; }
+.person-art { width: min(220px, 100%); text-align: left; }
+.person-art .art-swap svg { border-radius: 12px; margin-bottom: 6px; box-shadow: 0 0 0 3px var(--tile-bg, #FFE38A); }
+.person-art figcaption { color: #4A5190; }
+.person .art-swap svg { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 4px; }
+.person-art .art-swap svg { width: 100%; height: auto; border-radius: 12px; }
 .d-credits { font-size: 0.72rem; color: #6A6F9C; margin-top: 10px !important; line-height: 1.4; }
 .d-credits a { color: inherit; }
 .sp-photo { display: none; }
