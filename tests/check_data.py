@@ -307,6 +307,19 @@ def check_versions():
             problem(f"index.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
 
 
+def check_cloud_config():
+    """js/cloud-config.js is either null (sign-in off) or a complete Firebase web config."""
+    text = (ROOT / "js" / "cloud-config.js").read_text(encoding="utf-8")
+    if re.search(r"^window\.CLOUD_CONFIG = null;", text, re.M):
+        return
+    for key in ("apiKey", "authDomain", "projectId", "appId"):
+        if not re.search(key + r': "[^"…]+"', text):
+            problem(f"js/cloud-config.js: firebase.{key} is missing or still a placeholder")
+    for key in ("google", "apple"):
+        if not re.search(r"^\s*" + key + r": (true|false)\b", text, re.M):
+            problem(f"js/cloud-config.js: {key} should be true or false")
+
+
 def main():
     elements = load_elements()
     if elements:
@@ -314,6 +327,7 @@ def main():
     bank = check_bank()
     image_count = check_images()
     check_versions()
+    check_cloud_config()
     langs = check_translations(elements, bank) if elements and bank else []
     if problems:
         print(f"{len(problems)} data problem(s):")
