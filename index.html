@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612191808">
+  <link rel="stylesheet" href="css/styles.css?v=202612191823">
 </head>
 <body>
   <a class="skip" href="#ptable" data-i18n="skip">Skip to the table</a>
@@ -137,6 +137,18 @@
       <span class="colorby-label" id="colorByLabel" data-i18n="colorBy.label">Color by</span>
       <div class="seg" role="group" aria-labelledby="colorByLabel" id="colorBy"></div>
     </div>
+    <div class="thermo" id="thermo" hidden>
+      <label for="temp" data-i18n="temp.label">🌡️ Temperature</label>
+      <input type="range" id="temp" min="-273" max="6000" step="1" value="25">
+      <output id="tempOut" for="temp"></output>
+      <div class="temp-presets" id="tempPresets">
+        <button type="button" class="chip" data-temp="-270" data-i18n="temp.space">🌌 Outer space</button>
+        <button type="button" class="chip" data-temp="25" data-i18n="temp.room">🏠 Room</button>
+        <button type="button" class="chip" data-temp="100" data-i18n="temp.water">♨️ Boiling water</button>
+        <button type="button" class="chip" data-temp="1200" data-i18n="temp.lava">🌋 Lava</button>
+        <button type="button" class="chip" data-temp="5500" data-i18n="temp.sun">☀️ Sun’s surface</button>
+      </div>
+    </div>
     <div class="timemachine">
       <label for="year" id="yearLabel" data-i18n="time.label">Time machine</label>
       <input type="range" id="year" min="1660" max="2026" step="1" value="2026">
@@ -201,6 +213,7 @@
           <h3 id="dAtomTitle" data-i18n="atom.title">Inside the atom</h3>
           <div class="d-atom">
             <div class="d-bohr" id="dBohr"></div>
+            <div class="d-dots" id="dDots" hidden></div>
             <dl class="d-facts" id="dParticles"></dl>
           </div>
           <p class="d-note" id="dAtomNote" data-i18n="atom.note"></p>
@@ -282,17 +295,18 @@
 
   <div id="burst" class="burst" aria-hidden="true"></div>
 
-  <script>window.APP_VERSION = "202612191808";</script>
-  <script src="js/data/elements-1.js?v=202612191808"></script>
-  <script src="js/data/elements-2.js?v=202612191808"></script>
-  <script src="js/data/elements-3.js?v=202612191808"></script>
-  <script src="js/data/quiz-bank.js?v=202612191808"></script>
-  <script src="js/data/images.js?v=202612191808"></script>
-  <script src="js/i18n.js?v=202612191808"></script>
-  <script src="js/i18n/en.js?v=202612191808"></script>
-  <script src="js/table.js?v=202612191808"></script>
-  <script src="js/learn.js?v=202612191808"></script>
-  <script src="js/quiz.js?v=202612191808"></script>
-  <script src="js/app.js?v=202612191808"></script>
+  <script>window.APP_VERSION = "202612191823";</script>
+  <script src="js/data/elements-1.js?v=202612191823"></script>
+  <script src="js/data/elements-2.js?v=202612191823"></script>
+  <script src="js/data/elements-3.js?v=202612191823"></script>
+  <script src="js/data/quiz-bank.js?v=202612191823"></script>
+  <script src="js/data/images.js?v=202612191823"></script>
+  <script src="js/data/phase.js?v=202612191823"></script>
+  <script src="js/i18n.js?v=202612191823"></script>
+  <script src="js/i18n/en.js?v=202612191823"></script>
+  <script src="js/table.js?v=202612191823"></script>
+  <script src="js/learn.js?v=202612191823"></script>
+  <script src="js/quiz.js?v=202612191823"></script>
+  <script src="js/app.js?v=202612191823"></script>
 </body>
 </html>

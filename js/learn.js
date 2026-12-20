@@ -47,6 +47,55 @@
   }
 
   var METAL_FAMILIES = ["alkali-metal", "alkaline-earth", "transition-metal", "post-transition", "lanthanide", "actinide"];
+  /* State at any temperature (°C), from melting and boiling points in js/data/phase.js. */
+  function stateAt(number, tempC) {
+    var p = (window.PHASE || {})[number];
+    if (!p || (p[0] == null && p[1] == null)) return "unknown";
+    var melt = p[0], boil = p[1], note = p[2];
+    if (note === "sub") return tempC < boil ? "solid" : "gas";
+    if (note === "nosolid") return tempC < boil ? "liquid" : "gas";
+    if (tempC < melt) return "solid";
+    if (boil == null) return "unknown";
+    return tempC < boil ? "liquid" : "gas";
+  }
+  function phase(number) { return (window.PHASE || {})[number] || [null, null]; }
+  function toF(c) { return Math.round(c * 9 / 5 + 32); }
+
+  /* Valence (outer-shell) electrons for main-group elements; transition and f-block metals vary. */
+  function valence(el) {
+    if (el.number === 2) return 2;
+    if (el.group === 1 || el.group === 2) return el.group;
+    if (el.group >= 13 && el.group <= 18) return el.group - 10;
+    return null;
+  }
+
+  /* Electron dot (Lewis) diagram: the symbol with one dot per valence electron, filling each side once before pairing. */
+  function dotSvg(symbol, count) {
+    var c = 60, d = 34, gap = 7;
+    var sides = [[0, -1], [1, 0], [0, 1], [-1, 0]], used = [0, 0, 0, 0], out = [];
+    for (var i = 0; i < count; i++) used[i % 4]++;
+    if (count === 2 && symbol === "He") used = [2, 0, 0, 0]; // helium's two electrons share one shell: drawn as a pair
+    out.push('<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="' + symbol + ": " + count + '" xmlns="http://www.w3.org/2000/svg">');
+    out.push('<text x="60" y="72" text-anchor="middle" font-size="34" font-weight="800" fill="#17215C" font-family="sans-serif">' + symbol + "</text>");
+    sides.forEach(function (s, k) {
+      for (var j = 0; j < used[k]; j++) {
+        var off = used[k] === 2 ? (j === 0 ? -gap : gap) : 0;
+        var x = c + s[0] * d + (s[0] === 0 ? off : 0), y = c + s[1] * d + (s[1] === 0 ? off : 0) + 0;
+        out.push('<circle class="dot" cx="' + x + '" cy="' + y + '" r="5" fill="#E8456B"/>');
+      }
+    });
+    out.push("</svg>");
+    return out.join("");
+  }
+
+  /* Where an element comes from: stable in nature, radioactive in nature, or made in labs. */
+  function origin(el) {
+    var n = el.number;
+    if (n === 43 || n === 61 || n >= 93) return "lab";
+    if (n >= 84) return "radioactive";
+    return "stable";
+  }
+
   function metalType(el) {
     if (el.category === "metalloid") return "metalloid";
     if (el.category === "unknown") return "unknown";
@@ -69,12 +118,14 @@
       { key: "gas", color: "#D3A9FF" }, { key: "unknown", color: "#C9CCDA" }] },
     { key: "metal", options: [
       { key: "metal", color: "#FFB0A0" }, { key: "metalloid", color: "#8FE3C8" },
-      { key: "nonmetal", color: "#A9C8FF" }, { key: "unknown", color: "#C9CCDA" }] }
+      { key: "nonmetal", color: "#A9C8FF" }, { key: "unknown", color: "#C9CCDA" }] },
+    { key: "origin", options: [
+      { key: "stable", color: "#9FE2BF" }, { key: "radioactive", color: "#FFB36B" }, { key: "lab", color: "#C9B6FF" }] }
   ];
 
-  function colorFor(mode, el) {
-    if (mode === "state" || mode === "metal") {
-      var key = mode === "state" ? state(el.number) : metalType(el);
+  function colorFor(mode, el, tempC) {
+    if (mode === "state" || mode === "metal" || mode === "origin") {
+      var key = mode === "state" ? stateAt(el.number, tempC == null ? 25 : tempC) : mode === "metal" ? metalType(el) : origin(el);
       var opts = COLOR_MODES.filter(function (m) { return m.key === mode; })[0].options;
       return opts.filter(function (o) { return o.key === key; })[0];
     }
@@ -105,6 +156,7 @@
 
   window.Learn = {
     shells: shells, particles: particles, state: state, metalType: metalType,
+    stateAt: stateAt, phase: phase, toF: toF, valence: valence, dotSvg: dotSvg, origin: origin,
     year: year, knownBy: knownBy, COLOR_MODES: COLOR_MODES, colorFor: colorFor, bohrSvg: bohrSvg
   };
 })();

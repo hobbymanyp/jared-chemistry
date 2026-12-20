@@ -115,6 +115,13 @@
       explain: T("q.metalExplain." + mt, V(el)), element: el.number };
   }
 
+  function valenceChoice(el, elements, rng) {
+    var right = window.Learn.valence(el);
+    var wrong = shuffle([1, 2, 3, 4, 5, 6, 7, 8].filter(function (n) { return n !== right; }), rng).slice(0, 3);
+    return choiceQuestion("valence", el, T("q.valence", V(el)), String(right), wrong.map(String),
+      T("q.valenceExplain", V(el, { n: right })), rng);
+  }
+
   function positionChoice(el, elements, rng) {
     if (!el.group) return protonsChoice(el, elements, rng); // lanthanides/actinides have no single group number
     var near = elements.filter(function (e) {
@@ -131,7 +138,7 @@
 
   var PATTERNS = {
     explorer: ["bank", "symbol", "famous", "bank", "discoverer", "bank", "symbol", "famous", "bank", "famous"],
-    scientist: ["protons", "state", "metal", "position", "discoverer", "protons", "state", "metal", "position", "bank"]
+    scientist: ["protons", "state", "metal", "position", "discoverer", "valence", "protons", "valence", "position", "bank"]
   };
 
   /* Picks an element for a school question, balancing the answers so "solid" or "metal" isn't always right. */
@@ -149,10 +156,11 @@
       return pick(these.length ? these : pool, rng);
     }
     if (kind === "position") pool = pool.filter(function (e) { return e.group && e.number <= 86; });
+    if (kind === "valence") pool = pool.filter(function (e) { return window.Learn.valence(e) != null && e.number <= 86; });
     return pick(pool, rng);
   }
 
-  var SCHOOL = { protons: protonsChoice, state: stateChoice, metal: metalChoice, position: positionChoice };
+  var SCHOOL = { protons: protonsChoice, state: stateChoice, metal: metalChoice, position: positionChoice, valence: valenceChoice };
 
   function makeRound(elements, bank, rng, size, level) {
     size = size || 10;
@@ -229,6 +237,7 @@
     mulberry32: mulberry32, shuffle: shuffle,
     symbolTF: symbolTF, famousForChoice: famousForChoice, discovererChoice: discovererChoice, bankTF: bankTF,
     protonsChoice: protonsChoice, stateChoice: stateChoice, metalChoice: metalChoice, positionChoice: positionChoice,
+    valenceChoice: valenceChoice,
     makeRound: makeRound, popQuestion: popQuestion, check: check,
     createSession: createSession, answer: answer, next: next, shouldPop: shouldPop
   };

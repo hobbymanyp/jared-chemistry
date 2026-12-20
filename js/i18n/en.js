@@ -15,6 +15,21 @@ window.I18N.en = {
     "time.all": "Today: all 118 known",
     "time.year": "In {year}: {count} known",
     "time.reset": "Back to today",
+    "colorBy.origin": "Natural or lab-made",
+    "origin.stable": "Natural and stable", "origin.radioactive": "Natural but radioactive", "origin.lab": "Made in labs",
+    "temp.label": "🌡️ Temperature",
+    "temp.count": "At {c} °C ({f} °F): {s} solid, {l} liquid, {g} gas",
+    "temp.deg": "{c} °C ({f} °F)",
+    "temp.space": "🌌 Outer space", "temp.room": "🏠 Room", "temp.water": "♨️ Boiling water", "temp.lava": "🌋 Lava", "temp.sun": "☀️ Sun’s surface",
+    "atom.valence": "Valence electrons",
+    "atom.valenceVaries": "Varies (transition metals share electrons from inner shells too)",
+    "atom.dots": "Electron dot diagram",
+    "atom.melts": "Melts at",
+    "atom.boils": "Boils at",
+    "atom.sublimes": "Turns straight into a gas at {t}",
+    "atom.noSolid": "Never freezes at normal air pressure",
+    "atom.notMeasured": "Not measured (too few atoms ever made)",
+    "atom.origin": "Comes from",
     "atom.title": "Inside the atom",
     "atom.protons": "Protons",
     "atom.neutrons": "Neutrons (about)",
@@ -119,6 +134,8 @@ window.I18N.en = {
     "q.metalExplain.metal": "{name} is a metal. Metals are usually shiny, bendy and great at carrying electricity and heat.",
     "q.metalExplain.nonmetal": "{name} is a nonmetal. Nonmetals are often gases or dull, brittle solids that don’t carry electricity well.",
     "q.metalExplain.metalloid": "{name} is a metalloid. Metalloids are in-between: a bit like metals, a bit like nonmetals. They sit along the ‘staircase’ in the table.",
+    "q.valence": "How many valence (outer-shell) electrons does {name} have?",
+    "q.valenceExplain": "{name} is in group {group}, so it has {n} valence electrons. For groups 1–2 it’s the group number; for groups 13–18, take away 10 (helium is the exception, with 2).",
     "q.position": "Which element sits in period {period}, group {group}?",
     "q.positionExplain": "Rows are periods and columns are groups. {name} is in row (period) {period} and column (group) {group}. Elements in the same group act alike."
   },
@@ -153,6 +170,23 @@ window.I18N.en = {
     '<section><h3>Time machine</h3>',
     '<p>People didn’t always know all 118 elements! Gold, iron and copper have been known for thousands of years. Most were discovered in the 1700s and 1800s, and the newest ones were made in labs after 2000. Drag the <b>Time machine</b> slider to travel through history.</p></section>',
 
+    '<section><h3>Valence electrons and dot diagrams</h3>',
+    '<p>The electrons in an atom’s outermost shell are its <b>valence electrons</b>. They do the work when atoms join together. In groups 1 and 2, the number of valence electrons equals the group number. In groups 13 to 18, take away 10: oxygen is in group 16, so it has 6.</p>',
+    '<p>An <b>electron dot diagram</b> shows them as dots around the symbol. Atoms are most “comfortable” with 8 (hydrogen and helium with 2), which is why the noble gases hardly ever react. Open any main-group element to see its dot diagram.</p></section>',
+
+    '<section><h3>Patterns across the table</h3><ul class="anatomy-list">',
+    '<li><b>Going down a group, atoms get bigger</b>, because each row adds another shell of electrons.</li>',
+    '<li><b>Going right across a period, atoms get smaller</b>, because more protons pull the electrons in tighter.</li>',
+    '<li><b>Group 1 metals get more reactive going down:</b> lithium fizzes in water, potassium bursts into flame, cesium explodes.</li>',
+    '<li><b>Group 17 nonmetals get more reactive going up:</b> fluorine is the most reactive element of all.</li>',
+    '</ul></section>',
+
+    '<section><h3>Melting and boiling</h3>',
+    '<p>Every element melts and boils at its own temperature. Choose <b>Color by → Solid, liquid, gas</b>, then slide the 🌡️ thermometer: at 1,200 °C (as hot as lava) many metals melt, and at the Sun’s surface almost everything is a gas. Open any element to see its melting and boiling points in °C and °F.</p></section>',
+
+    '<section><h3>Natural or made in a lab?</h3>',
+    '<p>Most elements up to uranium (92) are found in nature. Technetium, promethium and everything from neptunium (93) on are made in labs, often just a few atoms at a time. Every element from polonium (84) on is <b>radioactive</b>. Try <b>Color by → Natural or lab-made</b>.</p></section>',
+
     '<section><h3>Word list</h3><dl class="glossary">',
     '<dt>Atom</dt><dd>The smallest piece of an element.</dd>',
     '<dt>Element</dt><dd>A substance made of only one kind of atom.</dd>',
@@ -167,6 +201,10 @@ window.I18N.en = {
     '<dt>Radioactive</dt><dd>An atom that breaks apart over time and gives off energy.</dd>',
     '<dt>Half-life</dt><dd>The time it takes for half of a radioactive sample to break down.</dd>',
     '<dt>Alloy</dt><dd>A mix of metals, like steel (iron + carbon) or bronze (copper + tin).</dd>',
+    '<dt>Valence electrons</dt><dd>The electrons in an atom’s outermost shell, the ones used for bonding.</dd>',
+    '<dt>Melting point</dt><dd>The temperature where a solid turns into a liquid.</dd>',
+    '<dt>Boiling point</dt><dd>The temperature where a liquid turns into a gas.</dd>',
+    '<dt>Synthetic element</dt><dd>An element made by scientists in a lab instead of found in nature.</dd>',
     '</dl></section>',
 
     '<section><h3>Try this</h3><ol class="challenges">',
@@ -176,6 +214,8 @@ window.I18N.en = {
     '<li>Set the Time machine to 1800. How many elements did people know?</li>',
     '<li>Open sodium and chlorine. What do they make together?</li>',
     '<li>Which group has elements that almost never react? (Hint: look for “lazy” in a fun fact.)</li>',
+    '<li>Find the element with 7 valence electrons that is a liquid at room temperature.</li>',
+    '<li>Slide the thermometer to 1,200 °C. Does iron melt? Does gold?</li>',
     '</ol></section>'
   ].join("")
 };

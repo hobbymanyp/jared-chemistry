@@ -101,3 +101,57 @@ test("position question falls back for elements without a group", function () {
   var q = Quiz.positionChoice(ELEMENTS[59], ELEMENTS, Quiz.mulberry32(1));
   assertEqual(q.kind, "protons");
 });
+
+test("state at any temperature", function () {
+  assertEqual(Learn.stateAt(26, 25), "solid");
+  assertEqual(Learn.stateAt(26, 2000), "liquid", "iron melts at 1538 °C");
+  assertEqual(Learn.stateAt(26, 3000), "gas", "iron boils at 2862 °C");
+  assertEqual(Learn.stateAt(80, -50), "solid", "mercury freezes at −38.83 °C");
+  assertEqual(Learn.stateAt(31, 35), "liquid", "gallium melts in your hand");
+  assertEqual(Learn.stateAt(6, 3000), "solid");
+  assertEqual(Learn.stateAt(6, 4000), "gas", "carbon turns straight into gas");
+  assertEqual(Learn.stateAt(2, -270), "liquid", "helium never freezes at normal pressure");
+  assertEqual(Learn.stateAt(118, 25), "unknown");
+  assertEqual(Learn.stateAt(93, 700), "unknown", "neptunium's boiling point was never measured");
+});
+test("room temperature agrees with the stateAt data for all 118", function () {
+  for (var n = 1; n <= 118; n++) assertEqual(Learn.stateAt(n, 25), Learn.state(n), "element " + n);
+});
+test("valence electrons", function () {
+  function v(s) { return Learn.valence(bySym(s)); }
+  assertEqual([v("H"), v("He"), v("Li"), v("C"), v("O"), v("Cl"), v("Ne"), v("Ba"), v("Al"), v("Pb")], [1, 2, 1, 4, 6, 7, 8, 2, 3, 4]);
+  assertEqual(v("Fe"), null, "transition metals vary");
+  assertEqual(v("U"), null);
+});
+test("electron dot diagram draws one dot per valence electron", function () {
+  [["O", 6], ["Na", 1], ["Ne", 8], ["He", 2]].forEach(function (p) {
+    var svg = Learn.dotSvg(p[0], p[1]);
+    assertEqual((svg.match(/class="dot"/g) || []).length, p[1], p[0]);
+  });
+});
+test("where elements come from", function () {
+  assertEqual(Learn.origin(bySym("Fe")), "stable");
+  assertEqual(Learn.origin(bySym("U")), "radioactive");
+  assertEqual(Learn.origin(bySym("Tc")), "lab");
+  assertEqual(Learn.origin(bySym("Pu")), "lab");
+  assertEqual(Learn.origin(bySym("Og")), "lab");
+  assertEqual(Learn.origin(bySym("Bi")), "stable", "bismuth's half-life is far longer than the age of the universe");
+  assertEqual(Learn.origin(bySym("Po")), "radioactive");
+});
+test("temperature-aware coloring and the origin mode", function () {
+  assertEqual(Learn.colorFor("state", bySym("Fe"), 2000).key, "liquid");
+  assertEqual(Learn.colorFor("origin", bySym("Tc")).key, "lab");
+  assertEqual(Learn.toF(100), 212);
+  assertEqual(Learn.toF(-40), -40);
+});
+test("scientist level includes valence questions with the right answer", function () {
+  var seen = false;
+  for (var seed = 1; seed <= 20; seed++) {
+    Quiz.makeRound(ELEMENTS, QUIZ_BANK, Quiz.mulberry32(seed), 10, "scientist").forEach(function (q) {
+      if (q.kind !== "valence") return;
+      seen = true;
+      assertEqual(q.options[q.answerIndex], String(Learn.valence(ELEMENTS[q.element - 1])));
+    });
+  }
+  assert(seen, "valence questions appear");
+});

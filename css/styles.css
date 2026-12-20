@@ -101,8 +101,8 @@ main { margin-top: 12px; }
 .table-scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 2px 10px; scrollbar-color: var(--mat-raised) transparent; }
 .ptable {
   display: grid;
-  grid-template-columns: repeat(18, 52px);
-  grid-template-rows: repeat(7, 58px) 14px repeat(2, 58px);
+  grid-template-columns: 22px repeat(18, 52px);
+  grid-template-rows: 22px repeat(7, 58px) 14px repeat(2, 58px);
   gap: var(--tile-gap);
   width: max-content;
   position: relative;
@@ -173,7 +173,7 @@ main { margin-top: 12px; }
 
 /* ---------- Tablet and up: the table fits the screen ---------- */
 @media (min-width: 720px) {
-  .ptable { grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(7, auto) 12px repeat(2, auto); width: 100%; }
+  .ptable { grid-template-columns: 1.4rem repeat(18, minmax(0, 1fr)); grid-template-rows: 1.5rem repeat(7, auto) 12px repeat(2, auto); width: 100%; }
   .tile { aspect-ratio: 1 / 1.12; }
   .t-sym { font-size: clamp(1rem, 2.1vw, 1.9rem); }
   .t-num { font-size: clamp(0.55rem, 0.8vw, 0.72rem); }
@@ -181,7 +181,7 @@ main { margin-top: 12px; }
   .swipe-hint { display: none; }
 
   .spotlight {
-    grid-column: 3 / 13; grid-row: 1 / 4;
+    grid-column: 4 / 14; grid-row: 2 / 5;
     display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
     margin: 0 4% 6px; padding: 10px 14px; border-radius: var(--radius-panel);
     background: var(--mat-raised); box-shadow: inset 0 0 0 2px rgba(244, 242, 255, 0.08);
@@ -542,3 +542,30 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
   .status:empty { display: none; }
   .banner-art { max-height: 160px; }
 }
+
+/* ---------- Middle-school additions: axis numbers, thermometer, dot diagram ---------- */
+.axis { display: flex; align-items: flex-end; justify-content: center; color: var(--chalk-dim); font-size: 0.72rem; font-weight: 700; }
+.axis-period { align-items: center; justify-content: flex-end; padding-right: 4px; }
+.thermo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; }
+.thermo[hidden] { display: none; }
+.thermo label { color: var(--chalk-dim); font-size: var(--s-14); }
+.thermo input[type="range"] { width: 220px; accent-color: #FF7A93; }
+.thermo output { font-size: var(--s-14); font-weight: 700; }
+.temp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.temp-presets .chip { min-height: 36px; padding: 4px 10px; font-size: 0.8rem; }
+.d-dots { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.d-dots[hidden] { display: none; }
+.d-dots svg { width: 96px; height: 96px; background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 2px #E4E5F5; }
+.d-dots-title { margin: 0; font-weight: 700; color: #4A5190; }
+@media (max-width: 719px) {
+  .thermo input[type="range"] { flex: 1; min-width: 160px; }
+  .temp-presets { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .temp-presets .chip { flex: none; }
+}
+
+/* "Inside the atom": the two diagrams side by side, facts full width below */
+.d-atom { grid-template-columns: auto auto; justify-content: start; align-items: center; }
+.d-atom .d-facts { grid-column: 1 / -1; }
+.d-dots { flex-direction: column; align-items: center; margin-top: 0; }
+.d-dots-title { font-size: var(--s-14); text-align: center; max-width: 12ch; }
+@media (max-width: 420px) { .d-atom { grid-template-columns: auto auto; justify-items: start; } .d-bohr svg { width: 150px; height: 150px; } }

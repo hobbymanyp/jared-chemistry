@@ -283,6 +283,10 @@ def check_versions():
         problem("index.html: window.APP_VERSION is missing")
         return
     refs = re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', html)
+    loaded = {r.split("?")[0] for r in refs}
+    for data in sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "js" / "data").glob("*.js")):
+        if data not in loaded:
+            problem(f"index.html does not load {data}")
     for ref in refs:
         if not ref.endswith("?v=" + app.group(1)):
             problem(f"index.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")

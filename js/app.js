@@ -17,6 +17,7 @@
     popEnabled: PT.store.get("popQuizzes", true),
     colorMode: PT.store.get("colorMode", "family"),
     year: null, // null = today (everything known)
+    temp: 25, // °C, for "Color by: solid, liquid, gas"
     level: PT.store.get("quizLevel", "explorer"),
     session: null
   };
@@ -39,10 +40,10 @@
   function tagLabel(key) { var tg = PT.tagInfo(key); return tg.emoji + " " + t("tag." + key); }
   function yearText(e) { return e.year === "Ancient" ? t("year.ancient") : e.year; }
 
-  function colorOf(el) { return Learn.colorFor(state.colorMode, el).color; }
+  function colorOf(el) { return Learn.colorFor(state.colorMode, el, state.temp).color; }
   function legendLabel(key) {
     if (state.colorMode === "family") return catLabel(key);
-    return t((state.colorMode === "state" ? "state." : "metal.") + key);
+    return t({ state: "state.", metal: "metal.", origin: "origin." }[state.colorMode] + key);
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
@@ -84,19 +85,35 @@
         '<span class="t-num">' + e.number + '</span><span class="t-sym">' + esc(e.symbol) +
         '</span><span class="t-name"></span><span class="t-mass">' + esc(e.mass) + "</span>");
       b.type = "button";
-      b.style.gridColumn = p.col;
-      b.style.gridRow = p.row;
+      b.style.gridColumn = p.col + 1;
+      b.style.gridRow = p.row + 1;
       b.dataset.n = e.number;
       table.appendChild(b);
       tiles[e.number] = b;
     });
     [["57–71", 6], ["89–103", 7]].forEach(function (pair) {
       var ph = el("div", "placeholder", pair[0]);
-      ph.style.gridColumn = 3;
-      ph.style.gridRow = pair[1];
+      ph.style.gridColumn = 4;
+      ph.style.gridRow = pair[1] + 1;
       ph.setAttribute("aria-hidden", "true");
       table.appendChild(ph);
     });
+
+    // Group numbers across the top and period numbers down the side, like a printed periodic table.
+    for (var g = 1; g <= 18; g++) {
+      var gl = el("div", "axis axis-group", String(g));
+      gl.style.gridColumn = g + 1;
+      gl.style.gridRow = 1;
+      gl.dataset.group = g;
+      table.appendChild(gl);
+    }
+    for (var r = 1; r <= 7; r++) {
+      var pl = el("div", "axis axis-period", String(r));
+      pl.style.gridColumn = 1;
+      pl.style.gridRow = r + 1;
+      pl.dataset.period = r;
+      table.appendChild(pl);
+    }
 
     table.addEventListener("click", function (ev) {
       var tile = ev.target.closest(".tile");
@@ -191,6 +208,19 @@
       applyFilters();
     });
 
+    var temp = $("temp");
+    function setTemp(c) {
+      state.temp = c;
+      temp.value = c;
+      recolor();
+      applyFilters();
+    }
+    temp.addEventListener("input", function () { setTemp(parseInt(temp.value, 10)); });
+    $("tempPresets").addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-temp]");
+      if (b) setTemp(parseInt(b.dataset.temp, 10));
+    });
+
     var yr = $("year");
     yr.addEventListener("input", function () {
       var y = parseInt(yr.value, 10);
@@ -236,7 +266,7 @@
       PT.filterByTag(ELEMENTS, state.tag).forEach(function (n) { tagged[n] = true; });
       Object.keys(set).forEach(function (n) { if (!tagged[n]) delete set[n]; });
     }
-    if (state.cat) Object.keys(set).forEach(function (n) { if (Learn.colorFor(state.colorMode, byN[n]).key !== state.cat) delete set[n]; });
+    if (state.cat) Object.keys(set).forEach(function (n) { if (Learn.colorFor(state.colorMode, byN[n], state.temp).key !== state.cat) delete set[n]; });
     if (state.year != null) Object.keys(set).forEach(function (n) { if (Learn.year(byN[n]) > state.year) delete set[n]; });
     return set;
   }
@@ -249,6 +279,13 @@
     document.querySelectorAll("#legend .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)); });
     document.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
     document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === state.colorMode)); });
+    var stateMode = state.colorMode === "state";
+    $("thermo").hidden = !stateMode;
+    if (stateMode) {
+      var counts = { solid: 0, liquid: 0, gas: 0, unknown: 0 };
+      ELEMENTS.forEach(function (e) { counts[Learn.stateAt(e.number, state.temp)]++; });
+      $("tempOut").textContent = t("temp.count", { c: state.temp, f: Learn.toF(state.temp), s: counts.solid, l: counts.liquid, g: counts.gas });
+    }
     var known = state.year == null ? 118 : Learn.knownBy(ELEMENTS, state.year).length;
     $("yearOut").textContent = state.year == null ? t("time.all") : t("time.year", { year: state.year, count: known });
     $("yearReset").hidden = state.year == null;
@@ -312,7 +349,7 @@
     $("dWhen").textContent = yearText(e);
     $("dPrize").textContent = e.prize;
 
-    var pt = Learn.particles(e), sh = Learn.shells(e.number), st = Learn.state(e.number), mt = Learn.metalType(e);
+    var pt = Learn.particles(e), sh = Learn.shells(e.number), st = Learn.state(e.number), mt = Learn.metalType(e), va = Learn.valence(e);
     $("dBohr").innerHTML = Learn.bohrSvg(e.number, e.symbol, colorOf(e));
     $("dParticles").innerHTML =
       "<dt>" + esc(t("atom.protons")) + "</dt><dd>" + pt.protons + "</dd>" +
@@ -320,7 +357,12 @@
       "<dt>" + esc(t("atom.electrons")) + "</dt><dd>" + pt.electrons + "</dd>" +
       "<dt>" + esc(t("atom.shells")) + "</dt><dd>" + sh.join(", ") + "</dd>" +
       "<dt>" + esc(t("atom.state")) + "</dt><dd>" + esc(t("state." + st)) + "</dd>" +
-      "<dt>" + esc(t("atom.type")) + "</dt><dd>" + esc(t("metal." + mt)) + "</dd>";
+      "<dt>" + esc(t("atom.type")) + "</dt><dd>" + esc(t("metal." + mt)) + "</dd>" +
+      "<dt>" + esc(t("atom.valence")) + "</dt><dd>" + esc(va == null ? t("atom.valenceVaries") : String(va)) + "</dd>" +
+      tempRows(e) +
+      "<dt>" + esc(t("atom.origin")) + "</dt><dd>" + esc(t("origin." + Learn.origin(e))) + "</dd>";
+    $("dDots").innerHTML = va == null ? "" : '<p class="d-dots-title">' + esc(t("atom.dots")) + "</p>" + Learn.dotSvg(e.symbol, va);
+    $("dDots").hidden = va == null;
 
     var pics = IMAGES[e.number] || {}, credits = [];
     fillFigure($("dPhoto"), pics.photo, null, t("img.sample", { name: e.name }));
@@ -339,6 +381,16 @@
     $("dNext").disabled = e.number === 118;
     drawer.querySelector(".drawer-body").scrollTop = 0;
     if (state.viewed.indexOf(e.number) < 0) state.viewed.push(e.number);
+  }
+
+  function degrees(c) { return t("temp.deg", { c: Math.round(c * 10) / 10, f: Learn.toF(c) }); }
+  function tempRows(e) {
+    var p = Learn.phase(e.number), melt, boil;
+    if (p[2] === "sub") { melt = t("atom.sublimes", { t: degrees(p[1]) }); boil = null; }
+    else if (p[2] === "nosolid") { melt = t("atom.noSolid"); boil = degrees(p[1]); }
+    else { melt = p[0] == null ? t("atom.notMeasured") : degrees(p[0]); boil = p[1] == null ? t("atom.notMeasured") : degrees(p[1]); }
+    return "<dt>" + esc(t("atom.melts")) + "</dt><dd>" + esc(melt) + "</dd>" +
+      (boil == null ? "" : "<dt>" + esc(t("atom.boils")) + "</dt><dd>" + esc(boil) + "</dd>");
   }
 
   function openDrawer(n, from) {
