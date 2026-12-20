@@ -409,6 +409,13 @@
     drawer.querySelector(".drawer-body").scrollTop = 0;
     if (state.viewed.indexOf(e.number) < 0) state.viewed.push(e.number);
     Progress.see(e.number);
+    var units = Course.unitsFor(e.number);
+    $("dCourse").hidden = !units.length;
+    $("dCourseChips").innerHTML = units.map(function (id) {
+      var m = Course.meta(id);
+      return '<a class="d-course-chip" href="course.html?lang=' + i18n.lang() + "#" + id + '">' + m.emoji + " " +
+        esc(t("course.unitN", { n: Course.units().indexOf(m) + 1 })) + ": " + esc(t("unit." + id)) + "</a>";
+    }).join("");
   }
 
   function degrees(c) { return t("temp.deg", { c: Math.round(c * 10) / 10, f: Learn.toF(c) }); }
@@ -633,6 +640,20 @@
   function openReview() {
     var list = Progress.due();
     if (!list.length) return;
+    if (list.some(function (id) { return typeof id === "string"; }) && !Course.ready(i18n.lang())) {
+      // Course cards need their unit's text first. If it can't load (offline), review the rest.
+      Course.load(i18n.lang(), function () { startReview(Course.reviewable(list)); });
+      return;
+    }
+    startReview(Course.reviewable(list));
+  }
+  function reviewFailed() {
+    var b = $("reviewBtn"), text = b.textContent;
+    b.textContent = t("course.loadFailed");
+    setTimeout(function () { b.textContent = text; }, 3000);
+  }
+  function startReview(list) {
+    if (!list.length) return reviewFailed();
     hidePop();
     if (me.open) me.close();
     rv = { list: list, i: 0 };
@@ -642,7 +663,23 @@
     if (!review.open) review.showModal();
   }
   function showReviewCard() {
-    var e = byN[rv.list[rv.i]], pic = (IMAGES[e.number] || {}).photo;
+    var id = rv.list[rv.i];
+    $("rCount").textContent = t("review.count", { i: rv.i + 1, total: rv.list.length });
+    $("rAnswer").hidden = true;
+    $("rShow").hidden = false;
+    $("rYes").hidden = $("rNo").hidden = true;
+    review.classList.toggle("is-course", typeof id === "string");
+    if (typeof id === "string") { // a course card: its question, under the unit's emoji
+      var c = Course.card(id), m = Course.meta(c.unit);
+      review.style.setProperty("--tile-bg", "#FFE38A");
+      $("rPhoto").innerHTML = '<span class="r-course-q">' + c.front + "</span>";
+      $("rTile").innerHTML = '<span class="r-num">' + esc(t("course.unitN", { n: Course.units().indexOf(m) + 1 })) + '</span><span class="r-sym">' + m.emoji + "</span>";
+      $("rAsk").textContent = t("course.reviewAsk");
+      $("rShow").focus();
+      return;
+    }
+    $("rAsk").textContent = t("review.ask");
+    var e = byN[id], pic = (IMAGES[e.number] || {}).photo;
     review.style.setProperty("--tile-bg", artColor(e));
     $("rCount").textContent = t("review.count", { i: rv.i + 1, total: rv.list.length });
     $("rPhoto").innerHTML = pic ? imgTag(pic, t("img.sample", { name: "?" }), e.number, "sample")
@@ -654,7 +691,16 @@
     $("rShow").focus();
   }
   function showReviewAnswer() {
-    var e = byN[rv.list[rv.i]];
+    var id = rv.list[rv.i];
+    if (typeof id === "string") {
+      $("rAnswer").innerHTML = '<p class="r-course-a">' + Course.card(id).back + "</p>";
+      $("rAnswer").hidden = false;
+      $("rShow").hidden = true;
+      $("rYes").hidden = $("rNo").hidden = false;
+      $("rYes").focus();
+      return;
+    }
+    var e = byN[id];
     $("rAnswer").innerHTML = '<p class="r-name">' + nameSayHtml(e) + " " + e.emoji + "</p><p>" +
       esc(t("review.usedFor", { use: e.uses[0] })) + '</p><p class="r-fun">' + esc(e.funFact) + "</p>";
     $("rAnswer").hidden = false;
@@ -743,6 +789,9 @@
     $("meMastered").hidden = !st.mastered;
     $("meReview").hidden = !st.due;
     $("meBests").innerHTML = bestsHtml();
+    var cs = Course.summary();
+    $("meCourse").textContent = t("course.meLine", { done: cs.done, total: cs.total }) +
+      (cs.final == null ? "" : (i18n.lang() === "zh" ? "" : " ") + t("course.meFinal", { score: cs.final }));
   }
   function openMe() {
     hidePop();
@@ -825,6 +874,7 @@
       });
     });
     $("tagline").textContent = t(canHover ? "tagline.hover" : "tagline.tap");
+    $("courseCta").href = $("meCourseLink").href = "course.html?lang=" + i18n.lang();
     var h1 = document.querySelector(".banner h1");
     if (h1) h1.classList.toggle("is-long", t("title").length > 20); // long titles (French) get a smaller size
     document.title = t("title") + " · " + t("maker");
@@ -902,6 +952,7 @@
     var m = /[?&]el=(\d{1,3})\b/.exec(window.location.search), n = m && parseInt(m[1], 10);
     if (n >= 1 && n <= 118) { openedFromAddress = true; openDrawer(n, tiles[n]); }
     else if (/[?&]me=1\b/.test(window.location.search)) { openedFromAddress = true; openMe(); }
+    else if (/[?&]review=1\b/.test(window.location.search)) { openedFromAddress = true; openReview(); }
   }
   var startLang = i18n.initial(PT.store.get("lang", null));
   if (startLang !== "en") setLanguage(startLang);

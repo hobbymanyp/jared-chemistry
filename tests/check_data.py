@@ -234,8 +234,11 @@ def check_translations(elements, bank):
             problem(f"{lang}: could not read translation files ({err})")
             continue
         ui = pack.get("ui", {})
+        course_done = lang in course_langs()
         for key, text in en_keys.items():
             if key not in ui:
+                if not course_done and key.startswith(("course.", "unit.")) and key not in COURSE_EVERY_LANG:
+                    continue  # the course isn't translated into this language yet: English shows instead
                 problem(f"{lang}: missing ui key {key}")
                 continue
             want = set(re.findall(r"\{(\w+)\}", text))
@@ -295,16 +298,287 @@ def check_versions():
         return
     refs = re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', html)
     loaded = {r.split("?")[0] for r in refs}
-    games = (ROOT / "games.html").read_text(encoding="utf-8")
-    for ref in re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', games):
-        if not ref.endswith("?v=" + app.group(1)):
-            problem(f"games.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+    for page in ("games.html", "course.html"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        for ref in re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', text):
+            if not ref.endswith("?v=" + app.group(1)):
+                problem(f"{page}: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+        if f'window.APP_VERSION = "{app.group(1)}"' not in text:
+            problem(f"{page}: window.APP_VERSION should be {app.group(1)} (run scripts/bump-version.sh)")
     for data in sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "js" / "data").glob("*.js")):
         if data not in loaded:
             problem(f"index.html does not load {data}")
     for ref in refs:
         if not ref.endswith("?v=" + app.group(1)):
             problem(f"index.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+
+
+# ---------------------------------------------------------------- the chemistry course
+COURSE = ROOT / "js" / "course"
+COURSE_EVERY_LANG = {"course.cta", "course.open", "course.notYet"}  # needed before a language's course is done
+COURSE_KEEP = {"answer", "kind", "formula"}  # never translated
+ALLOWED_TAGS = {"<b>", "</b>", "<i>", "</i>", "<sub>", "</sub>", "<sup>", "</sup>"}
+UNIT_KEYS = {"lessons", "keys", "equations", "labs", "mistakes", "questions", "map"}
+
+
+def course_units():
+    return js_json(COURSE / "units.js", "COURSE_UNITS =")
+
+
+def course_langs():
+    m = re.search(r"window\.COURSE_LANGS = (\[[^\]]*\]);", (COURSE / "units.js").read_text(encoding="utf-8"))
+    return json.loads(m.group(1)) if m else ["en"]
+
+
+def course_file(lang, name):
+    """Reads js/course/<lang>/<name>.js: (window.COURSE_DATA = window.COURSE_DATA || {})["<lang>.<name>"] = {...};"""
+    path = COURSE / lang / f"{name}.js"
+    text = path.read_text(encoding="utf-8")
+    key = f'["{lang}.{name}"] = '
+    if key not in text:
+        raise ValueError(f"wrapper must assign COURSE_DATA[\"{lang}.{name}\"]")
+    start = text.index(key) + len(key)
+    return json.loads(text[start:text.rindex("}") + 1])
+
+
+def words(s):
+    return len(re.sub(r"<[^>]+>", " ", s).split())
+
+
+def check_markup(where, value):
+    """Every string in the course may use only <b> <i> <sub> <sup>."""
+    if isinstance(value, str):
+        tags = re.findall(r"<[^>]*>", value)
+        bad = [t for t in tags if t not in ALLOWED_TAGS]
+        if bad or "<" in re.sub(r"<[^>]*>", "", value):
+            problem(f"{where}: only <b> <i> <sub> <sup> are allowed: {bad or value[:60]}")
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            check_markup(f"{where}[{i}]", v)
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            check_markup(f"{where}.{k}", v)
+
+
+def formula_atoms(formula, symbols):
+    """Counts atoms in one formula like Ca(OH)2 or NH4^+ (charges and state labels ignored)."""
+    f = re.sub(r"\((s|l|g|aq)\)", "", formula)
+    f = re.sub(r"\^\d*[+-]", "", f)
+    pos = 0
+
+    def group():
+        nonlocal pos
+        counts = {}
+        while pos < len(f) and f[pos] != ")":
+            if f[pos] == "(":
+                pos += 1
+                inner = group()
+                if pos >= len(f) or f[pos] != ")":
+                    raise ValueError("unclosed (")
+                pos += 1
+            else:
+                m = re.match(r"[A-Z][a-z]?", f[pos:])
+                if not m:
+                    raise ValueError(f"unexpected {f[pos:]!r}")
+                if m.group(0) not in symbols:
+                    raise ValueError(f"{m.group(0)} is not an element")
+                inner = {m.group(0): 1}
+                pos += len(m.group(0))
+            n = re.match(r"\d+", f[pos:])
+            k = int(n.group(0)) if n else 1
+            pos += len(n.group(0)) if n else 0
+            for el, c in inner.items():
+                counts[el] = counts.get(el, 0) + c * k
+        return counts
+
+    counts = group()
+    if pos != len(f):
+        raise ValueError("unmatched )")
+    return counts
+
+
+def side_atoms(side, symbols):
+    total = {}
+    for term in side.split(" + "):
+        m = re.fullmatch(r"(\d*)(\S+)", term.strip())
+        if not m:
+            raise ValueError(f"bad term {term!r}")
+        k = int(m.group(1)) if m.group(1) else 1
+        for el, c in formula_atoms(m.group(2), symbols).items():
+            total[el] = total.get(el, 0) + c * k
+    return total
+
+
+def side_charge(side):
+    total = 0
+    for term in side.split(" + "):
+        m = re.fullmatch(r"(\d*)(\S+)", term.strip())
+        k = int(m.group(1)) if m and m.group(1) else 1
+        for n, sign in re.findall(r"\^(\d*)([+-])", term):
+            total += k * (int(n) if n else 1) * (1 if sign == "+" else -1)
+    return total
+
+
+def balanced(equation, symbols):
+    """True if both sides of `a + b → c` have the same atoms and the same charge."""
+    parts = equation.split(" → ")
+    if len(parts) != 2:
+        raise ValueError("needs exactly one ' → '")
+    return side_atoms(parts[0], symbols) == side_atoms(parts[1], symbols) and side_charge(parts[0]) == side_charge(parts[1])
+
+
+def map_depth(node, where, depth=1):
+    if not isinstance(node, dict) or not isinstance(node.get("label"), str) or not node["label"]:
+        problem(f"{where}: every map node needs a label")
+        return
+    if len(node["label"]) > 48:
+        problem(f"{where}: map label longer than 48 characters: {node['label']}")
+    kids = node.get("children", [])
+    if kids and depth >= 3:
+        problem(f"{where}: the mind map may be at most 3 levels deep")
+    for i, k in enumerate(kids):
+        map_depth(k, f"{where}.children[{i}]", depth + 1)
+
+
+def check_unit(uid, u, lessons, symbols):
+    where = f"course en/{uid}"
+    if set(u) != UNIT_KEYS:
+        problem(f"{where}: fields must be {sorted(UNIT_KEYS)}, got {sorted(u)}")
+        return
+    check_markup(where, u)
+    n = int(uid[1:])
+    if not 3 <= len(u["lessons"]) <= 4 or len(u["lessons"]) != lessons:
+        problem(f"{where}: {len(u['lessons'])} lessons; units.js says {lessons} (3-4 allowed)")
+    for i, les in enumerate(u["lessons"]):
+        body = les.get("body")
+        if not les.get("title") or not isinstance(body, list) or not body:
+            problem(f"{where} lesson {i + 1}: needs a title and a body")
+            continue
+        text = " ".join(b if isinstance(b, str) else " ".join(b) for b in body)
+        if any(not (isinstance(b, str) or (isinstance(b, list) and b and all(isinstance(x, str) and x for x in b))) for b in body):
+            problem(f"{where} lesson {i + 1}: body blocks are paragraphs (strings) or bullet lists (lists of strings)")
+        if words(text) > 260:
+            problem(f"{where} lesson {i + 1}: {words(text)} words (at most 260)")
+    if not 6 <= len(u["keys"]) <= 8 or any(not k.get("front") or not k.get("back") for k in u["keys"]):
+        problem(f"{where}: needs 6-8 key points, each with a front and a back")
+    eqs = u["equations"]
+    if len(eqs) > 4 or (6 <= n <= 12 and n != 10 and len(eqs) < 2):
+        problem(f"{where}: {len(eqs)} equations (0-4; at least 2 in units 6-12 except unit 10)")
+    for i, e in enumerate(eqs):
+        if not (e.get("words") and e.get("formula") and e.get("note")):
+            problem(f"{where} equation {i + 1}: needs words, formula and note")
+            continue
+        try:
+            if not balanced(e["formula"], symbols):
+                problem(f"{where} equation {i + 1}: {e['formula']} does not balance")
+        except ValueError as err:
+            problem(f"{where} equation {i + 1}: {e['formula']}: {err}")
+    if not 1 <= len(u["labs"]) <= 2:
+        problem(f"{where}: needs 1-2 labs")
+    for i, lab in enumerate(u["labs"]):
+        if lab.get("kind") not in ("home", "class"):
+            problem(f"{where} lab {i + 1}: kind must be home or class")
+        for f in ("title", "safety", "result", "why"):
+            if not lab.get(f):
+                problem(f"{where} lab {i + 1}: missing {f}")
+        for f in ("materials", "steps"):
+            if not (isinstance(lab.get(f), list) and lab[f] and all(lab[f])):
+                problem(f"{where} lab {i + 1}: {f} must be a list")
+    if n != 12 and not any(lab.get("kind") == "home" for lab in u["labs"]):
+        problem(f"{where}: needs at least one lab that is safe at home")
+    if not 4 <= len(u["mistakes"]) <= 5 or any(not m.get("wrong") or not m.get("right") for m in u["mistakes"]):
+        problem(f"{where}: needs 4-5 mistakes, each with wrong and right")
+    qs = u["questions"]
+    if len(qs) != 10:
+        problem(f"{where}: needs exactly 10 questions, has {len(qs)}")
+    tables = 0
+    for i, q in enumerate(qs):
+        opts = q.get("options")
+        if not q.get("q") or not q.get("explain"):
+            problem(f"{where} question {i + 1}: needs q and explain")
+        if not (isinstance(opts, list) and len(opts) == 4 and all(opts) and len(set(opts)) == 4):
+            problem(f"{where} question {i + 1}: needs 4 different options")
+        elif any(re.search(r"\b(all|none|both) of the (above|options)\b", o, re.I) for o in opts):
+            problem(f"{where} question {i + 1}: 'all/none of the above' breaks when options are shuffled")
+        if q.get("answer") not in (0, 1, 2, 3):
+            problem(f"{where} question {i + 1}: answer must be 0-3")
+        if "table" in q:
+            tables += 1
+            t = q["table"]
+            if not (isinstance(t, list) and len(t) >= 2 and all(isinstance(r, list) and len(r) == len(t[0]) and all(isinstance(c, str) for c in r) for r in t)):
+                problem(f"{where} question {i + 1}: table must be rows of strings, all the same length")
+        if set(q) - {"q", "options", "answer", "explain", "table"}:
+            problem(f"{where} question {i + 1}: unknown fields {sorted(set(q) - {'q', 'options', 'answer', 'explain', 'table'})}")
+    if tables > 1:
+        problem(f"{where}: at most one question with a table")
+    map_depth(u["map"], f"{where} map")
+
+
+def same_shape(where, en, tr, key=None):
+    """A translation must have text wherever English has text, and lists of the same length."""
+    if key in COURSE_KEEP:
+        return
+    if isinstance(en, str):
+        if not (isinstance(tr, str) and tr.strip()):
+            problem(f"{where}: missing translation")
+    elif isinstance(en, list):
+        if not isinstance(tr, list) or len(tr) != len(en):
+            problem(f"{where}: should be a list of {len(en)}")
+            return
+        for i, (a, b) in enumerate(zip(en, tr)):
+            same_shape(f"{where}[{i}]", a, b)
+    elif isinstance(en, dict):
+        if not isinstance(tr, dict):
+            problem(f"{where}: missing")
+            return
+        for k, v in en.items():
+            same_shape(f"{where}.{k}", v, tr.get(k), k)
+
+
+def check_course(elements):
+    """The course: units.js, every unit and the guide in English, and the same shape in every finished language."""
+    symbols = {e["symbol"] for e in elements}
+    try:
+        units = course_units()
+        langs = course_langs()
+    except (OSError, ValueError) as err:
+        problem(f"js/course/units.js: {err}")
+        return 0
+    if [u.get("id") for u in units] != [f"u{i}" for i in range(1, 13)]:
+        problem("js/course/units.js: needs the 12 units u1-u12 in order")
+    for u in units:
+        if any(not (isinstance(n, int) and 1 <= n <= 118) for n in u.get("elements", [])):
+            problem(f"units.js {u.get('id')}: element numbers must be 1-118")
+        if not u.get("emoji") or not u.get("ngss"):
+            problem(f"units.js {u.get('id')}: needs an emoji and NGSS codes")
+    if langs[:1] != ["en"] or any(l not in LANGS for l in langs[1:]):
+        problem(f"units.js: COURSE_LANGS must start with en and use only {LANGS}: {langs}")
+    english = {}
+    for name in ["about"] + [u["id"] for u in units]:
+        try:
+            english[name] = course_file("en", name)
+        except (OSError, ValueError) as err:
+            problem(f"course en/{name}: {err}")
+    if "about" in english:
+        a = english["about"]
+        check_markup("course en/about", a)
+        if set(a) != {"intro", "plan", "tests"} or any(not (isinstance(a[k], list) and a[k] and all(a[k])) for k in a):
+            problem("course en/about: needs intro, plan and tests, each a list of strings")
+        elif len(a["plan"]) != 14:
+            problem(f"course en/about: the plan needs 14 weeks, has {len(a['plan'])}")
+    for u in units:
+        if u["id"] in english:
+            check_unit(u["id"], english[u["id"]], u.get("lessons"), symbols)
+    for lang in langs[1:]:
+        for name, en in english.items():
+            try:
+                tr = course_file(lang, name)
+            except (OSError, ValueError) as err:
+                problem(f"course {lang}/{name}: {err}")
+                continue
+            check_markup(f"course {lang}/{name}", tr)
+            same_shape(f"course {lang}/{name}", en, tr)
+    return sum(len(u.get("questions", [])) for k, u in english.items() if k != "about")
 
 
 def check_cloud_config():
@@ -328,13 +602,15 @@ def main():
     image_count = check_images()
     check_versions()
     check_cloud_config()
+    course_questions = check_course(elements or [])
     langs = check_translations(elements, bank) if elements and bank else []
     if problems:
         print(f"{len(problems)} data problem(s):")
         for p in problems:
             print("  - " + p)
         sys.exit(1)
-    print(f"118 elements OK, {len(bank)} quiz statements OK, {image_count} images OK, languages OK: en {' '.join(langs)}")
+    print(f"118 elements OK, {len(bank)} quiz statements OK, {image_count} images OK, languages OK: en {' '.join(langs)}; "
+          f"course OK: 12 units, {course_questions} questions, languages {' '.join(course_langs())}")
 
 
 if __name__ == "__main__":

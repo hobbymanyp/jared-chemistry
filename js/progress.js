@@ -7,10 +7,14 @@
   var GAPS = [1, 2, 4, 7, 15, 30, 60];  // days until the next review, by step
   var MASTERED = 5;                      // recalled after a 15-day gap: "remembered well"
   var SESSION = 10;                      // most cards in one review
-  var SYNCED = /^(cards|bestScore|dig\.best|atom\.soloBest|dig\.day\..+|hunt\.best\..+)$/;
+  var SYNCED = /^(cards|bestScore|dig\.best|atom\.soloBest|dig\.day\..+|hunt\.best\..+|course\.(u([1-9]|1[0-2])\.(r[1-4]|test)|final))$/;
+  /* A card is an element (1–118) or a course card: unit, kind (key point, equation, lab, mistake), number. */
+  var COURSE_CARD = /^u([1-9]|1[0-2])\.[kelm][1-9]\d?$/;
   var listeners = [], quiet = false;
 
   function isSynced(key) { return SYNCED.test(key); }
+  function isElement(id) { return /^\d+$/.test(String(id)) && +id >= 1 && +id <= 118; }
+  function isCardId(id) { return isElement(id) || COURSE_CARD.test(String(id)); }
 
   /* Day number in the kid's own time zone, so "due today" turns over at their midnight. */
   function today(now) {
@@ -34,18 +38,25 @@
     saveCard(n, { s: s, d: today(now) + GAPS[s], l: now == null ? Date.now() : now });
   }
 
-  /* Element numbers due for review, most overdue first. */
+  /* Cards due for review, most overdue first: element numbers as numbers, course cards as ids like "u7.k1". */
+  function byId(a, b) {
+    var ea = isElement(a), eb = isElement(b);
+    if (ea && eb) return a - b;
+    if (ea !== eb) return ea ? -1 : 1;
+    return a < b ? -1 : a > b ? 1 : 0;
+  }
   function due(now, limit) {
     var all = cards(), day = today(now);
     return Object.keys(all).filter(function (n) { return all[n].d <= day; })
-      .sort(function (a, b) { return all[a].d - all[b].d || a - b; })
-      .slice(0, limit || SESSION).map(Number);
+      .sort(function (a, b) { return all[a].d - all[b].d || byId(a, b); })
+      .slice(0, limit || SESSION).map(function (n) { return isElement(n) ? Number(n) : n; });
   }
 
   function stats(now) {
     var all = cards(), day = today(now), keys = Object.keys(all);
     return {
-      explored: keys.length,
+      explored: keys.filter(isElement).length,
+      courseCards: keys.filter(function (n) { return !isElement(n); }).length,
       due: keys.filter(function (n) { return all[n].d <= day; }).length,
       mastered: keys.filter(function (n) { return all[n].s >= MASTERED; }).length
     };
@@ -54,7 +65,7 @@
   /* ---------- Copying and merging (two devices, or a device and the account) ---------- */
   function goodNumber(v) { return typeof v === "number" && isFinite(v) && v >= 0; }
   function goodCard(n, c) {
-    return +n >= 1 && +n <= 118 && c && c.s === Math.floor(c.s) && c.s >= 0 && c.s < GAPS.length &&
+    return isCardId(n) && c && c.s === Math.floor(c.s) && c.s >= 0 && c.s < GAPS.length &&
       goodNumber(c.d) && goodNumber(c.l);
   }
   function newer(a, b) { // the card changed last wins; ties broken the same way from either side
@@ -135,7 +146,7 @@
 
   window.Progress = {
     GAPS: GAPS, MASTERED: MASTERED, today: today, card: card, see: see, grade: grade, due: due, stats: stats,
-    isSynced: isSynced, merge: merge, snapshot: snapshot, apply: apply, toCode: toCode, importCode: importCode,
+    isSynced: isSynced, isCardId: isCardId, merge: merge, snapshot: snapshot, apply: apply, toCode: toCode, importCode: importCode,
     clear: clear, onChange: onChange
   };
 })();

@@ -5,7 +5,7 @@
 <!-- Loads each page at phone and laptop width and checks that a tap on the language button reaches its menu. -->
 <pre id="results">Running…</pre>
 <script>
-  var cases = [["../index.html", 390], ["../index.html", 1200], ["../games.html", 390], ["../games.html", 1200]], done = 0, bad = [];
+  var cases = [["../index.html", 390], ["../index.html", 1200], ["../games.html", 390], ["../games.html", 1200], ["../course.html", 390], ["../course.html", 1200]], done = 0, bad = [];
   cases.forEach(function (c) {
     var f = document.createElement("iframe");
     f.style.cssText = "width:" + c[1] + "px;height:800px;border:0";
@@ -15,6 +15,8 @@
         var d = f.contentDocument, face = d.querySelector(".lang-face"), r = face.getBoundingClientRect();
         var hit = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         if (!hit || hit.id !== "lang") bad.push(c[0] + " at " + c[1] + "px: tap lands on " + (hit ? hit.tagName + "." + hit.className : "nothing"));
+        var rb = d.getElementById("reviewBtn"); // nothing due: the Review button must really be gone
+        if (rb && rb.hidden && getComputedStyle(rb).display !== "none") bad.push(c[0] + " at " + c[1] + "px: a hidden Review button still shows");
         if (++done === cases.length) document.getElementById("results").textContent = bad.length ? "TAP CHECK FAILED\n" + bad.join("\n") : "TAP CHECK PASSED";
       }, 1200);
     };

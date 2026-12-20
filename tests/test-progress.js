@@ -116,3 +116,43 @@ test("progress: clear() forgets progress but keeps settings", function () {
   assertEqual(PT.store.get("bestScore", null), null);
   assertEqual(PT.store.get("lang"), "zh");
 });
+
+/* ---------- Course cards and course scores ---------- */
+test("progress: course cards join the review list like element cards", function () {
+  resetProgress();
+  Progress.see("u7.k1", at(50));
+  Progress.see(26, at(50));
+  assertEqual(Progress.due(at(51)), [26, "u7.k1"]);
+});
+test("progress: 'explored' counts element cards only; due and mastered count every card", function () {
+  resetProgress();
+  Progress.see("u7.k1", at(50)); Progress.see("u3.m2", at(50)); Progress.see(1, at(50));
+  var st = Progress.stats(at(51));
+  assertEqual(st.explored, 1);
+  assertEqual(st.courseCards, 2);
+  assertEqual(st.due, 3);
+});
+test("progress: card ids are element numbers 1–118 or course ids like u7.k1", function () {
+  ["1", "118", "u1.k1", "u12.m5", "u7.e3", "u9.l2", "u10.k12"].forEach(function (id) { assert(Progress.isCardId(id), id); });
+  ["0", "119", "u13.k1", "u0.k1", "u7.x1", "u7.k0", "u7.k", "u7", "26a"].forEach(function (id) { assert(!Progress.isCardId(id), id); });
+});
+test("progress: merging keeps good course cards, drops bad ids, and takes the best course score", function () {
+  var c = { s: 1, d: 10, l: 5 };
+  var m = Progress.merge({ cards: { "u7.k1": c, "u7.x1": c, "u13.k1": c }, "course.u7.test": 70 },
+    { cards: { "26": c }, "course.u7.test": 90, "course.final": 60 });
+  assertEqual(Object.keys(m.cards), ["26", "u7.k1"]);
+  assertEqual(m["course.u7.test"], 90);
+  assertEqual(m["course.final"], 60);
+});
+test("progress: a v1.0 snapshot (element cards only) merges with a new one without losing either", function () {
+  var old = { cards: { "8": { s: 2, d: 30, l: 100 } }, bestScore: 7 };
+  var now = { cards: { "u2.k3": { s: 0, d: 31, l: 200 } }, "course.u2.r1": 1 };
+  var m = Progress.merge(old, now);
+  assertEqual(Object.keys(m.cards), ["8", "u2.k3"]);
+  assertEqual(m.bestScore, 7);
+  assertEqual(m["course.u2.r1"], 1);
+});
+test("progress: course keys sync; anything else under course. doesn't", function () {
+  ["course.final", "course.u7.test", "course.u12.r4", "course.u1.r1"].forEach(function (k) { assert(Progress.isSynced(k), k); });
+  ["course.u7.r5", "course.u13.test", "course.lang", "course.u7.r0"].forEach(function (k) { assert(!Progress.isSynced(k), k); });
+});
