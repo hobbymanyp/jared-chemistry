@@ -160,7 +160,7 @@ The content is in `js/course/<language>/u1.js` … `u12.js` and `about.js`, as s
 
 The page logic is in `js/course.js` (tested in `tests/test-course.js`) and `js/course-page.js`.
 
-**Languages:** `window.COURSE_LANGS` in `js/course/units.js` lists the languages the course is finished in. Other languages show the English course with a note saying a translation is coming. To add one:
+**Languages:** the course is in English, Chinese, French and Spanish. `window.COURSE_LANGS` in `js/course/units.js` lists the languages the course is finished in. Other languages show the English course with a note saying a translation is coming. To add one:
 
 1. Copy `js/course/en/` to `js/course/<code>/` and translate every text field. Formulas and the `answer` and `kind` fields stay English.
 2. Translate the `course.*` and `unit.*` keys in `js/i18n/<code>/ui.js`.
