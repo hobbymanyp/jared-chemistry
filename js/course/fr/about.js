@@ -1,7 +1,7 @@
 /* Français : présentation du cours, plan sur 14 semaines et examens (même structure que en/about.js). Strict JSON inside the wrapper. */
 (window.COURSE_DATA = window.COURSE_DATA || {})["fr.about"] = {
 "intro":[
-"Ce cours couvre la chimie enseignée au collège aux États-Unis, de la 6<sup>e</sup> à la 8<sup>e</sup> année (de 11 à 14 ans environ). Il suit les normes scientifiques NGSS, sur lesquelles la plupart des États construisent leurs examens de sciences. Il compte 12 unités, d’environ 2 h 30 chacune.",
+"Ce cours couvre la chimie enseignée au collège aux États-Unis, de la 6<sup>e</sup> à la 8<sup>e</sup> année (de 11 à 14 ans environ). Il suit les normes scientifiques NGSS, sur lesquelles la plupart des États construisent leurs examens de sciences. Il compte 12 unités, d’environ 2 h 30 chacune.",
 "Dans chaque unité, lis les courtes leçons, fais l’expérience et regarde les erreurs fréquentes. Ensuite, retourne les cartes d’étude. Chaque carte retournée revient pour une révision au bon moment, pour que tu t’en souviennes encore le jour de l’examen.",
 "Termine chaque unité par son test. Une unité est terminée quand tu as lu toutes les leçons et obtenu 80 % ou plus. Tu peux repasser un test autant de fois que tu veux : ton meilleur score est gardé.",
 "Les noms d’éléments d’une unité ouvrent l’élément dans le tableau périodique. Connecte-toi dans « Ma progression » pour garder ta progression sur tous tes appareils."
