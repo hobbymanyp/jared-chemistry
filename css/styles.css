@@ -628,3 +628,18 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
   .r-tile { width: 76px; }
   .r-sym { font-size: 2rem; }
 }
+.me-login { margin-top: 10px; }
+.me-login label { display: block; font-weight: 700; margin-top: 8px; }
+.me-login input[type="email"], .me-login input[type="password"], .me-login input[type="text"] {
+  display: block; width: 100%; max-width: 360px; min-height: 44px; margin-top: 4px; padding: 8px 12px;
+  border: 2px solid #D5D7EE; border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; /* 16px: iPhone won't zoom in */
+}
+.me-login input:focus { outline: 3px solid var(--flame); outline-offset: 1px; border-color: var(--ink); }
+.me-login .me-show { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--s-14); }
+.me-login .me-show input { width: 18px; height: 18px; }
+.me-account .me-signin { align-items: center; }
+.me-account .linkish { color: #4A5190; font-weight: 700; text-decoration: underline; min-height: 44px; }
+.me-or { margin: 12px 0 0; font-weight: 700; color: #6A6F9C; }
+.me-login-msg:empty { display: none; }
+.me-login-msg.is-good { color: #137A4A; font-weight: 700; }
+.me-login-msg.is-wrong { color: #B02446; font-weight: 700; }

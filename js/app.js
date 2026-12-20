@@ -679,14 +679,49 @@
       return "<p>" + esc(t("account.signedIn", { name: user.name })) + '</p><button type="button" class="btn ghost" data-account="out">' +
         esc(t("account.signOut")) + "</button>";
     }
-    var html = "<p>" + esc(t("me.guest")) + (cloudOn() ? " " + esc(t("me.guestSignIn")) : "") + "</p>";
+    var gap = i18n.lang() === "zh" ? "" : " "; // Chinese sentences sit side by side without a space
+    var html = "<p>" + esc(t("me.guest")) + (cloudOn() ? gap + esc(t("me.guestSignIn")) : "") + "</p>";
     if (cloudOn()) {
-      html += '<div class="me-signin">' + Cloud.providers().map(function (p) {
-        return '<button type="button" class="btn primary" data-account="' + p + '">' + esc(t("account." + p)) + "</button>";
-      }).join("") + "</div>";
-      if (Cloud.inWeChat()) html += '<p class="me-small">' + esc(t("account.wechat")) + "</p>";
+      html += '<form class="me-login" id="meLogin" novalidate>' +
+        '<label>' + esc(t("account.email")) + '<input type="email" id="meEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>' +
+        '<label>' + esc(t("account.password")) + '<input type="password" id="mePass" autocomplete="current-password"></label>' +
+        '<label class="me-show"><input type="checkbox" id="meShow"> ' + esc(t("account.show")) + "</label>" +
+        '<div class="me-signin"><button type="submit" class="btn primary">' + esc(t("account.signIn")) + "</button>" +
+        '<button type="button" class="btn ghost" data-account="up">' + esc(t("account.signUp")) + "</button>" +
+        '<button type="button" class="linkish" data-account="reset">' + esc(t("account.forgot")) + "</button></div>" +
+        '<p class="me-small">' + esc(t("account.signUpHint")) + "</p>" +
+        '<p class="me-small me-login-msg" id="meLoginMsg" aria-live="polite"></p></form>';
+      var pops = Cloud.providers();
+      if (pops.length) {
+        html += '<p class="me-or">' + esc(t("account.or")) + '</p><div class="me-signin">' + pops.map(function (p) {
+          return '<button type="button" class="btn ghost" data-account="' + p + '">' + esc(t("account." + p)) + "</button>";
+        }).join("") + "</div>";
+      }
+      if (Cloud.inWeChat() && Cloud.popupsOn()) html += '<p class="me-small">' + esc(t("account.wechat")) + "</p>";
     }
     return html + '<p class="me-small">' + esc(t(cloudOn() ? "me.keepSafe" : "me.keepSafeCode")) + "</p>";
+  }
+  function loginSay(key, vars, good) {
+    var m = $("meLoginMsg");
+    if (!m) return;
+    m.textContent = t(key, vars);
+    m.className = "me-small me-login-msg " + (good ? "is-good" : "is-wrong");
+  }
+  /* Sign in, create an account, or email a reset link, from the email form. */
+  function emailAction(what) {
+    var email = $("meEmail").value, pass = $("mePass").value;
+    var bad = Cloud.checkLogin(email, pass, what !== "reset");
+    if (bad) return loginSay(what === "reset" && !email.trim() ? "account.needEmail" : bad);
+    loginSay("account.working", null, true);
+    var job = what === "reset" ? Cloud.resetPassword(email, i18n.lang())
+      : what === "up" ? Cloud.signUpEmail(email, pass) : Cloud.signInEmail(email, pass);
+    job.then(function () {
+      if (what === "reset") loginSay("account.resetSent", { email: email.trim() }, true);
+    }, function (err) {
+      // Asking for a reset never says whether an account exists, so strangers can't fish for emails.
+      if (what === "reset" && Cloud.errorKey(err) === "account.errWrong") return loginSay("account.resetSent", { email: email.trim() }, true);
+      loginSay(Cloud.errorKey(err));
+    });
   }
   function bestsHtml() {
     var items = [], quizBest = PT.store.get("bestScore", 0), dig = PT.store.get("dig.best", 0), atom = PT.store.get("atom.soloBest", 0);
@@ -745,9 +780,14 @@
           $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.signOutFailed")) + "</p>");
         });
       }
-      Cloud.signIn(what).catch(function () {
-        $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.failed")) + "</p>");
+      if (what === "up" || what === "reset") return emailAction(what);
+      Cloud.signIn(what).catch(function (err) {
+        $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t(Cloud.errorKey(err))) + "</p>");
       });
+    });
+    $("meAccount").addEventListener("submit", function (ev) { ev.preventDefault(); emailAction("in"); });
+    $("meAccount").addEventListener("change", function (ev) {
+      if (ev.target.id === "meShow") $("mePass").type = ev.target.checked ? "text" : "password";
     });
     $("reviewBtn").addEventListener("click", openReview);
     $("rShow").addEventListener("click", showReviewAnswer);

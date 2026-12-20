@@ -129,24 +129,39 @@ The **👤 … explored** button opens *My progress*: how many elements they've 
 
 **Progress code:** *Copy my progress code* gives a text code that starts with `EE1:`. Pasting it on another device adds that progress there. Codes only ever add: a better score or a newer card wins, and nothing is deleted. This works with no account, including in mainland China and inside WeChat.
 
-**Sign-in (optional)** keeps progress in the kid's account, so they can pick up where they left off on any device. It is off until `js/cloud-config.js` is filled in. While it's off, no sign-in buttons show and nothing extra is downloaded.
+**Sign-in (optional)** keeps progress in the kid's account, so they can pick up where they left off on any device. It is off until `js/cloud-config.js` is filled in. While it's off, no sign-in form shows and nothing extra is downloaded.
 
-To turn on Google sign-in (free, about 15 minutes):
+There are three ways to sign in, all through one free Firebase project:
+
+1. **Email and password.** The email is the username. "Forgot password?" emails a link to choose a new password, in English or Chinese to match the page. After resetting, the link's *Continue* button comes back to *My progress*. It's a link rather than a 6-digit code because codes would need a paid server and an email-sending service.
+2. **Google.** Off until `google: true`.
+3. **Apple.** Built but off until `apple: true` (needs a paid membership, see below).
+
+To turn sign-in on (free, about 15 minutes):
 
 1. At [console.firebase.google.com](https://console.firebase.google.com), create a project. Google Analytics isn't needed.
 2. Add a **Web app** (the `</>` icon) and copy its `firebaseConfig`.
 3. Set up sign-in:
-   - Under **Build → Authentication → Sign-in method**, turn on **Google**.
+   - Under **Build → Authentication → Sign-in method**, turn on **Email/Password**. Leave "Email link (passwordless sign-in)" off.
+   - Turn on **Google** too, if you want it.
    - Under **Authentication → Settings → Authorized domains**, add `hobbymanyp.github.io`.
+   - Optional: under **Authentication → Templates → Password reset**, set the sender name (for example "Element Explorers") and the template language.
 4. Set up the database:
    - Under **Build → Firestore Database**, create a database in production mode.
    - Under its **Rules** tab, paste the contents of [firestore.rules](firestore.rules) and publish. Each kid can read and write only their own progress.
 5. In `js/cloud-config.js`, set:
    ```js
-   window.CLOUD_CONFIG = { firebase: { apiKey: "…", authDomain: "…", projectId: "…", appId: "…" }, apple: false };
+   window.CLOUD_CONFIG = { firebase: { apiKey: "…", authDomain: "…", projectId: "…", appId: "…" }, google: true, apple: false };
    ```
-   This web config is meant to be public; the rules above are what protect the data.
-6. Run `bash scripts/bump-version.sh`, test, commit and push. The *Continue with Google* button appears in *My progress*.
+   Use `google: false` if you didn't turn Google on. This web config is meant to be public; the rules above are what protect the data.
+6. Run `bash scripts/bump-version.sh`, test, commit and push. The email form (and *Continue with Google*) appears in *My progress*.
+
+About the emails and passwords:
+
+- Passwords need at least 6 characters. Firebase stores them hashed: nobody, including the site owner, can see them.
+- Reset emails come from `noreply@<your-project>.firebaseapp.com`, so tell kids to check the spam folder.
+- The reset message never says whether an email has an account, so strangers can't use it to find out who has signed up.
+- Kids without an email of their own can use a parent's. The form says so.
 
 **What is stored:** one document per kid at `users/{their sign-in id}`, holding the same numbers as above (element numbers, review steps and dates, best scores) and a last-updated time. No names, emails or answers are stored there. The name on the button comes from the sign-in itself and stays in the browser.
 
@@ -168,7 +183,7 @@ To turn on Google sign-in (free, about 15 minutes):
 - a small server that swaps WeChat's login code for a Firebase sign-in token (Firebase Cloud Functions need the paid Blaze plan)
 - in practice, a server reachable from mainland China, since Google services aren't
 
-Until then, kids in WeChat or in China use the progress code. Inside WeChat's built-in browser the sign-in buttons are hidden, because Google blocks sign-in there, and the page says to open the site in the phone's browser instead.
+Until then, kids in WeChat use email sign-in or the progress code. Inside WeChat's built-in browser the Google and Apple buttons are hidden, because Google blocks sign-in there. Firebase itself isn't reachable from mainland China, so kids there use the progress code.
 
 **Languages:** these screens are in English and Chinese. French and Spanish show the English text for now, on purpose. `tests/check_data.py` allows only the `me.`, `review.` and `account.` keys to be missing in those two.
 

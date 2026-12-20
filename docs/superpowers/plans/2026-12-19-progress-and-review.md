@@ -168,3 +168,17 @@ On the games page, the hub gets a small "👤 My progress" link to `index.html?m
 - Kept the Firebase part thin (sign in, read one document, write one document), so what can't be tested offline stays small.
 - Sign-in stays off until the config is filled in, so publishing this plan's work can't break the live site.
 - The owner's setup steps are listed in the README.
+
+## Round 2 (owner's request): email and password sign-in
+
+- **What the owner asked for:** email as the username, a password, and a way to get back in after forgetting it. Google waits until the owner creates the Firebase project in a few days. Apple is built but switched off (it costs money). WeChat is dropped.
+- **What was built:**
+  - Firebase **Email/Password** sign-in, in the same project and with the same sync as Google. There's still no server of our own.
+  - "Forgot password?" uses Firebase's free reset email, which contains a **link** to set a new password, and then comes back to *My progress*.
+  - A 6-digit code was considered and left out: it needs a server (Cloud Functions, on the paid Blaze plan) plus an email-sending service, which is too much for 10 to 20 users.
+- **Switches:** `google` and `apple` in `js/cloud-config.js`, both `false` by default. Email/password is on as soon as the config is filled in.
+- **Checks:**
+  - The form is checked before calling Firebase (email shape; password at least 6 characters).
+  - Firebase error codes map to kid-friendly English and Chinese messages.
+  - The reset message is the same whether or not an account exists.
+  - Tests: `tests/test-cloud.js`.
