@@ -8,6 +8,8 @@
 
 **Tech stack:** as today. Static GitHub Pages site, vanilla JS classic scripts, no build step, `PT.store` and `Progress` for storage, Firebase sync already in place, Python checks plus headless Chrome tests in `scripts/test.sh`.
 
+**Status (2026-12-20):** done. English, Chinese, French and Spanish are published (PRs #6, #7, #8 and the Spanish PR). The site before the course is tagged `v1.0.0`.
+
 **Spec:** the owner's request (2026-12-20). In summary:
 
 - Extend the site to all of US middle-school chemistry and tie the periodic table to equations, experiments, common tests, common mistakes and mind maps.
