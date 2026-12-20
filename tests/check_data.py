@@ -298,10 +298,13 @@ def check_versions():
         return
     refs = re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', html)
     loaded = {r.split("?")[0] for r in refs}
-    games = (ROOT / "games.html").read_text(encoding="utf-8")
-    for ref in re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', games):
-        if not ref.endswith("?v=" + app.group(1)):
-            problem(f"games.html: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+    for page in ("games.html", "course.html"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        for ref in re.findall(r'(?:src|href)="((?:js|css)/[^"]+)"', text):
+            if not ref.endswith("?v=" + app.group(1)):
+                problem(f"{page}: {ref} should end with ?v={app.group(1)} (run scripts/bump-version.sh)")
+        if f'window.APP_VERSION = "{app.group(1)}"' not in text:
+            problem(f"{page}: window.APP_VERSION should be {app.group(1)} (run scripts/bump-version.sh)")
     for data in sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "js" / "data").glob("*.js")):
         if data not in loaded:
             problem(f"index.html does not load {data}")

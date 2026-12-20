@@ -106,3 +106,11 @@ test("course: 12 units, and each element links to the units that use it", functi
   assertEqual(Course.unitsFor(118), []);
   Course.units().forEach(function (u) { assert(window.I18N.en.ui["unit." + u.id], "title for " + u.id); });
 });
+test("course page: every text key the page uses exists in English", function () {
+  assert(window.CoursePage && CoursePage.KEYS.length > 30, "the page lists its keys");
+  CoursePage.KEYS.forEach(function (k) { assert(window.I18N.en.ui[k], "English text for " + k); });
+});
+test("course page: the page script does nothing on a page without #coursePage", function () {
+  assertEqual(document.getElementById("coursePage"), null);
+  assertEqual(document.querySelectorAll(".c-unit").length, 0);
+});
