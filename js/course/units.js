@@ -2,7 +2,7 @@
    periodic table, and how many lessons each has. Titles are UI text (unit.u1 … unit.u12).
    COURSE_LANGS lists the languages the course content is finished in; the others show English for now.
    Strict JSON inside the wrappers so tests/check_data.py can read it. */
-window.COURSE_LANGS = ["en"];
+window.COURSE_LANGS = ["en", "zh"];
 window.COURSE_UNITS = [
 {"id":"u1","emoji":"🥽","ngss":["Science practices","MS-PS1-2"],"elements":[],"lessons":4},
 {"id":"u2","emoji":"🧊","ngss":["MS-PS1-2"],"elements":[13,26,29,79],"lessons":4},
