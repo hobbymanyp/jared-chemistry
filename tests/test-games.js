@@ -287,3 +287,28 @@ test("deep dig: after 7 answers it's done, with an Earth layer for the depth", f
     ["crust", "mantle", "outerCore", "innerCore", "pastCenter"]);
   assertEqual(Dig.MAX_KM, 12740);
 });
+
+/* ---------- more questions: 13 new categories ---------- */
+test("new categories have the right answers", function () {
+  function s(id) { return syms(Games.answers(id)); }
+  assertEqual(s("lowmelt"), ["Na", "K", "Ga", "Rb", "Cs", "Hg"]);
+  assertEqual(s("highmelt"), ["Mo", "Ta", "W", "Re", "Os"]);
+  assertEqual(s("group14"), ["C", "Si", "Ge", "Sn", "Pb", "Fl"]);
+  assertEqual(s("group16"), ["O", "S", "Se", "Te", "Po", "Lv"]);
+  assertEqual(s("period2"), ["Li", "Be", "B", "C", "N", "O", "F", "Ne"]);
+  assertEqual(Games.answers("first20").length, 20);
+  assertEqual(s("color"), ["Cr", "Rb", "Rh", "In", "I", "Cs", "Pr", "Ir", "Tl"]);
+  assert(Games.answers("myth").indexOf(90) >= 0 && Games.answers("myth").indexOf(27) >= 0, "Thor and the kobold goblin");
+  assert(Games.answers("csymbol").every(function (n) { return ELEMENTS[n - 1].symbol[0] === "C"; }), "C symbols");
+  assert(Games.answers("y1700s").indexOf(8) >= 0 && Games.answers("y1700s").indexOf(2) < 0, "oxygen yes, helium no");
+  assert(Games.answers("radioactive").indexOf(92) >= 0 && Games.answers("radioactive").indexOf(26) < 0, "uranium yes, iron no");
+  assertEqual(Games.CATEGORIES.length, 38);
+});
+test("new categories explain wrong answers with real facts", function () {
+  assert(/1,?538|1538/.test(Games.why("lowmelt", sym("Fe"))), Games.why("lowmelt", sym("Fe")));
+  assert(/isn’t a metal/.test(Games.why("lowmelt", sym("N"))), Games.why("lowmelt", sym("N")));
+  assert(/period 3/.test(Games.why("period2", sym("Na"))), Games.why("period2", sym("Na")));
+  assert(/26/.test(Games.why("first20", sym("Fe"))), Games.why("first20", sym("Fe")));
+  assert(/ancient/.test(Games.why("y1700s", sym("Fe"))), Games.why("y1700s", sym("Fe")));
+  assert(/1898/.test(Games.why("y1700s", sym("Ne"))), Games.why("y1700s", sym("Ne")));
+});

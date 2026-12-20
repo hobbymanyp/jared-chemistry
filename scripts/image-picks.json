@@ -788,7 +788,8 @@
    "Jacob A. Marinsky",
    "Lawrence E. Glendenin",
    "Charles D. Coryell"
-  ]
+  ],
+  "photoFile": "Promethium Metal Buttons.png"
  },
  "62": {
   "photo": null,
@@ -931,7 +932,8 @@
   "people": [
    "Dirk Coster",
    "George de Hevesy"
-  ]
+  ],
+  "photoFile": "Hf-crystal bar.jpg"
  },
  "73": {
   "photo": null,
@@ -1109,7 +1111,9 @@
   ],
   "people": [
    "Marguerite Perey"
-  ]
+  ],
+  "photoFile": "Francium-87.jpg",
+  "photoCaption": "img.frOre"
  },
  "88": {
   "photo": null,
@@ -1236,7 +1240,8 @@
   "people": [
    "Glenn T. Seaborg",
    "Albert Ghiorso"
-  ]
+  ],
+  "photoFile": "Cm-Fluoreszenz.png"
  },
  "97": {
   "photo": null,
@@ -1296,7 +1301,9 @@
   ],
   "people": [
    "Albert Ghiorso"
-  ]
+  ],
+  "photoFile": "Fermium-Ytterbium Alloy.jpg",
+  "photoCaption": "img.fmAlloy"
  },
  "101": {
   "photo": null,
@@ -1309,6 +1316,12 @@
   "people": [
    "Albert Ghiorso",
    "Glenn T. Seaborg"
+  ],
+  "photoLab": [
+   {
+    "article": "Lawrence Berkeley National Laboratory",
+    "place": "Lawrence Berkeley Laboratory, California"
+   }
   ]
  },
  "102": {
@@ -1321,6 +1334,12 @@
   ],
   "people": [
    "Georgy Flyorov"
+  ],
+  "photoLab": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "103": {
@@ -1333,6 +1352,12 @@
   ],
   "people": [
    "Albert Ghiorso"
+  ],
+  "photoLab": [
+   {
+    "article": "Lawrence Berkeley National Laboratory",
+    "place": "Lawrence Berkeley Laboratory, California"
+   }
   ]
  },
  "104": {
@@ -1346,6 +1371,12 @@
   "people": [
    "Georgy Flyorov",
    "Albert Ghiorso"
+  ],
+  "photoLab": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "105": {
@@ -1363,6 +1394,12 @@
   "people": [
    "Georgy Flyorov",
    "Albert Ghiorso"
+  ],
+  "photoLab": [
+   {
+    "article": "Lawrence Berkeley National Laboratory",
+    "place": "Lawrence Berkeley Laboratory, California"
+   }
   ]
  },
  "106": {
@@ -1375,6 +1412,12 @@
   ],
   "people": [
    "Albert Ghiorso"
+  ],
+  "photoLab": [
+   {
+    "article": "Lawrence Berkeley National Laboratory",
+    "place": "Lawrence Berkeley Laboratory, California"
+   }
   ]
  },
  "107": {
@@ -1388,6 +1431,12 @@
   "people": [
    "Peter Armbruster",
    "Gottfried Münzenberg"
+  ],
+  "photoLab": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "108": {
@@ -1405,6 +1454,16 @@
   "people": [
    "Peter Armbruster",
    "Gottfried Münzenberg"
+  ],
+  "photoLab": [
+   {
+    "article": "UNILAC",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   },
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "109": {
@@ -1418,6 +1477,12 @@
   "people": [
    "Peter Armbruster",
    "Gottfried Münzenberg"
+  ],
+  "photoLab": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "110": {
@@ -1430,6 +1495,12 @@
   ],
   "people": [
    "Sigurd Hofmann"
+  ],
+  "photoLab": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "111": {
@@ -1442,6 +1513,12 @@
   ],
   "people": [
    "Sigurd Hofmann"
+  ],
+  "photoLab": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "112": {
@@ -1454,6 +1531,12 @@
   ],
   "people": [
    "Sigurd Hofmann"
+  ],
+  "photoLab": [
+   {
+    "article": "GSI Helmholtz Centre for Heavy Ion Research",
+    "place": "GSI Helmholtz Centre, Darmstadt, Germany"
+   }
   ]
  },
  "113": {
@@ -1474,6 +1557,16 @@
   ],
   "people": [
    "Kosuke Morita"
+  ],
+  "photoLab": [
+   {
+    "article": "Radioactive Isotope Beam Factory",
+    "place": "RIKEN Nishina Center, Wako, Japan"
+   },
+   {
+    "article": "Riken",
+    "place": "RIKEN, Wako, Japan"
+   }
   ]
  },
  "114": {
@@ -1486,6 +1579,16 @@
   ],
   "people": [
    "Yuri Oganessian"
+  ],
+  "photoLab": [
+   {
+    "article": "Flerov Laboratory of Nuclear Reactions",
+    "place": "Flerov Laboratory, Dubna, Russia"
+   },
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "115": {
@@ -1498,6 +1601,12 @@
   ],
   "people": [
    "Yuri Oganessian"
+  ],
+  "photoLab": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "116": {
@@ -1510,6 +1619,12 @@
   ],
   "people": [
    "Yuri Oganessian"
+  ],
+  "photoLab": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "117": {
@@ -1522,6 +1637,12 @@
   ],
   "people": [
    "Yuri Oganessian"
+  ],
+  "photoLab": [
+   {
+    "article": "Joint Institute for Nuclear Research",
+    "place": "Joint Institute for Nuclear Research, Dubna, Russia"
+   }
   ]
  },
  "118": {
@@ -1538,6 +1659,12 @@
   ],
   "people": [
    "Yuri Oganessian"
+  ],
+  "photoLab": [
+   {
+    "article": "Lawrence Livermore National Laboratory",
+    "place": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)"
+   }
   ]
  }
 }

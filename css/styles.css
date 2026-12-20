@@ -569,3 +569,4 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
 .d-dots { flex-direction: column; align-items: center; margin-top: 0; }
 .d-dots-title { font-size: var(--s-14); text-align: center; max-width: 12ch; }
 @media (max-width: 420px) { .d-atom { grid-template-columns: auto auto; justify-items: start; } .d-bohr svg { width: 150px; height: 150px; } }
+.d-photo figcaption { font-size: var(--s-14); color: #4A5190; margin-top: 6px; }

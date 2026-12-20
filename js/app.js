@@ -65,6 +65,11 @@
     fig.innerHTML = imgTag(img, alt) + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
     fig.hidden = false;
   }
+  /* Photos that aren't a plain sample (a lab, an ore, an alloy) say what they show, in the page's language. */
+  function photoCaption(e, photo) {
+    var name = i18n.lang() === "zh" ? e.name : e.name.toLowerCase(); // mid-sentence, names are lowercase
+    return photo && photo.captionKey ? t(photo.captionKey, { name: name, place: photo.place || "" }) : null;
+  }
   function creditsHtml(pics) {
     if (!pics.length) return "";
     var list = pics.map(function (p) {
@@ -153,7 +158,7 @@
       '<div class="sp-text"><p class="sp-kicker">' + esc(isDaily ? t("spot.daily") : catOne(e.category)) +
       '</p><h2 class="sp-name">' + nameSayHtml(e) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
       '</p><p class="sp-use">' + esc(t("spot.usedFor", { use: e.uses[0] })) + " " + esc(t(canHover ? "spot.moreHover" : "spot.moreTap")) + "</p></div>" +
-      (pic ? '<figure class="sp-photo">' + imgTag(pic, t("img.sample", { name: e.name })) + "</figure>" : "");
+      (pic ? '<figure class="sp-photo">' + imgTag(pic, photoCaption(e, pic) || t("img.sample", { name: e.name })) + "</figure>" : "");
   }
 
   /* ---------- Filters, search, legend, list ---------- */
@@ -365,7 +370,8 @@
     $("dDots").hidden = va == null;
 
     var pics = IMAGES[e.number] || {}, credits = [];
-    fillFigure($("dPhoto"), pics.photo, null, t("img.sample", { name: e.name }));
+    var photoNote = photoCaption(e, pics.photo);
+    fillFigure($("dPhoto"), pics.photo, photoNote, photoNote || t("img.sample", { name: e.name }));
     if (pics.photo) credits.push(Object.assign({}, pics.photo, { label: e.name }));
     var caption = pics.thing && (e.caption || pics.thing.caption);
     fillFigure($("dThing"), pics.thing, caption, caption);
