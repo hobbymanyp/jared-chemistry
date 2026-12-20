@@ -101,6 +101,15 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 - **Time machine:** slide back through history to see which elements people knew about in a given year.
 - **Quiz levels:** 🧭 Explorer (grade 4 and up: fun facts, symbols, discoveries) and 🔬 Scientist (middle school: protons, periods and groups, metals, states of matter).
 
+## Games (English only for now)
+
+`games.html` (the 🎮 Games button) has two games that teach element families by naming them, no quizzes:
+
+- **🔎 Element Hunt:** a category appears ("noble gases", "named after a place", "in your food"…) and you name as many elements as you can. Common answers score 10, uncommon 25, rare 50, and the rarest answer in the set is a 💎 rare find (+50). Wrong answers explain the element's real family. There's a new "Today's hunt" every day, plus unlimited random hunts.
+- **⚛️ Hot Atom:** a pass-and-play party game for 1–6 players on one device. Name an element that fits the category and pass the atom before its hidden fuse runs out. If it goes critical on you, you lose a life and see three answers you could have said. Last one standing wins; solo is survival mode.
+
+The game logic is in `js/games/` (tested in `tests/test-games.js`). All game wording is in `js/games/text.js` and `js/games/ui.js`, ready to translate once the English version is polished.
+
 ## Banner and share picture
 
 The banner at the top of the page is drawn in code (an SVG inside `index.html`), with the title as real text so it changes with the language. `assets/social-card.png` is the picture apps show when the link is shared, and `assets/icon-180.png` is the iPhone home-screen icon. After changing the banner, run `python3 scripts/make-social-card.py` to redraw both.

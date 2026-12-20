@@ -26,6 +26,7 @@ window.I18N.es = {
 "atom.origin": "Origen",
 "q.valence": "¿Cuántos electrones de valencia (de la capa externa) tiene {name}?",
 "q.valenceExplain": "{name} está en el grupo {group}, así que tiene {n} electrones de valencia. En los grupos 1–2 es el número del grupo; en los grupos 13–18, resta 10 (el helio es la excepción, con 2).",
+"games.button": "🎮 Juegos",
 "learn.button": "📘 Aprender",
 "learn.title": "Cómo funciona la tabla periódica",
 "colorBy.label": "Colorear por",

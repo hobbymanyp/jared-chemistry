@@ -26,6 +26,7 @@ window.I18N.fr = {
 "atom.origin": "Origine",
 "q.valence": "Combien d’électrons de valence (de la couche externe) l’élément {name} a-t-il ?",
 "q.valenceExplain": "L’élément {name} est dans le groupe {group}, donc il a {n} électrons de valence. Pour les groupes 1–2, c’est le numéro du groupe ; pour les groupes 13–18, on enlève 10 (sauf l’hélium, qui en a 2).",
+"games.button": "🎮 Jeux",
 "learn.button": "📘 Apprendre",
 "learn.title": "Comment marche le tableau périodique",
 "colorBy.label": "Colorer par",

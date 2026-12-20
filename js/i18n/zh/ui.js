@@ -26,6 +26,7 @@ window.I18N.zh = {
 "atom.origin": "来源",
 "q.valence": "{name}有几个价电子（最外层电子）？",
 "q.valenceExplain": "{name}在第 {group} 族，所以有 {n} 个价电子。第 1–2 族的价电子数就是族的序号；第 13–18 族要减去 10（氦例外，只有 2 个）。",
+"games.button": "🎮 游戏",
 "learn.button": "📘 学一学",
 "learn.title": "元素周期表是怎么回事？",
 "colorBy.label": "按颜色分",

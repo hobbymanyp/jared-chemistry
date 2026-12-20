@@ -1,6 +1,6 @@
 # Element Games Implementation Plan (English only, first version)
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Two non-quiz games that teach element families and categories by having kids *name* elements, in the style of category-answer games (like Krillion's daily game and its pass-the-puffer party mode). The names, art and rules are our own, about elements.
 
@@ -49,11 +49,11 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 | `tests/test-games.js` | Unit tests for the four logic files |
 
 ## Tasks
-- [ ] **Task 1: categories + matching (test first).** Every category has ≥5 answers; known answers pinned (noble gases = He Ne Ar Kr Xe Rn; mismatched symbols include Fe and W; Pd is in "named after space"); matching accepts "iron", "FE", "Aluminium", "sulphur", "Hydrogn" (typo) and rejects "banana" and the ambiguous "ten"; daily category is stable for a date.
-- [ ] **Task 2: Element Hunt logic (test first).** Correct → points by rarity; rare find gets the bonus once; repeat and wrong-category results carry an explanation naming the element's real family; reveal lists missed answers.
-- [ ] **Task 3: Hot Atom logic (test first).** Turn order skips eliminated players; used answers are rejected; a pass keeps the fuse but enforces the 6 s floor; `tick` past the fuse → critical, lose a life, new fuse with the same player; an exhausted category rolls a new one; last player standing wins; solo scoring.
-- [ ] **Task 4: UI.** Hub, both games, phone and laptop layouts, keyboard (Enter to submit), focus on the input, reduced motion respected; "🎮 Games" button on the main page in all four languages.
-- [ ] **Task 5: Verify and publish.** Drive both games in headless Chrome, take screenshots, play a full Hot Atom game with 2 players, fix issues, bump the version, commit, push, verify live.
+- [x] **Task 1: categories + matching (test first).** Every category has ≥5 answers; known answers pinned (noble gases = He Ne Ar Kr Xe Rn; mismatched symbols include Fe and W; Pd is in "named after space"); matching accepts "iron", "FE", "Aluminium", "sulphur", "Hydrogn" (typo) and rejects "banana" and the ambiguous "ten"; daily category is stable for a date.
+- [x] **Task 2: Element Hunt logic (test first).** Correct → points by rarity; rare find gets the bonus once; repeat and wrong-category results carry an explanation naming the element's real family; reveal lists missed answers.
+- [x] **Task 3: Hot Atom logic (test first).** Turn order skips eliminated players; used answers are rejected; a pass keeps the fuse but enforces the 6 s floor; `tick` past the fuse → critical, lose a life, new fuse with the same player; an exhausted category rolls a new one; last player standing wins; solo scoring.
+- [x] **Task 4: UI.** Hub, both games, phone and laptop layouts, keyboard (Enter to submit), focus on the input, reduced motion respected; "🎮 Games" button on the main page in all four languages.
+- [x] **Task 5: Verify and publish.** Drive both games in headless Chrome, take screenshots, play a full Hot Atom game with 2 players, fix issues, bump the version, commit, push, verify live.
 
 ## Review of this plan (before building)
 1. **Kid-friendliness:** A timer in Element Hunt would stress grade 4 players, so the hunt is untimed; the tension lives in Hot Atom, which is opt-in.
@@ -62,3 +62,8 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 4. **Typing burden on phones:** Symbols are accepted ("Ne" instead of "neon"), and typo tolerance avoids "spelling police" moments.
 5. **Category quality:** Small categories (liquids: only 2) are excluded by the ≥5 rule. Overlapping ones (group 18 vs noble gases) are dropped to avoid confusion about Og.
 6. **Originality:** No borrowed names, characters, art or wording. The atom "goes critical" (a chemistry idea) instead of popping, and the rarity gem is our own "💎 Rare find".
+
+## Execution Notes
+- 14 game-logic tests (57 total) pass. Bugs found while building: the first "symbol doesn't match" rule missed copper (Cu/Copper share a first letter), so it now checks that the symbol's letters appear in order in the name; and the test page loaded the games before `learn.js`.
+- Played both games in headless Chrome: a full hunt (right, wrong, repeat, typo, reveal) and a 3-player Hot Atom game through "critical" and a winner. Fixed: the game picker stayed visible over the games, and the prompt wording didn't fit every category ("Name an element that fits:" now).
+- Not done yet, by design: translations (English only, as requested) and sound effects.

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Element games: Element Hunt and Hot Atom. Learn element families by naming them. Built by Jared Yue.">
+  <meta name="theme-color" content="#17215C">
+  <title>Element Games · Element Explorers</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFE38A'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%2317215C'>EE</text></svg>">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=202612191831">
+  <link rel="stylesheet" href="css/games.css?v=202612191831">
+</head>
+<body class="games-page">
+  <header class="banner game-banner">
+    <div class="banner-text">
+      <a class="back-link" href="index.html">← Back to the periodic table</a>
+      <h1>Element Games</h1>
+      <p class="tagline">Learn the element families by naming them. No quizzes here, just games.</p>
+    </div>
+  </header>
+
+  <main class="games-main">
+    <!-- Game picker -->
+    <section id="hub" class="hub">
+      <button type="button" class="game-card" data-open="hunt">
+        <span class="game-emoji" aria-hidden="true">🔎</span>
+        <span class="game-name">Element Hunt</span>
+        <span class="game-desc">Find every element in a category. Rare finds score big, and there's a new hunt every day.</span>
+        <span class="game-best" id="huntBest"></span>
+      </button>
+      <button type="button" class="game-card hot" data-open="atom">
+        <span class="game-emoji" aria-hidden="true">⚛️</span>
+        <span class="game-name">Hot Atom</span>
+        <span class="game-desc">Pass the phone and name an element before the atom goes critical! 1 to 6 players.</span>
+        <span class="game-best" id="atomBest"></span>
+      </button>
+    </section>
+
+    <!-- Element Hunt -->
+    <section id="hunt" class="game" hidden>
+      <div class="game-top">
+        <button type="button" class="linkish back-to-hub">← All games</button>
+        <div class="seg">
+          <button type="button" id="huntDaily">📅 Today's hunt</button>
+          <button type="button" id="huntNew">🎲 New hunt</button>
+        </div>
+      </div>
+      <div class="prompt-card">
+        <p class="prompt-kicker" id="huntKicker">Find every element that fits:</p>
+        <h2 class="prompt-title"><span id="huntEmoji"></span> <span id="huntTitle"></span></h2>
+        <p class="prompt-meta"><span id="huntProgress"></span> · <span id="huntScore"></span></p>
+      </div>
+      <form class="answer-row" id="huntForm" autocomplete="off">
+        <label class="visually-hidden" for="huntInput">Type an element name or symbol</label>
+        <input id="huntInput" type="text" placeholder="Type a name or symbol, like neon or Ne" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" class="btn primary">Guess</button>
+      </form>
+      <p class="feedback" id="huntFeedback" aria-live="polite"></p>
+      <div class="tray" id="huntTray"></div>
+      <div class="game-actions">
+        <button type="button" class="btn ghost" id="huntReveal">🙈 Reveal answers</button>
+        <button type="button" class="btn ghost" id="huntCopy" hidden>📋 Copy my score</button>
+      </div>
+      <p class="legend-note">Points: common 10 · uncommon 25 · rare 50 · 💎 rarest answer +50 bonus</p>
+    </section>
+
+    <!-- Hot Atom -->
+    <section id="atom" class="game" hidden>
+      <div class="game-top"><button type="button" class="linkish back-to-hub">← All games</button></div>
+
+      <div id="atomSetup" class="setup">
+        <h2>⚛️ Hot Atom</h2>
+        <p>Everyone shares one device. When it's your turn, name an element that fits the category, then pass it on. Nobody knows when the atom will go critical!</p>
+        <div class="setup-row"><span>Players</span><div class="seg" id="atomCount"></div></div>
+        <div class="names" id="atomNames"></div>
+        <div class="setup-row"><span>Lives each</span><div class="seg" id="atomLives"></div></div>
+        <button type="button" class="btn primary big" id="atomStart">Start the game</button>
+      </div>
+
+      <div id="atomPlay" class="play" hidden>
+        <div class="scoreboard" id="atomBoard"></div>
+        <div class="atom-stage">
+          <svg class="hot-atom" id="hotAtom" viewBox="0 0 200 200" aria-hidden="true">
+            <g class="ha-orbits" fill="none" stroke="#F4F2FF" stroke-width="3" stroke-opacity="0.8">
+              <ellipse cx="100" cy="100" rx="78" ry="28"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="78" ry="28" transform="rotate(120 100 100)"/>
+            </g>
+            <g class="ha-electrons"><circle cx="178" cy="100" r="7" fill="#FFC93C"/><circle cx="61" cy="168" r="7" fill="#FFC93C"/><circle cx="61" cy="32" r="7" fill="#FFC93C"/></g>
+            <circle class="ha-core" cx="100" cy="100" r="26" fill="#FF7A93"/>
+          </svg>
+          <p class="holder" id="atomHolder" aria-live="polite"></p>
+        </div>
+        <div class="prompt-card">
+          <p class="prompt-kicker">Name an element that fits:</p>
+          <h2 class="prompt-title"><span id="atomEmoji"></span> <span id="atomTitle"></span></h2>
+        </div>
+        <form class="answer-row" id="atomForm" autocomplete="off">
+          <label class="visually-hidden" for="atomInput">Type an element name or symbol</label>
+          <input id="atomInput" type="text" placeholder="Name or symbol" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button type="submit" class="btn primary">Pass ➜</button>
+        </form>
+        <div class="game-actions">
+          <button type="button" class="btn ghost" id="atomHint">💡 Hint</button>
+        </div>
+        <p class="feedback" id="atomFeedback" aria-live="polite"></p>
+        <div class="used" id="atomUsed"></div>
+      </div>
+
+      <div id="atomCritical" class="critical" hidden>
+        <p class="boom" aria-hidden="true">💥</p>
+        <h2 id="critTitle"></h2>
+        <p id="critText"></p>
+        <div class="tray small" id="critMissed"></div>
+        <button type="button" class="btn primary big" id="critNext">Next round</button>
+      </div>
+
+      <div id="atomOver" class="critical" hidden>
+        <p class="boom" aria-hidden="true">🏆</p>
+        <h2 id="overTitle"></h2>
+        <p id="overText"></p>
+        <div class="game-actions center">
+          <button type="button" class="btn primary" id="overAgain">Play again</button>
+          <button type="button" class="btn ghost back-to-hub">All games</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>Built by Jared Yue. Part of <a href="index.html">Element Explorers</a>.</p></footer>
+
+  <script src="js/data/elements-1.js?v=202612191831"></script>
+  <script src="js/data/elements-2.js?v=202612191831"></script>
+  <script src="js/data/elements-3.js?v=202612191831"></script>
+  <script src="js/data/phase.js?v=202612191831"></script>
+  <script src="js/table.js?v=202612191831"></script>
+  <script src="js/learn.js?v=202612191831"></script>
+  <script src="js/games/text.js?v=202612191831"></script>
+  <script src="js/games/categories.js?v=202612191831"></script>
+  <script src="js/games/hunt.js?v=202612191831"></script>
+  <script src="js/games/hotatom.js?v=202612191831"></script>
+  <script src="js/games/ui.js?v=202612191831"></script>
+</body>
+</html>

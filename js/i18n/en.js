@@ -3,6 +3,7 @@ window.I18N = window.I18N || {};
 window.I18N.en = {
   name: "English",
   ui: {
+    "games.button": "🎮 Games",
     "learn.button": "📘 Learn",
     "learn.title": "How the periodic table works",
     "colorBy.label": "Color by",
