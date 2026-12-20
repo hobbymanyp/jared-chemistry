@@ -59,12 +59,14 @@ function game(n, lives, seed) {
   var names = []; for (var i = 1; i <= n; i++) names.push("P" + i);
   return HotAtom.create(names, lives, Quiz.mulberry32(seed || 1), 0);
 }
-test("hot atom: fuse is hidden and 15-35 seconds; categories have 8+ answers", function () {
-  for (var s = 1; s <= 30; s++) {
-    var g = game(2, 2, s), len = g.fuseEnd - g.fuseStart;
-    assert(len >= 15000 && len <= 35000, "fuse " + len);
+test("hot atom: every turn has a visible countdown (15 s by default); categories have 8+ answers", function () {
+  for (var seed = 1; seed <= 20; seed++) {
+    var g = game(2, 2, seed);
+    assertEqual(g.fuseEnd - g.fuseStart, 15000);
     assert(Games.answers(g.category).length >= 8, g.category);
   }
+  var quick = HotAtom.create(["A", "B"], 2, Quiz.mulberry32(1), 0, { turnMs: 10000 });
+  assertEqual(quick.fuseEnd, 10000);
 });
 test("hot atom: a good answer passes the atom; used and wrong answers don't", function () {
   var g = game(3, 2);
@@ -77,13 +79,11 @@ test("hot atom: a good answer passes the atom; used and wrong answers don't", fu
   var outsider = ELEMENTS.filter(function (e) { return !Games.categoryById(g.category).test(e); })[0];
   assertEqual(HotAtom.answer(g, outsider.name, 3000).type, "wrong");
 });
-test("hot atom: passing keeps the fuse but never leaves less than 6 seconds", function () {
-  var g = game(2, 2);
-  var end = g.fuseEnd, a = Games.answers(g.category);
-  HotAtom.answer(g, ELEMENTS[a[0] - 1].symbol, 1000);
-  assertEqual(g.fuseEnd, end, "fuse carries over");
-  HotAtom.answer(g, ELEMENTS[a[1] - 1].symbol, end - 2000);
-  assertEqual(g.fuseEnd, end - 2000 + 6000, "6 second floor");
+test("hot atom: passing starts a fresh countdown for the next player", function () {
+  var g = game(2, 2), a = Games.answers(g.category);
+  HotAtom.answer(g, ELEMENTS[a[0] - 1].symbol, 12000);
+  assertEqual([g.fuseStart, g.fuseEnd], [12000, 27000]);
+  assertEqual(HotAtom.timeLeft(g, 20000), 7000);
 });
 test("hot atom: going critical costs a life and the last player standing wins", function () {
   var g = game(2, 1);
@@ -186,4 +186,38 @@ test("games: every language has every game text key", function () {
     Games.CATEGORIES.forEach(function (c) { assert(GAME_TEXT[l].cat[c.id], l + " is missing category " + c.id); });
     Object.keys(GAME_TEXT.en.why).forEach(function (k) { assert(GAME_TEXT[l].why[k], l + " is missing why." + k); });
   });
+});
+
+/* ---------- Hot Atom: playing against the computer ---------- */
+function botGame(level, seed) {
+  return HotAtom.create(["You", "Robo"], 2, Quiz.mulberry32(seed || 3), 0, { turnMs: 15000, bots: { 1: level } });
+}
+test("bot: plans a real, unused answer it knows, then plays it on time", function () {
+  for (var seed = 1; seed <= 15; seed++) {
+    var g = botGame("hard", seed), a = Games.answers(g.category);
+    HotAtom.answer(g, ELEMENTS[a[0] - 1].symbol, 1000); // you answer; Robo's turn
+    assertEqual(g.turn, 1);
+    var plan = g.botPlan;
+    if (!plan) continue; // a hard bot can rarely blank, that's allowed
+    assert(a.indexOf(plan.n) >= 0 && plan.n !== a[0], "valid, unused answer");
+    assert(plan.at > 1000 && plan.at < g.fuseEnd, "answers before its countdown ends");
+    assertEqual(HotAtom.botMove(g, plan.at - 1), null, "not yet");
+    var r = HotAtom.botMove(g, plan.at);
+    assertEqual([r.type, r.el.number, g.turn], ["ok", plan.n, 0]);
+  }
+});
+test("bot: an easy robot only knows common elements", function () {
+  assertEqual(HotAtom.botKnows("easy", sym("O")), true);
+  assertEqual(HotAtom.botKnows("easy", sym("Dy")), false);
+  assertEqual(HotAtom.botKnows("normal", sym("Kr")), true);
+  assertEqual(HotAtom.botKnows("hard", sym("Dy")), true);
+  var g = botGame("easy");
+  g.category = "lanthanide"; g.used = []; g.turn = 1;
+  HotAtom.planBot(g, 0);
+  assertEqual(g.botPlan, null, "no common lanthanides, so it gets stuck");
+});
+test("bot: humans can't type during the robot's turn", function () {
+  var g = botGame("normal"), a = Games.answers(g.category);
+  HotAtom.answer(g, ELEMENTS[a[0] - 1].symbol, 1000);
+  assertEqual(HotAtom.answer(g, ELEMENTS[a[1] - 1].symbol, 1500).type, "botTurn");
 });

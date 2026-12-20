@@ -124,3 +124,9 @@
   .game-lang .lang-face { min-height: 40px; padding: 6px 12px; }
   .game-banner .back-link { margin-right: 88px; }
 }
+
+/* Hot Atom countdown */
+.ha-count { font-family: var(--display); font-weight: 800; font-size: 34px; fill: #17215C; }
+.atom-timer { width: min(260px, 70vw); margin-top: 2px; }
+.setup-row[hidden] { display: none; }
+.answer-row input:disabled { background: #E4E5F5; color: #4A5190; }

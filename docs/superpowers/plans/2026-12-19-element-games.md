@@ -73,3 +73,8 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 - Also added: a difficulty badge (from how well-known the answers are), 3 hints per hunt (a hinted answer scores half), "Play another" after a round, and an answers-left counter in Hot Atom.
 - Translated into Chinese, French and Spanish. Players can type element names in their own language (Unicode-aware matching), and the games follow the language chosen on the main page.
 - Tests: 63 passing, including the timer, time bonus, hints, difficulty, local names, and complete game text in every language.
+
+## Countdown and playing against the computer (third round, 2026-12-19)
+- At the user's request, the hidden fuse became a visible per-turn countdown, shown inside the atom with a bar. Players pick 10, 15 or 20 seconds per turn, and every pass starts a fresh countdown.
+- New mode: 🤖 against the computer. The robot plans its move at the start of its turn: what it knows depends on its level (easy: common elements; normal: plus uncommon; hard: all), it has a chance of getting stuck (25% / 10% / 3%), and it answers partway through the countdown (sooner when harder). People can't type during its turn.
+- 66 tests pass, including the countdown reset, robot answers that are valid, unused and on time, the easy robot getting stuck on lanthanides, and input being locked during the robot's turn.

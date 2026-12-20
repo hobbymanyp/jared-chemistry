@@ -181,14 +181,15 @@
   }
 
   /* ---------- Hot Atom ---------- */
-  var setup = { count: PT.store.get("atom.count", 2), lives: PT.store.get("atom.lives", 2), names: PT.store.get("atom.names", []) };
+  var setup = { count: PT.store.get("atom.count", 2), lives: PT.store.get("atom.lives", 2), names: PT.store.get("atom.names", []),
+    mode: PT.store.get("atom.mode", "pass"), level: PT.store.get("atom.level", "normal"), turn: PT.store.get("atom.turn", 15) };
   var atom = null, timer = null;
-  function segButtons(box, values, current, onPick) {
+  function segButtons(box, values, current, onPick, label) {
     box.innerHTML = "";
     values.forEach(function (v) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = v;
+      b.textContent = label ? label(v) : v;
       b.setAttribute("aria-pressed", String(v === current));
       b.addEventListener("click", function () { onPick(v); });
       box.appendChild(b);
@@ -199,19 +200,28 @@
     stopAtom();
     $("atomSetup").hidden = false;
     ["atomPlay", "atomCritical", "atomOver"].forEach(function (id) { $(id).hidden = true; });
+    var vsBot = setup.mode === "bot";
+    segButtons($("atomMode"), ["pass", "bot"], setup.mode, function (v) { readNames(); setup.mode = v; showSetup(); },
+      function (v) { return GT(v === "bot" ? "atom.modeBot" : "atom.modePass"); });
     segButtons($("atomCount"), [1, 2, 3, 4, 5, 6], setup.count, function (v) { readNames(); setup.count = v; showSetup(); });
+    segButtons($("atomLevel"), ["easy", "normal", "hard"], setup.level, function (v) { readNames(); setup.level = v; showSetup(); },
+      function (v) { return GT("atom." + v); });
+    segButtons($("atomTurn"), [10, 15, 20], setup.turn, function (v) { readNames(); setup.turn = v; showSetup(); });
     segButtons($("atomLives"), [1, 2, 3], setup.lives, function (v) { readNames(); setup.lives = v; showSetup(); });
-    var html = "";
-    for (var i = 0; i < setup.count; i++) {
-      html += '<label class="name-field"><span>' + esc(defaultName(i)) + '</span><input type="text" maxlength="14" value="' +
-        esc(setup.names[i] || defaultName(i)) + '"></label>';
+    $("rowCount").hidden = vsBot;
+    $("rowLevel").hidden = !vsBot;
+    var html = "", count = vsBot ? 1 : setup.count;
+    for (var i = 0; i < count; i++) {
+      var dflt = vsBot ? GT("atom.you") : defaultName(i);
+      html += '<label class="name-field"><span>' + esc(dflt) + '</span><input type="text" maxlength="14" value="' +
+        esc((vsBot ? setup.youName : setup.names[i]) || dflt) + '"></label>';
     }
     $("atomNames").innerHTML = html;
   }
   function readNames() {
-    setup.names = Array.prototype.map.call(document.querySelectorAll("#atomNames input"), function (inp, i) {
-      return inp.value.trim() || defaultName(i);
-    });
+    var vals = Array.prototype.map.call(document.querySelectorAll("#atomNames input"), function (inp) { return inp.value.trim(); });
+    if (setup.mode === "bot") { setup.youName = vals[0] || ""; return; }
+    setup.names = vals.map(function (v, i) { return v || defaultName(i); });
   }
   function stopAtom() { if (timer) clearInterval(timer); timer = null; }
   function playScreen() {
@@ -229,8 +239,13 @@
     $("atomTitle").textContent = c.title;
     $("atomLeft").textContent = GT("atom.left", { n: G.answers(atom.category).length - atom.used.length });
     $("atomHolder").innerHTML = atom.players.length === 1 ? esc(GT("atom.soloHolder")) :
-      GT("atom.holder", { name: "<b>" + esc(p.name) + "</b>" });
-    $("atomHint").disabled = atom.hintUsed;
+      p.bot ? GT("atom.botHolder", { name: "<b>" + esc(p.name) + "</b>" })
+        : atom.players.some(function (x) { return x.bot; }) ? esc(GT("atom.yourTurn"))
+        : GT("atom.holder", { name: "<b>" + esc(p.name) + "</b>" });
+    $("atomHint").disabled = atom.hintUsed || !!p.bot;
+    $("atomInput").disabled = !!p.bot;
+    $("atomInput").placeholder = p.bot ? GT("atom.botThinking", { name: p.name }) : GT("atom.placeholder");
+    if (!p.bot) $("atomInput").focus();
     $("atomBoard").innerHTML = atom.players.map(function (pl, i) {
       return '<div class="player' + (i === atom.turn ? " is-turn" : "") + (pl.out ? " is-out" : "") + '"><b>' + esc(pl.name) +
         "</b><span>" + (pl.out ? esc(GT("atom.out")) : "❤️".repeat(pl.lives)) + "</span><small>" +
@@ -242,9 +257,20 @@
   }
   function loop() {
     if (!atom || atom.phase !== "playing") return;
-    var elapsed = (Date.now() - atom.fuseStart) / 1000;
-    $("hotAtom").setAttribute("class", "hot-atom " + (elapsed < 8 ? "calm" : elapsed < 16 ? "nervous" : "frantic"));
-    var ev = HotAtom.tick(atom, Date.now());
+    var now = Date.now(), left = HotAtom.timeLeft(atom, now), frac = left / atom.turnMs;
+    $("atomCountdown").textContent = Math.ceil(left / 1000);
+    $("atomBar").style.width = (frac * 100) + "%";
+    $("atomBar").className = "timer-bar" + (frac < 0.34 ? " low" : "");
+    $("hotAtom").setAttribute("class", "hot-atom " + (frac > 0.5 ? "calm" : frac > 0.25 ? "nervous" : "frantic"));
+    var moved = HotAtom.botMove(atom, now);
+    if (moved) {
+      var bot = atom.players[moved.player];
+      say($("atomFeedback"), moved.exhausted ? GT("atom.okExhausted", { name: nm(moved.el.number) })
+        : GT("atom.botSays", { name: bot.name, el: nm(moved.el.number) }), "meh");
+      renderAtom();
+      return;
+    }
+    var ev = HotAtom.tick(atom, now);
     if (ev) critical(ev);
   }
   function critical(ev) {
@@ -278,10 +304,11 @@
   function setupAtom() {
     $("atomStart").addEventListener("click", function () {
       readNames();
-      PT.store.set("atom.count", setup.count);
-      PT.store.set("atom.lives", setup.lives);
-      PT.store.set("atom.names", setup.names);
-      atom = HotAtom.create(setup.names.slice(0, setup.count), setup.lives, Math.random, Date.now());
+      ["count", "lives", "names", "mode", "level", "turn"].forEach(function (k) { PT.store.set("atom." + k, setup[k]); });
+      var vsBot = setup.mode === "bot";
+      var names = vsBot ? [setup.youName || GT("atom.you"), GT("atom.botName")] : setup.names.slice(0, setup.count);
+      atom = HotAtom.create(names, setup.lives, Math.random, Date.now(),
+        { turnMs: setup.turn * 1000, bots: vsBot ? { 1: setup.level } : {} });
       $("atomSetup").hidden = true;
       playScreen();
       timer = setInterval(loop, 100);
