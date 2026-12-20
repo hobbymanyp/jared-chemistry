@@ -486,3 +486,6 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
   .banner .tagline { font-size: var(--s-16); }
   .top { justify-content: stretch; }
 }
+
+.banner h1.is-long { max-width: 16ch; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; }
+@media (max-width: 719px) { .banner h1.is-long { font-size: clamp(1.9rem, 8.5vw, 2.5rem); } }

@@ -560,6 +560,8 @@
       });
     });
     $("tagline").textContent = t(canHover ? "tagline.hover" : "tagline.tap");
+    var h1 = document.querySelector(".banner h1");
+    if (h1) h1.classList.toggle("is-long", t("title").length > 20); // long titles (French) get a smaller size
     document.title = t("title") + " · " + t("maker");
   }
 
