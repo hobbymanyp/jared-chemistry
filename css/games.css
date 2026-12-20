@@ -132,3 +132,29 @@
 .answer-row input:disabled { background: #E4E5F5; color: #4A5190; }
 /* Keep the language button above the banner text so taps reach it. */
 .game-lang { z-index: 2; }
+
+/* ---------- Element Hunt: the dig column ---------- */
+.dig { display: grid; gap: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, .25); }
+.dig-title { margin: 0; padding: 10px 16px; background: #8ED8F8; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.1rem; }
+.band { padding: 10px 14px 14px; color: var(--ink); position: relative; }
+.band-surface { background: linear-gradient(#9BD67A, #7FBF5E); }
+.band-rock { background: linear-gradient(#B9AFA4, #9C9185); }
+.band-mantle { background: linear-gradient(#FF9B5C, #E8663A); }
+.band-core { background: radial-gradient(circle at 50% 120%, #FFF2A8, #FFC93C 60%, #F2A100); }
+.band.is-empty { padding-bottom: 8px; }
+.band.is-empty .band-tiles { display: none; }
+.band-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; }
+.band-head b { font-family: var(--display); font-size: 1.05rem; }
+.band-km { font-size: .8rem; opacity: .75; font-weight: 700; }
+.band-count { margin-left: auto; font-size: .85rem; font-weight: 800; background: rgba(255, 255, 255, .45); border-radius: 999px; padding: 1px 10px; }
+.digger { font-size: 1.4rem; line-height: 1; animation: dig-bob 1.2s ease-in-out infinite; }
+@keyframes dig-bob { 50% { transform: translateY(3px) rotate(-12deg); } }
+.band.is-here { box-shadow: inset 0 0 0 3px rgba(23, 33, 92, .55); }
+.band-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.band-tiles .g-tile { width: 72px; height: 82px; box-shadow: inset 0 -3px 0 rgba(23, 33, 92, .18), 0 3px 0 rgba(0, 0, 0, .18); }
+.band-tiles .g-tile b { font-size: 1.5rem; }
+.band-tiles .g-tile small { font-size: .62rem; }
+.hidden-slot { background: rgba(23, 33, 92, .18) !important; color: rgba(23, 33, 92, .55); font-family: var(--display); font-size: 1.8rem; font-weight: 800; border: 2px dashed rgba(23, 33, 92, .35); box-shadow: none !important; }
+.dig-depth { margin: 0; padding: 10px 16px; background: #3A2A1A; color: #FFE38A; font-weight: 800; }
+@media (max-width: 600px) { .band-tiles .g-tile { width: 62px; height: 72px; } .band-tiles .g-tile b { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .digger { animation: none; } }

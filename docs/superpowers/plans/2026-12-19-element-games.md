@@ -78,3 +78,7 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 - At the user's request, the hidden fuse became a visible per-turn countdown, shown inside the atom with a bar. Players pick 10, 15 or 20 seconds per turn, and every pass starts a fresh countdown.
 - New mode: 🤖 against the computer. The robot plans its move at the start of its turn: what it knows depends on its level (easy: common elements; normal: plus uncommon; hard: all), it has a chance of getting stuck (25% / 10% / 3%), and it answers partway through the countdown (sooner when harder). People can't type during its turn.
 - 66 tests pass, including the countdown reset, robot answers that are valid, unused and on time, the easy robot getting stuck on lanthanides, and input being locked during the robot's turn.
+
+## Digging down (fourth round, 2026-12-19)
+- The user asked for Krillion's "going down" mechanic. Krillion's pages don't describe it (the game is drawn by JavaScript); its FAQ only ties depth to rarity ("past a certain depth, rarity gets hard to disambiguate"). Our own take: answers are buried in Earth's layers by rarity (topsoil, rock, mantle, and the single rarest answer at the core). Each layer shows how many answers are hidden, and the digger goes down as rarer answers are found. Earth layers instead of an ocean keep it original and on-theme.
+- 69 tests pass, including layer placement, digging deeper only on a new deepest layer, and layer names in every language.

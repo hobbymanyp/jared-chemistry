@@ -4,6 +4,23 @@
   var G = window.Games;
   var HINTS = 3;
 
+  /* Going down: answers are buried by rarity. Common near the surface, rare deep, the rarest at the core. */
+  var LAYERS = ["surface", "rock", "mantle", "core"];
+  var LAYER_OF_RARITY = { common: "surface", uncommon: "rock", rare: "mantle" };
+  var DEPTH_KM = { surface: 1, rock: 35, mantle: 2900, core: 6371 }; // Earth's crust, mantle and center
+  function layerOf(state, n) { return n === state.rare ? "core" : LAYER_OF_RARITY[G.rarity(G.ELEMENTS[n - 1])]; }
+  function layers(state) {
+    return LAYERS.map(function (k) {
+      var inLayer = state.answers.filter(function (n) { return layerOf(state, n) === k; });
+      return { key: k, answers: inLayer, found: inLayer.filter(function (n) { return state.found.indexOf(n) >= 0; }), km: DEPTH_KM[k] };
+    });
+  }
+  function depth(state) {
+    var deepest = -1;
+    state.found.forEach(function (n) { deepest = Math.max(deepest, LAYERS.indexOf(layerOf(state, n))); });
+    return deepest < 0 ? null : { key: LAYERS[deepest], km: DEPTH_KM[LAYERS[deepest]] };
+  }
+
   /* 60 s plus 5 s per answer, kept between 75 s and 150 s. */
   function duration(count) { return Math.min(150, Math.max(75, 60 + 5 * count)) * 1000; }
 
@@ -28,7 +45,10 @@
     if (!el) return { type: String(text || "").trim() ? "unknown" : "empty" };
     if (state.answers.indexOf(el.number) < 0) return { type: "wrong", el: el, why: G.why(state.category, el) };
     if (state.found.indexOf(el.number) >= 0) return { type: "repeat", el: el };
+    var before = depth(state);
     state.found.push(el.number);
+    var layer = layerOf(state, el.number);
+    var deeper = !before || LAYERS.indexOf(layer) > LAYERS.indexOf(before.key);
     var rareFind = el.number === state.rare;
     var points = G.POINTS[G.rarity(el)] + (rareFind ? G.RARE_BONUS : 0);
     if (state.hinted.indexOf(el.number) >= 0) points = Math.round(points / 2);
@@ -39,7 +59,7 @@
       if (state.endAt != null && now != null) timeBonus = Math.ceil(timeLeft(state, now) / 1000);
       state.score += timeBonus;
     }
-    return { type: "found", el: el, points: points, rareFind: rareFind, rarity: G.rarity(el), timeBonus: timeBonus };
+    return { type: "found", el: el, points: points, rareFind: rareFind, rarity: G.rarity(el), timeBonus: timeBonus, layer: layer, deeper: deeper };
   }
 
   function hint(state) {
@@ -57,5 +77,6 @@
     return { missed: state.answers.filter(function (n) { return state.found.indexOf(n) < 0; }) };
   }
 
-  window.Hunt = { create: create, guess: guess, reveal: reveal, tick: tick, hint: hint, timeLeft: timeLeft, duration: duration };
+  window.Hunt = { create: create, guess: guess, reveal: reveal, tick: tick, hint: hint, timeLeft: timeLeft, duration: duration,
+    layers: layers, depth: depth, layerOf: layerOf, LAYERS: LAYERS };
 })();

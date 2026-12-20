@@ -221,3 +221,29 @@ test("bot: humans can't type during the robot's turn", function () {
   HotAtom.answer(g, ELEMENTS[a[0] - 1].symbol, 1000);
   assertEqual(HotAtom.answer(g, ELEMENTS[a[1] - 1].symbol, 1500).type, "botTurn");
 });
+
+/* ---------- Element Hunt: digging down through the layers ---------- */
+test("dig: answers sit in layers by rarity, with the rarest at the core", function () {
+  var h = Hunt.create("noble", 0);
+  var L = Hunt.layers(h);
+  assertEqual(L.map(function (l) { return l.key; }), ["surface", "rock", "mantle", "core"]);
+  assertEqual(L.map(function (l) { return syms(l.answers); }), [["He", "Ne", "Ar"], ["Kr", "Xe"], [], ["Rn"]]);
+  assertEqual(L.map(function (l) { return l.found.length; }), [0, 0, 0, 0]);
+});
+test("dig: finding deeper answers takes you down, and says so once", function () {
+  var h = Hunt.create("noble", 0);
+  assertEqual(Hunt.depth(h), null);
+  var a = Hunt.guess(h, "neon", 1000);
+  assertEqual([a.layer, a.deeper, Hunt.depth(h).key, Hunt.depth(h).km], ["surface", true, "surface", 1]);
+  assertEqual(Hunt.guess(h, "helium", 2000).deeper, false, "same layer");
+  var k = Hunt.guess(h, "krypton", 3000);
+  assertEqual([k.layer, k.deeper, Hunt.depth(h).km], ["rock", true, 35]);
+  assertEqual(Hunt.guess(h, "argon", 4000).deeper, false, "going back up isn't deeper");
+  var r = Hunt.guess(h, "radon", 5000);
+  assertEqual([r.layer, r.deeper, Hunt.depth(h).key, Hunt.depth(h).km], ["core", true, "core", 6371]);
+});
+test("dig: every language names the layers", function () {
+  ["en", "zh", "fr", "es"].forEach(function (l) {
+    ["surface", "rock", "mantle", "core"].forEach(function (k) { assert(GAME_TEXT[l].ui["layer." + k], l + " layer." + k); });
+  });
+});

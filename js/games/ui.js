@@ -74,6 +74,35 @@
     });
   }
 
+  /* ---------- Element Hunt: the dig column (Earth's layers, rare answers deeper) ---------- */
+  var LAYER_ICON = { surface: "🌱", rock: "🪨", mantle: "🔥", core: "💎" };
+  var lastFound = null;
+  function renderDig() {
+    var d = Hunt.depth(hunt), html = "";
+    Hunt.layers(hunt).forEach(function (L) {
+      var here = d && d.key === L.key, hidden = L.answers.length - L.found.length;
+      var tiles = L.found.map(function (n) {
+        var badge = lastFound && lastFound.n === n ? '<span class="pts">+' + lastFound.points + "</span>" : "";
+        return tileHtml(n, badge, (lastFound && lastFound.n === n ? "pop-in" : "") + (n === hunt.rare ? " rare" : ""));
+      });
+      if (hunt.done) {
+        tiles = tiles.concat(L.answers.filter(function (n) { return L.found.indexOf(n) < 0; }).map(function (n) {
+          return tileHtml(n, n === hunt.rare ? '<span class="gem">' + esc(GT("hunt.rarest")) + "</span>" : "", "missed" + (n === hunt.rare ? " rare" : ""));
+        }));
+      } else {
+        for (var i = 0; i < hidden; i++) tiles.push('<span class="g-tile hidden-slot" aria-hidden="true">?</span>');
+      }
+      html += '<div class="band band-' + L.key + (here ? " is-here" : "") + (L.answers.length ? "" : " is-empty") + '">' +
+        '<div class="band-head"><b>' + LAYER_ICON[L.key] + " " + esc(GT("layer." + L.key)) + "</b>" +
+        '<span class="band-km">' + esc(GT("dig.km", { km: L.km.toLocaleString() })) + "</span>" +
+        (here ? '<span class="digger" aria-hidden="true">⛏️</span>' : "") +
+        '<span class="band-count">' + esc(!L.answers.length ? GT("dig.none") : hunt.done ? L.found.length + " / " + L.answers.length : GT("dig.hidden", { n: hidden })) + "</span></div>" +
+        '<div class="band-tiles">' + tiles.join("") + "</div></div>";
+    });
+    $("huntDig").innerHTML = '<p class="dig-title">' + esc(GT("dig.title")) + "</p>" + html +
+      '<p class="dig-depth">' + esc(d ? GT("dig.depth", { km: d.km.toLocaleString(), layer: GT("layer." + d.key) }) : GT("dig.start")) + "</p>";
+  }
+
   /* ---------- Element Hunt ---------- */
   var hunt = null, huntIsDaily = false, huntTimer = null, huntTotal = 1;
   function stopHuntTimer() { if (huntTimer) clearInterval(huntTimer); huntTimer = null; }
@@ -90,7 +119,8 @@
     $("huntDiff").textContent = GT("diff." + diff);
     $("huntDiff").className = "diff " + diff;
     say($("huntFeedback"), "");
-    $("huntTray").innerHTML = "";
+    lastFound = null;
+    renderDig();
     ["huntReveal", "huntHint"].forEach(function (id) { $(id).hidden = false; $(id).disabled = false; });
     $("huntCopy").hidden = true;
     $("huntAgain").hidden = true;
@@ -121,10 +151,11 @@
     var input = $("huntInput"), text = input.value, r = Hunt.guess(hunt, text, Date.now()), fb = $("huntFeedback");
     if (r.type === "done") return finishHunt("timeup");
     if (r.type === "found") {
-      var badge = '<span class="pts">+' + r.points + "</span>" + (r.rareFind ? '<span class="gem">' + esc(GT("hunt.rareBadge")) + "</span>" : "");
-      $("huntTray").insertAdjacentHTML("beforeend", tileHtml(r.el.number, badge, "pop-in" + (r.rareFind ? " rare" : "")));
-      say(fb, GT(r.rareFind ? "hunt.foundRare" : "hunt.found", { name: nm(r.el.number), points: r.points }) +
-        (r.rarity === "rare" && !r.rareFind ? GT("hunt.rareOne") : ""), "good");
+      lastFound = { n: r.el.number, points: r.points };
+      renderDig();
+      say(fb, join(GT(r.rareFind ? "hunt.foundRare" : "hunt.found", { name: nm(r.el.number), points: r.points }) +
+        (r.rarity === "rare" && !r.rareFind ? GT("hunt.rareOne") : ""),
+        r.deeper && r.layer !== "surface" ? GT("dig.deeper", { layer: GT("layer." + r.layer) }) : ""), "good");
       input.value = "";
     } else if (r.type === "repeat") say(fb, GT("hunt.repeat", { name: nm(r.el.number) }), "meh");
     else if (r.type === "wrong") { say(fb, "✗ " + r.why, "bad"); input.value = ""; }
@@ -136,13 +167,11 @@
   function finishHunt(why, bonus) {
     if (!huntTimer && !hunt.done) return;
     stopHuntTimer();
-    var rev = Hunt.reveal(hunt), key = "hunt.best." + hunt.category;
-    var best = Math.max(PT.store.get(key, 0), hunt.score);
+    Hunt.reveal(hunt);
+    var key = "hunt.best." + hunt.category, best = Math.max(PT.store.get(key, 0), hunt.score);
     PT.store.set(key, best);
-    rev.missed.forEach(function (n) {
-      $("huntTray").insertAdjacentHTML("beforeend", tileHtml(n, n === hunt.rare ? '<span class="gem">' + esc(GT("hunt.rarest")) + "</span>" : "",
-        "missed" + (n === hunt.rare ? " rare" : "")));
-    });
+    lastFound = null;
+    renderDig();
     $("huntInput").disabled = true;
     $("huntReveal").hidden = true;
     $("huntHint").hidden = true;
