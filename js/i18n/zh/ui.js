@@ -213,7 +213,7 @@ window.I18N.zh = {
 "quiz.scientistHint": "初中：质子、周期和族、金属、固液气三态",
 "quiz.changeLevel": "换个难度",
 "skip": "跳到周期表",
-"title": "趣味化学元素",
+"title": "趣味化学",
 "maker": "由岳林嘉制作",
 "tagline.hover": "118 种元素，118 个奇妙故事。把鼠标移到元素上，听听它的秘密。",
 "tagline.tap": "118 种元素，118 个奇妙故事。点一下元素，听听它的秘密。",
