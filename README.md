@@ -101,14 +101,14 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 - **Time machine:** slide back through history to see which elements people knew about in a given year.
 - **Quiz levels:** 🧭 Explorer (grade 4 and up: fun facts, symbols, discoveries) and 🔬 Scientist (middle school: protons, periods and groups, metals, states of matter).
 
-## Games (English only for now)
+## Games (English, 中文, Français, Español)
 
 `games.html` (the 🎮 Games button) has two games that teach element families by naming them, no quizzes:
 
-- **🔎 Element Hunt:** a category appears ("noble gases", "named after a place", "in your food"…) and you name as many elements as you can. Common answers score 10, uncommon 25, rare 50, and the rarest answer in the set is a 💎 rare find (+50). Wrong answers explain the element's real family. There's a new "Today's hunt" every day, plus unlimited random hunts.
+- **🔎 Element Hunt:** a category appears ("noble gases", "named after a place", "in your food"…) and you name as many elements as you can before the timer runs out (75–150 seconds, depending on the category's size; finding them all early earns 1 point per second left). Each hunt has a difficulty badge and 3 hints (a hinted answer scores half). Common answers score 10, uncommon 25, rare 50, and the rarest answer in the set is a 💎 rare find (+50). Wrong answers explain the element's real family. There's a new "Today's hunt" every day, plus unlimited random hunts.
 - **⚛️ Hot Atom:** a pass-and-play party game for 1–6 players on one device. Name an element that fits the category and pass the atom before its hidden fuse runs out. If it goes critical on you, you lose a life and see three answers you could have said. Last one standing wins; solo is survival mode.
 
-The game logic is in `js/games/` (tested in `tests/test-games.js`). All game wording is in `js/games/text.js` and `js/games/ui.js`, ready to translate once the English version is polished.
+Kids can type element names in the page's language (铁, fer, hierro), in English, or as symbols. The games follow the language chosen on the main page and have their own 🌐 button. The game logic is in `js/games/` (tested in `tests/test-games.js`); all game wording, in every language, is in `js/games/text.js`.
 
 ## Banner and share picture
 

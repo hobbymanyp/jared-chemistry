@@ -639,6 +639,7 @@
       i18n.setLang(got);
       select.value = got;
       showLangFace(got);
+      $("gamesBtn").href = "games.html?lang=" + got;
       PT.store.set("lang", got);
       localize();
       renderAll();

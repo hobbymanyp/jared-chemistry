@@ -130,3 +130,60 @@ test("hot atom: solo survival counts answers", function () {
   HotAtom.tick(g, g.fuseEnd + 1);
   assertEqual([g.phase, g.players[0].score], ["over", 2]);
 });
+
+/* ---------- polish: timer, hints, difficulty, languages ---------- */
+test("hunt: time limit scales with the category and ends the round", function () {
+  assertEqual(Hunt.duration(6), 90000);
+  assertEqual(Hunt.duration(2), 75000, "never less than 75 s");
+  assertEqual(Hunt.duration(40), 150000, "never more than 150 s");
+  var h = Hunt.create("noble", 0);
+  assertEqual(h.endAt, 90000);
+  assertEqual(Hunt.timeLeft(h, 30000), 60000);
+  assertEqual(Hunt.guess(h, "neon", 1000).type, "found");
+  assertEqual(Hunt.tick(h, 89000), null);
+  assertEqual(Hunt.tick(h, 90001), "timeup");
+  assertEqual(h.done, true);
+  assertEqual(Hunt.guess(h, "argon", 91000).type, "done");
+});
+test("hunt: finishing early earns one point per second left", function () {
+  var h = Hunt.create("halogen", 0), last;
+  ["F", "Cl", "Br", "I"].forEach(function (s) { Hunt.guess(h, s, 1000); });
+  var before = h.score;
+  last = Hunt.guess(h, "At", 40000);
+  assertEqual(h.done, true);
+  assertEqual(last.timeBonus, Math.ceil((h.endAt - 40000) / 1000));
+  assertEqual(h.score, before + last.points + last.timeBonus);
+});
+test("hunt: three hints, and a hinted answer scores half", function () {
+  var h = Hunt.create("noble", 0);
+  var sym1 = Hunt.hint(h);
+  assert(sym1 && ["He", "Ne", "Ar", "Kr", "Xe", "Rn"].indexOf(sym1) >= 0, "hint is an unfound answer");
+  Hunt.hint(h); Hunt.hint(h);
+  assertEqual([h.hintsLeft, Hunt.hint(h)], [0, null]);
+  var r = Hunt.guess(h, sym1, 1000);
+  var full = Games.POINTS[Games.rarity(sym(sym1))] + (r.rareFind ? Games.RARE_BONUS : 0);
+  assertEqual(r.points, Math.round(full / 2));
+});
+test("games: difficulty badges", function () {
+  assertEqual(Games.difficulty("noble"), "easy");
+  assertEqual(Games.difficulty("lanthanide"), "hard");
+  Games.CATEGORIES.forEach(function (c) { assert(["easy", "medium", "hard"].indexOf(Games.difficulty(c.id)) >= 0, c.id); });
+});
+test("games: names in the player's language are accepted and shown", function () {
+  Games.setLanguage("fr", { 26: "Fer", 79: "Or", 10: "Néon" });
+  try {
+    assertEqual([Games.match("fer").symbol, Games.match("OR").symbol, Games.match("neon").symbol, Games.match("iron").symbol], ["Fe", "Au", "Ne", "Fe"]);
+    assertEqual(Games.name(26), "Fer");
+    assert(/Fer/.test(Games.why("noble", sym("Fe"))), "explanations use the local name");
+  } finally { Games.setLanguage("en", {}); }
+  Games.setLanguage("zh", { 26: "铁" });
+  try { assertEqual(Games.match("铁").symbol, "Fe"); } finally { Games.setLanguage("en", {}); }
+});
+test("games: every language has every game text key", function () {
+  var en = Object.keys(GAME_TEXT.en.ui);
+  ["zh", "fr", "es"].forEach(function (l) {
+    en.forEach(function (k) { assert(GAME_TEXT[l].ui[k] != null, l + " is missing " + k); });
+    Games.CATEGORIES.forEach(function (c) { assert(GAME_TEXT[l].cat[c.id], l + " is missing category " + c.id); });
+    Object.keys(GAME_TEXT.en.why).forEach(function (k) { assert(GAME_TEXT[l].why[k], l + " is missing why." + k); });
+  });
+});

@@ -11,76 +11,80 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612191831">
-  <link rel="stylesheet" href="css/games.css?v=202612191831">
+  <link rel="stylesheet" href="css/styles.css?v=202612191839">
+  <link rel="stylesheet" href="css/games.css?v=202612191839">
 </head>
 <body class="games-page">
   <header class="banner game-banner">
     <div class="banner-text">
-      <a class="back-link" href="index.html">← Back to the periodic table</a>
-      <h1>Element Games</h1>
-      <p class="tagline">Learn the element families by naming them. No quizzes here, just games.</p>
+      <a class="back-link" id="backLink" href="index.html" data-gt="page.back">← Back to the periodic table</a>
+      <h1 data-gt="page.title">Element Games</h1>
+      <p class="tagline" data-gt="page.tagline">Learn the element families by naming them. No quizzes here, just games.</p>
     </div>
+    <label class="lang game-lang">
+      <span class="lang-face" aria-hidden="true">🌐 <span class="lang-full" id="langFull">English</span><span class="lang-short" id="langShort">EN</span> <span class="caret">▾</span></span>
+      <span class="visually-hidden" data-gt="lang.label">Language</span>
+      <select id="lang"></select>
+    </label>
   </header>
 
   <main class="games-main">
-    <!-- Game picker -->
     <section id="hub" class="hub">
       <button type="button" class="game-card" data-open="hunt">
         <span class="game-emoji" aria-hidden="true">🔎</span>
-        <span class="game-name">Element Hunt</span>
-        <span class="game-desc">Find every element in a category. Rare finds score big, and there's a new hunt every day.</span>
+        <span class="game-name" data-gt="hub.huntName">Element Hunt</span>
+        <span class="game-desc" data-gt="hub.huntDesc"></span>
         <span class="game-best" id="huntBest"></span>
       </button>
       <button type="button" class="game-card hot" data-open="atom">
         <span class="game-emoji" aria-hidden="true">⚛️</span>
-        <span class="game-name">Hot Atom</span>
-        <span class="game-desc">Pass the phone and name an element before the atom goes critical! 1 to 6 players.</span>
+        <span class="game-name" data-gt="hub.atomName">Hot Atom</span>
+        <span class="game-desc" data-gt="hub.atomDesc"></span>
         <span class="game-best" id="atomBest"></span>
       </button>
     </section>
 
-    <!-- Element Hunt -->
     <section id="hunt" class="game" hidden>
       <div class="game-top">
-        <button type="button" class="linkish back-to-hub">← All games</button>
+        <button type="button" class="linkish back-to-hub" data-gt="all">← All games</button>
         <div class="seg">
-          <button type="button" id="huntDaily">📅 Today's hunt</button>
-          <button type="button" id="huntNew">🎲 New hunt</button>
+          <button type="button" id="huntDaily" data-gt="hunt.daily">📅 Today's hunt</button>
+          <button type="button" id="huntNew" data-gt="hunt.new">🎲 New hunt</button>
         </div>
       </div>
       <div class="prompt-card">
-        <p class="prompt-kicker" id="huntKicker">Find every element that fits:</p>
+        <p class="prompt-kicker" id="huntKicker"></p>
         <h2 class="prompt-title"><span id="huntEmoji"></span> <span id="huntTitle"></span></h2>
-        <p class="prompt-meta"><span id="huntProgress"></span> · <span id="huntScore"></span></p>
+        <p class="prompt-meta"><span id="huntDiff" class="diff"></span> <span id="huntProgress"></span> · <span id="huntScore"></span></p>
+        <div class="timer" aria-hidden="true"><div class="timer-bar" id="huntBar"></div></div>
+        <p class="timer-text" id="huntTime" aria-live="off"></p>
       </div>
       <form class="answer-row" id="huntForm" autocomplete="off">
-        <label class="visually-hidden" for="huntInput">Type an element name or symbol</label>
-        <input id="huntInput" type="text" placeholder="Type a name or symbol, like neon or Ne" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-        <button type="submit" class="btn primary">Guess</button>
+        <label class="visually-hidden" for="huntInput" data-gt="hunt.inputLabel">Type an element name or symbol</label>
+        <input id="huntInput" type="text" data-gt-attr="placeholder:hunt.placeholder" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" class="btn primary" data-gt="hunt.guess">Guess</button>
       </form>
       <p class="feedback" id="huntFeedback" aria-live="polite"></p>
       <div class="tray" id="huntTray"></div>
       <div class="game-actions">
-        <button type="button" class="btn ghost" id="huntReveal">🙈 Reveal answers</button>
-        <button type="button" class="btn ghost" id="huntCopy" hidden>📋 Copy my score</button>
+        <button type="button" class="btn ghost" id="huntHint"></button>
+        <button type="button" class="btn ghost" id="huntReveal" data-gt="hunt.reveal">🙈 Give up</button>
+        <button type="button" class="btn primary" id="huntAgain" data-gt="hunt.again" hidden>🎲 Play another</button>
+        <button type="button" class="btn ghost" id="huntCopy" data-gt="hunt.copy" hidden>📋 Copy my score</button>
       </div>
-      <p class="legend-note">Points: common 10 · uncommon 25 · rare 50 · 💎 rarest answer +50 bonus</p>
+      <p class="legend-note" data-gt="hunt.points"></p>
     </section>
 
-    <!-- Hot Atom -->
     <section id="atom" class="game" hidden>
-      <div class="game-top"><button type="button" class="linkish back-to-hub">← All games</button></div>
-
+      <div class="game-top"><button type="button" class="linkish back-to-hub" data-gt="all">← All games</button></div>
       <div id="atomSetup" class="setup">
-        <h2>⚛️ Hot Atom</h2>
-        <p>Everyone shares one device. When it's your turn, name an element that fits the category, then pass it on. Nobody knows when the atom will go critical!</p>
-        <div class="setup-row"><span>Players</span><div class="seg" id="atomCount"></div></div>
+        <h2 data-gt="atom.title">⚛️ Hot Atom</h2>
+        <p data-gt="atom.intro"></p>
+        <div class="setup-row"><span data-gt="atom.players">Players</span><div class="seg" id="atomCount"></div></div>
         <div class="names" id="atomNames"></div>
-        <div class="setup-row"><span>Lives each</span><div class="seg" id="atomLives"></div></div>
-        <button type="button" class="btn primary big" id="atomStart">Start the game</button>
+        <div class="setup-row"><span data-gt="atom.lives">Lives each</span><div class="seg" id="atomLives"></div></div>
+        <button type="button" class="btn primary big" id="atomStart" data-gt="atom.start">Start the game</button>
       </div>
-
       <div id="atomPlay" class="play" hidden>
         <div class="scoreboard" id="atomBoard"></div>
         <div class="atom-stage">
@@ -94,53 +98,53 @@
           <p class="holder" id="atomHolder" aria-live="polite"></p>
         </div>
         <div class="prompt-card">
-          <p class="prompt-kicker">Name an element that fits:</p>
+          <p class="prompt-kicker" data-gt="atom.kicker">Name an element that fits:</p>
           <h2 class="prompt-title"><span id="atomEmoji"></span> <span id="atomTitle"></span></h2>
+          <p class="prompt-meta" id="atomLeft"></p>
         </div>
         <form class="answer-row" id="atomForm" autocomplete="off">
-          <label class="visually-hidden" for="atomInput">Type an element name or symbol</label>
-          <input id="atomInput" type="text" placeholder="Name or symbol" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-          <button type="submit" class="btn primary">Pass ➜</button>
+          <label class="visually-hidden" for="atomInput" data-gt="hunt.inputLabel">Type an element name or symbol</label>
+          <input id="atomInput" type="text" data-gt-attr="placeholder:atom.placeholder" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button type="submit" class="btn primary" data-gt="atom.pass">Pass ➜</button>
         </form>
-        <div class="game-actions">
-          <button type="button" class="btn ghost" id="atomHint">💡 Hint</button>
-        </div>
+        <div class="game-actions"><button type="button" class="btn ghost" id="atomHint" data-gt="atom.hint">💡 Hint</button></div>
         <p class="feedback" id="atomFeedback" aria-live="polite"></p>
         <div class="used" id="atomUsed"></div>
       </div>
-
       <div id="atomCritical" class="critical" hidden>
         <p class="boom" aria-hidden="true">💥</p>
         <h2 id="critTitle"></h2>
         <p id="critText"></p>
         <div class="tray small" id="critMissed"></div>
-        <button type="button" class="btn primary big" id="critNext">Next round</button>
+        <button type="button" class="btn primary big" id="critNext" data-gt="atom.next">Next round</button>
       </div>
-
       <div id="atomOver" class="critical" hidden>
         <p class="boom" aria-hidden="true">🏆</p>
         <h2 id="overTitle"></h2>
         <p id="overText"></p>
         <div class="game-actions center">
-          <button type="button" class="btn primary" id="overAgain">Play again</button>
-          <button type="button" class="btn ghost back-to-hub">All games</button>
+          <button type="button" class="btn primary" id="overAgain" data-gt="atom.again">Play again</button>
+          <button type="button" class="btn ghost back-to-hub" data-gt="all">All games</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot"><p>Built by Jared Yue. Part of <a href="index.html">Element Explorers</a>.</p></footer>
+  <footer class="foot"><p id="gameFooter"></p></footer>
 
-  <script src="js/data/elements-1.js?v=202612191831"></script>
-  <script src="js/data/elements-2.js?v=202612191831"></script>
-  <script src="js/data/elements-3.js?v=202612191831"></script>
-  <script src="js/data/phase.js?v=202612191831"></script>
-  <script src="js/table.js?v=202612191831"></script>
-  <script src="js/learn.js?v=202612191831"></script>
-  <script src="js/games/text.js?v=202612191831"></script>
-  <script src="js/games/categories.js?v=202612191831"></script>
-  <script src="js/games/hunt.js?v=202612191831"></script>
-  <script src="js/games/hotatom.js?v=202612191831"></script>
-  <script src="js/games/ui.js?v=202612191831"></script>
+  <script>window.APP_VERSION = "202612191839";</script>
+  <script src="js/data/elements-1.js?v=202612191839"></script>
+  <script src="js/data/elements-2.js?v=202612191839"></script>
+  <script src="js/data/elements-3.js?v=202612191839"></script>
+  <script src="js/data/phase.js?v=202612191839"></script>
+  <script src="js/i18n.js?v=202612191839"></script>
+  <script src="js/i18n/en.js?v=202612191839"></script>
+  <script src="js/table.js?v=202612191839"></script>
+  <script src="js/learn.js?v=202612191839"></script>
+  <script src="js/games/text.js?v=202612191839"></script>
+  <script src="js/games/categories.js?v=202612191839"></script>
+  <script src="js/games/hunt.js?v=202612191839"></script>
+  <script src="js/games/hotatom.js?v=202612191839"></script>
+  <script src="js/games/ui.js?v=202612191839"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /* Shared by the games: categories of elements, answer matching, rarity and the daily pick. */
 (function () {
   var ELEMENTS = window.ELEMENTS.slice().sort(function (a, b) { return a.number - b.number; });
-  var TXT = window.GAME_TEXT;
+  var lang = "en", LOCAL = {}, LOCAL_NAMES = {};
+  function TX() { return window.GAME_TEXT[lang] || window.GAME_TEXT.en; }
 
   function fill(s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); }
   function fam(cat) { return function (e) { return e.category === cat; }; }
@@ -20,34 +21,54 @@
 
   /* why: "family" explains the element's real family; other kinds have their own sentence. */
   var CATEGORIES = [
-    { id: "alkali", emoji: "💥", title: "alkali metals", test: fam("alkali-metal"), why: "family" },
-    { id: "earth", emoji: "🦴", title: "alkaline earth metals", test: fam("alkaline-earth"), why: "family" },
-    { id: "transition", emoji: "🔩", title: "transition metals", test: fam("transition-metal"), why: "family" },
-    { id: "metalloid", emoji: "💻", title: "metalloids", test: fam("metalloid"), why: "family" },
-    { id: "nonmetal", emoji: "🌿", title: "nonmetals", test: fam("nonmetal"), why: "family" },
-    { id: "halogen", emoji: "🧪", title: "halogens", test: fam("halogen"), why: "family" },
-    { id: "noble", emoji: "😴", title: "noble gases", test: fam("noble-gas"), why: "family" },
-    { id: "lanthanide", emoji: "🧲", title: "lanthanides", test: fam("lanthanide"), why: "family" },
-    { id: "actinide", emoji: "☢️", title: "actinides", test: fam("actinide"), why: "family" },
-    { id: "gas", emoji: "💨", title: "gases at room temperature", test: function (e) { return window.Learn.state(e.number) === "gas"; }, why: "gas" },
-    { id: "food", emoji: "🍎", title: "in your food", test: tag("food"), why: "tag" },
-    { id: "body", emoji: "💪", title: "in your body", test: tag("body"), why: "tag" },
-    { id: "boom", emoji: "💥", title: "things that go boom", test: tag("boom"), why: "tag" },
-    { id: "flight", emoji: "✈️", title: "helpers that make things fly", test: tag("flight"), why: "tag" },
-    { id: "tech", emoji: "📱", title: "inside your gadgets", test: tag("tech"), why: "tag" },
-    { id: "medicine", emoji: "🩺", title: "used by doctors", test: tag("medicine"), why: "tag" },
-    { id: "glow", emoji: "✨", title: "things that glow or light up", test: tag("glow"), why: "tag" },
-    { id: "money", emoji: "💰", title: "treasure and coins", test: tag("money"), why: "tag" },
-    { id: "oneletter", emoji: "🔤", title: "one-letter symbols", test: function (e) { return e.symbol.length === 1; }, why: "oneletter" },
-    { id: "mismatch", emoji: "🕵️", title: "symbols that don’t match the English name", test: function (e) { return !inName(e.symbol, e.name); }, why: "mismatch" },
-    { id: "place", emoji: "🗺️", title: "named after a place", test: list(PLACES), why: "place" },
-    { id: "person", emoji: "🧑‍🔬", title: "named after a person", test: list(PEOPLE), why: "person" },
-    { id: "space", emoji: "🪐", title: "named after something in space", test: list(SPACE), why: "space" },
-    { id: "ancient", emoji: "🏺", title: "known since ancient times", test: function (e) { return e.year === "Ancient"; }, why: "ancient" },
-    { id: "lab", emoji: "🔬", title: "made in labs", test: function (e) { return window.Learn.origin(e) === "lab"; }, why: "lab" }
+    { id: "alkali", emoji: "💥", test: fam("alkali-metal"), why: "family" },
+    { id: "earth", emoji: "🦴", test: fam("alkaline-earth"), why: "family" },
+    { id: "transition", emoji: "🔩", test: fam("transition-metal"), why: "family" },
+    { id: "metalloid", emoji: "💻", test: fam("metalloid"), why: "family" },
+    { id: "nonmetal", emoji: "🌿", test: fam("nonmetal"), why: "family" },
+    { id: "halogen", emoji: "🧪", test: fam("halogen"), why: "family" },
+    { id: "noble", emoji: "😴", test: fam("noble-gas"), why: "family" },
+    { id: "lanthanide", emoji: "🧲", test: fam("lanthanide"), why: "family" },
+    { id: "actinide", emoji: "☢️", test: fam("actinide"), why: "family" },
+    { id: "gas", emoji: "💨", test: function (e) { return window.Learn.state(e.number) === "gas"; }, why: "gas" },
+    { id: "food", emoji: "🍎", test: tag("food"), why: "tag" },
+    { id: "body", emoji: "💪", test: tag("body"), why: "tag" },
+    { id: "boom", emoji: "💥", test: tag("boom"), why: "tag" },
+    { id: "flight", emoji: "✈️", test: tag("flight"), why: "tag" },
+    { id: "tech", emoji: "📱", test: tag("tech"), why: "tag" },
+    { id: "medicine", emoji: "🩺", test: tag("medicine"), why: "tag" },
+    { id: "glow", emoji: "✨", test: tag("glow"), why: "tag" },
+    { id: "money", emoji: "💰", test: tag("money"), why: "tag" },
+    { id: "oneletter", emoji: "🔤", test: function (e) { return e.symbol.length === 1; }, why: "oneletter" },
+    { id: "mismatch", emoji: "🕵️", test: function (e) { return !inName(e.symbol, e.name); }, why: "mismatch" },
+    { id: "place", emoji: "🗺️", test: list(PLACES), why: "place" },
+    { id: "person", emoji: "🧑‍🔬", test: list(PEOPLE), why: "person" },
+    { id: "space", emoji: "🪐", test: list(SPACE), why: "space" },
+    { id: "ancient", emoji: "🏺", test: function (e) { return e.year === "Ancient"; }, why: "ancient" },
+    { id: "lab", emoji: "🔬", test: function (e) { return window.Learn.origin(e) === "lab"; }, why: "lab" }
   ];
   var BY_ID = {};
-  CATEGORIES.forEach(function (c) { BY_ID[c.id] = c; });
+  CATEGORIES.forEach(function (c) {
+    BY_ID[c.id] = c;
+    Object.defineProperty(c, "title", { get: function () { return TX().cat[c.id] || window.GAME_TEXT.en.cat[c.id]; } });
+  });
+
+  /* Game wording in the current language: GT("hunt.found", {name: "Neon"}). */
+  function GT(key, vars) {
+    var s = TX().ui[key];
+    if (s == null) s = window.GAME_TEXT.en.ui[key];
+    return s == null ? key : fill(s, vars || {});
+  }
+  /* The element's name in the player's language (English if there's no translation). */
+  function name(n) { return LOCAL_NAMES[n] || ELEMENTS[n - 1].name; }
+  function setLanguage(code, names) {
+    lang = window.GAME_TEXT[code] ? code : "en";
+    LOCAL = {}; LOCAL_NAMES = {};
+    Object.keys(names || {}).forEach(function (n) {
+      LOCAL_NAMES[n] = names[n];
+      LOCAL[norm(names[n])] = ELEMENTS[n - 1];
+    });
+  }
 
   var cache = {};
   function answers(id) {
@@ -56,11 +77,19 @@
   }
 
   function why(id, el) {
-    var c = BY_ID[id];
-    return fill(TXT.why[c.why], {
-      name: el.name, title: c.title, symbol: el.symbol, year: el.year,
-      family: TXT.familyOne[el.category], state: window.Learn.state(el.number)
+    var c = BY_ID[id], tx = TX();
+    return fill(tx.why[c.why], {
+      name: name(el.number), english: el.name, title: c.title, symbol: el.symbol, year: el.year,
+      family: tx.familyOne[el.category], state: tx.state[window.Learn.state(el.number)]
     });
+  }
+
+  /* Easy, medium or hard, from how well-known the answers are. */
+  function difficulty(id) {
+    var a = answers(id), sum = 0;
+    a.forEach(function (n) { sum += RANK[rarity(ELEMENTS[n - 1])]; });
+    var avg = sum / a.length;
+    return avg < 0.7 ? "easy" : avg < 1.4 ? "medium" : "hard";
   }
 
   /* How well-known an element is: common names score less than rare ones. */
@@ -80,7 +109,7 @@
   }
 
   /* Turns what a kid typed into an element: names, symbols, other spellings, small typos. */
-  function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, ""); }
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}]/gu, ""); }
   var NAMES = {}, SYMBOLS = {};
   ELEMENTS.forEach(function (e) { NAMES[norm(e.name)] = e; SYMBOLS[e.symbol.toLowerCase()] = e; });
   var ALSO = { aluminium: 13, caesium: 55, sulphur: 16, wolfram: 74, cesium: 55 };
@@ -97,10 +126,11 @@
   function match(text) {
     var s = norm(text);
     if (!s) return null;
+    if (LOCAL[s]) return LOCAL[s];
     if (NAMES[s]) return NAMES[s];
     if (ALSO[s]) return ELEMENTS[ALSO[s] - 1];
     if (s.length <= 2 && SYMBOLS[s]) return SYMBOLS[s];
-    if (s.length < 5) return null;
+    if (s.length < 5 || /[^a-z]/.test(s)) return null;
     var limit = s.length >= 9 ? 2 : 1, best = null, bestD = 99, tie = false;
     Object.keys(NAMES).forEach(function (n) {
       var d = distance(s, n);
@@ -118,6 +148,7 @@
   window.Games = {
     ELEMENTS: ELEMENTS, CATEGORIES: CATEGORIES, categoryById: function (id) { return BY_ID[id]; },
     answers: answers, why: why, rarity: rarity, POINTS: POINTS, RARE_BONUS: 50, rarest: rarest,
-    match: match, dailyCategory: dailyCategory
+    match: match, dailyCategory: dailyCategory, difficulty: difficulty,
+    GT: GT, name: name, setLanguage: setLanguage, lang: function () { return lang; }
   };
 })();

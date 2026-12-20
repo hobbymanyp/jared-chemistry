@@ -108,3 +108,19 @@
 }
 .hub[hidden] { display: none; }
 .games-page .foot a { color: var(--flame); }
+
+/* Polish: timer, difficulty badge, language button */
+.timer { height: 10px; border-radius: 999px; background: rgba(244, 242, 255, .15); margin-top: 12px; overflow: hidden; }
+.timer-bar { height: 100%; width: 100%; border-radius: inherit; background: var(--right); transition: width .25s linear; }
+.timer-bar.low { background: var(--wrong); }
+.timer-text { margin: 6px 0 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.diff { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; margin-right: 4px; background: rgba(244, 242, 255, .12); }
+.diff.easy { color: #7DF0B5; } .diff.medium { color: var(--flame); } .diff.hard { color: #FF9DB0; }
+.game-banner { position: relative; }
+.game-lang { position: absolute; top: 18px; right: 18px; }
+.game-lang .lang-full { display: inline; } .game-lang .lang-short { display: none; }
+@media (max-width: 600px) {
+  .game-lang .lang-full { display: none; } .game-lang .lang-short { display: inline; }
+  .game-lang .lang-face { min-height: 40px; padding: 6px 12px; }
+  .game-banner .back-link { margin-right: 88px; }
+}

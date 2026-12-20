@@ -67,3 +67,9 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 - 14 game-logic tests (57 total) pass. Bugs found while building: the first "symbol doesn't match" rule missed copper (Cu/Copper share a first letter), so it now checks that the symbol's letters appear in order in the name; and the test page loaded the games before `learn.js`.
 - Played both games in headless Chrome: a full hunt (right, wrong, repeat, typo, reveal) and a 3-player Hot Atom game through "critical" and a winner. Fixed: the game picker stayed visible over the games, and the prompt wording didn't fit every category ("Name an element that fits:" now).
 - Not done yet, by design: translations (English only, as requested) and sound effects.
+
+## Polish and translation (second round, 2026-12-19)
+- Element Hunt now has a time limit, as requested: 60 s + 5 s per answer, kept between 75 s and 150 s. When it runs out, the answers are revealed. Finding everything early earns 1 point per second left.
+- Also added: a difficulty badge (from how well-known the answers are), 3 hints per hunt (a hinted answer scores half), "Play another" after a round, and an answers-left counter in Hot Atom.
+- Translated into Chinese, French and Spanish. Players can type element names in their own language (Unicode-aware matching), and the games follow the language chosen on the main page.
+- Tests: 63 passing, including the timer, time bonus, hints, difficulty, local names, and complete game text in every language.
