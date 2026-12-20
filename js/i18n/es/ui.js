@@ -30,7 +30,7 @@ window.I18N.es = {
 "quiz.scientistHint": "Secundaria: protones, grupos y periodos, metales, sólidos, líquidos y gases",
 "quiz.changeLevel": "Cambiar de nivel",
 "skip": "Ir a la tabla",
-"title": "Fiesta de Elementos",
+"title": "Exploradores de Elementos",
 "maker": "Hecho por Jared Yue",
 "tagline.hover": "118 elementos, 118 historias curiosas. Pasa el ratón por encima de uno para descubrir su secreto.",
 "tagline.tap": "118 elementos, 118 historias curiosas. Toca uno para descubrir su secreto.",
