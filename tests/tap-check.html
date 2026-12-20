@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tap check</title></head>
+<body>
+<!-- Loads each page at phone and laptop width and checks that a tap on the language button reaches its menu. -->
+<pre id="results">Running…</pre>
+<script>
+  var cases = [["../index.html", 390], ["../index.html", 1200], ["../games.html", 390], ["../games.html", 1200]], done = 0, bad = [];
+  cases.forEach(function (c) {
+    var f = document.createElement("iframe");
+    f.style.cssText = "width:" + c[1] + "px;height:800px;border:0";
+    f.src = c[0] + "?lang=en";
+    f.onload = function () {
+      setTimeout(function () {
+        var d = f.contentDocument, face = d.querySelector(".lang-face"), r = face.getBoundingClientRect();
+        var hit = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (!hit || hit.id !== "lang") bad.push(c[0] + " at " + c[1] + "px: tap lands on " + (hit ? hit.tagName + "." + hit.className : "nothing"));
+        if (++done === cases.length) document.getElementById("results").textContent = bad.length ? "TAP CHECK FAILED\n" + bad.join("\n") : "TAP CHECK PASSED";
+      }, 1200);
+    };
+    document.body.appendChild(f);
+  });
+</script>
+</body>
+</html>

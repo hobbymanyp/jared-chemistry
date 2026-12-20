@@ -130,3 +130,5 @@
 .atom-timer { width: min(260px, 70vw); margin-top: 2px; }
 .setup-row[hidden] { display: none; }
 .answer-row input:disabled { background: #E4E5F5; color: #4A5190; }
+/* Keep the language button above the banner text so taps reach it. */
+.game-lang { z-index: 2; }

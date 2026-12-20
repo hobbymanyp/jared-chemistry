@@ -17,8 +17,14 @@ python3 "$ROOT/tests/check_data.py" || DATA_OK=1
 echo "== Logic tests (headless Chrome)"
 OUT="$("$CHROME" --headless=new --disable-gpu --no-sandbox --virtual-time-budget=5000 \
   --dump-dom "file://$ROOT/tests/index.html" 2>/dev/null)"
-RESULT="$(printf '%s' "$OUT" | sed -n '/<pre id="results">/,/<\/pre>/p' | sed -e 's/<[^>]*>//g' -e 's/&gt;/>/g' -e 's/&lt;/</g' -e 's/&amp;/\&/g')"
+RESULT="$(printf '%s' "$OUT" | perl -0ne 'if (/<pre id="results">(.*?)<\/pre>/s) { $r = $1; $r =~ s/&gt;/>/g; $r =~ s/&lt;/</g; $r =~ s/&amp;/&/g; print $r }')"
 echo "$RESULT"
 LOGIC_OK=0
 printf '%s' "$RESULT" | grep -q "ALL TESTS PASSED" || LOGIC_OK=1
-[ "$DATA_OK" = 0 ] && [ "$LOGIC_OK" = 0 ] && echo "== Everything passed" || { echo "== Some checks failed"; exit 1; }
+echo "== Tap check (language buttons can be tapped on both pages)"
+TAP="$("$CHROME" --headless=new --disable-gpu --no-sandbox --allow-file-access-from-files --virtual-time-budget=8000 --window-size=1300,900 \
+  --dump-dom "file://$ROOT/tests/tap-check.html" 2>/dev/null | perl -0ne 'print $1 if /<pre id="results">(.*?)<\/pre>/s')"
+echo "$TAP"
+TAP_OK=0
+printf '%s' "$TAP" | grep -q "TAP CHECK PASSED" || TAP_OK=1
+[ "$DATA_OK" = 0 ] && [ "$LOGIC_OK" = 0 ] && [ "$TAP_OK" = 0 ] && echo "== Everything passed" || { echo "== Some checks failed"; exit 1; }
