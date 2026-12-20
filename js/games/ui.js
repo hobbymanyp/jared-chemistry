@@ -30,6 +30,7 @@
     document.title = GT("page.title") + " · " + t("title");
     $("gameFooter").textContent = GT("page.footer", { maker: t("maker") });
     $("backLink").href = "index.html?lang=" + lang;
+    $("meLink").href = "index.html?me=1&lang=" + lang;
     var l = i18n.LANGS.filter(function (x) { return x.code === lang; })[0];
     $("langFull").textContent = l.label;
     $("langShort").textContent = SHORT[lang];

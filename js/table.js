@@ -60,16 +60,34 @@
       .map(function (e) { return e.number; });
   }
 
-  var PREFIX = "elementParty.";
+  /* Saved choices and progress, in this browser's localStorage. If storage is blocked (some private
+     modes), values are kept in memory instead, so everything still works until the tab closes. */
+  var PREFIX = "elementParty.", memory = {};
   var store = {
     get: function (key, fallback) {
       try {
         var raw = window.localStorage.getItem(PREFIX + key);
-        return raw == null ? fallback : JSON.parse(raw);
-      } catch (e) { return fallback; }
+        if (raw != null) return JSON.parse(raw);
+      } catch (e) { /* blocked or unreadable: try memory */ }
+      return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : fallback;
     },
     set: function (key, value) {
-      try { window.localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) { /* storage blocked: ignore */ }
+      memory[key] = value;
+      try { window.localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) { /* storage blocked: memory only */ }
+    },
+    remove: function (key) {
+      delete memory[key];
+      try { window.localStorage.removeItem(PREFIX + key); } catch (e) { /* storage blocked */ }
+    },
+    keys: function () {
+      var out = Object.keys(memory);
+      try {
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var k = window.localStorage.key(i);
+          if (k && k.indexOf(PREFIX) === 0 && out.indexOf(k.slice(PREFIX.length)) < 0) out.push(k.slice(PREFIX.length));
+        }
+      } catch (e) { /* blocked: memory keys only */ }
+      return out;
     }
   };
 

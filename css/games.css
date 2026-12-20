@@ -187,3 +187,10 @@
   .earth-card .earth { grid-row: span 2; }
   .earth-card .dig-total, .earth-card .dig-layer { grid-column: 2; }
 }
+.hub-me {
+  grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+  border-radius: 999px; background: var(--mat-raised); color: var(--chalk); font-weight: 700; text-decoration: none;
+  border: 2px solid rgba(244, 242, 255, 0.25);
+}
+.hub-me:hover { border-color: var(--chalk); }
+.hub[hidden] .hub-me { display: none; }
