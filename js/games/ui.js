@@ -6,6 +6,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function color(el) { return PT.categoryInfo(el.category).color; }
   function nm(n) { return G.name(n); }
+  var LOCALE = { en: "en-US", zh: "zh-CN", fr: "fr-FR", es: "es-ES" };
+  function fmt(n) { return Number(n).toLocaleString(LOCALE[lang] || "en-US"); }
   function tileHtml(n, extra, cls) {
     var el = E[n - 1];
     return '<a class="g-tile ' + (cls || "") + '" style="--tile-bg:' + color(el) + '" href="index.html?lang=' + lang + "&el=" + n +
@@ -48,7 +50,7 @@
   }
 
   /* ---------- Hub ---------- */
-  var screens = ["hub", "hunt", "atom"];
+  var screens = ["hub", "dig", "hunt", "atom"];
   function show(id) {
     screens.forEach(function (s) { $(s).hidden = s !== id; });
     if (id === "hub") refreshBests();
@@ -58,6 +60,8 @@
     var scored = 0;
     G.CATEGORIES.forEach(function (c) { if (PT.store.get("hunt.best." + c.id, 0) > 0) scored++; });
     $("huntBest").textContent = scored ? GT("hub.huntBest", { n: scored, total: G.CATEGORIES.length }) : "";
+    var digBest = PT.store.get("dig.best", 0);
+    $("digBest").textContent = digBest ? GT("hub.digBest", { km: fmt(digBest) }) : "";
     var solo = PT.store.get("atom.soloBest", 0);
     $("atomBest").textContent = solo ? GT("hub.atomBest", { n: solo }) : "";
   }
@@ -65,12 +69,124 @@
     document.querySelectorAll("[data-open]").forEach(function (b) {
       b.addEventListener("click", function () {
         show(b.dataset.open);
+        if (b.dataset.open === "dig") startDig(true);
         if (b.dataset.open === "hunt") startHunt(G.dailyCategory(new Date()), true);
         if (b.dataset.open === "atom") showSetup();
       });
     });
     document.querySelectorAll(".back-to-hub").forEach(function (b) {
-      b.addEventListener("click", function () { stopAtom(); stopHuntTimer(); show("hub"); });
+      b.addEventListener("click", function () { stopAtom(); stopHuntTimer(); stopDig(); show("hub"); });
+    });
+  }
+
+  /* ---------- Deep Dig: 7 questions, rarer answers dig deeper, depth stacks up ---------- */
+  var dig = null, digDaily = false, digTimer = null;
+  var TIER_COLOR = { common: "#7DDB8A", uncommon: "#6EC6FF", rare: "#C39BFF", gem: "#FFE066" };
+  function square(r) { return r.n == null ? "⬛" : r.gem ? "💎" : { common: "🟩", uncommon: "🟦", rare: "🟪" }[r.tier]; }
+  function stopDig() { if (digTimer) clearInterval(digTimer); digTimer = null; }
+  function dayKey() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function drawEarth() {
+    var R = 140, top = 10, D = 12742, y = function (km) { return top + Math.min(km, D) / D * 2 * R; };
+    var r = function (fromCenterKm) { return R * fromCenterKm / 6371; };
+    var svg = '<circle cx="150" cy="150" r="' + R + '" fill="#6B8F4E"/>' +
+      '<circle cx="150" cy="150" r="' + (R - 4) + '" fill="#E8663A"/>' +
+      '<circle cx="150" cy="150" r="' + r(3480).toFixed(1) + '" fill="#FFB43C"/>' +
+      '<circle cx="150" cy="150" r="' + r(1221).toFixed(1) + '" fill="#FFF2A8"/>' +
+      '<line x1="150" y1="' + top + '" x2="150" y2="' + (top + 2 * R) + '" stroke="#17215C" stroke-opacity=".35" stroke-width="10" stroke-dasharray="4 6"/>';
+    var km = 0;
+    dig.results.forEach(function (res) {
+      if (!res.km) return;
+      svg += '<line x1="150" y1="' + y(km).toFixed(1) + '" x2="150" y2="' + y(km + res.km).toFixed(1) + '" stroke="' +
+        TIER_COLOR[res.gem ? "gem" : res.tier] + '" stroke-width="10" stroke-linecap="butt"/>';
+      km += res.km;
+    });
+    svg += '<text x="160" y="' + (y(dig.total) + 8).toFixed(1) + '" font-size="22">⛏️</text>';
+    $("earth").innerHTML = svg;
+    $("earth").setAttribute("aria-label", GT("dig.earthLabel", { km: fmt(dig.total) }));
+    $("digTotal").textContent = GT("dig.total", { km: fmt(dig.total) });
+    $("digLayer").textContent = GT(dig.total === 0 ? "earth.surface" : "earth." + Dig.layerAt(dig.total));
+  }
+  function askQuestion() {
+    var id = Dig.current(dig), c = G.categoryById(id), diff = G.difficulty(id);
+    $("digKicker").textContent = GT("dig.kicker", { n: dig.index + 1, total: Dig.QUESTIONS });
+    $("digEmoji").textContent = c.emoji;
+    $("digTitle").textContent = c.title;
+    $("digDiff").textContent = GT("diff." + diff);
+    $("digDiff").className = "diff " + diff;
+    $("digInput").value = "";
+    $("digInput").focus();
+    digTickView();
+  }
+  function digTickView() {
+    var left = Dig.timeLeft(dig, Date.now());
+    $("digBar").style.width = (left / Dig.PER_QUESTION_MS * 100) + "%";
+    $("digBar").className = "timer-bar" + (left < 10000 ? " low" : "");
+    $("digTime").textContent = GT("hunt.time", { s: Math.ceil(left / 1000) });
+  }
+  function logResult(res) {
+    var c = G.categoryById(res.category);
+    $("digLog").insertAdjacentHTML("afterbegin", '<li><span class="sq">' + square(res) + '</span><span><span class="q">' +
+      (dig.results.length) + " · " + esc(c.emoji + " " + c.title) + '</span><br><span class="a">' + esc(res.n ? nm(res.n) : "—") +
+      '</span><span class="deep">' + esc(GT("dig.deepest", { name: nm(res.deepest) })) + '</span></span><span class="km">+' +
+      esc(GT("dig.total", { km: fmt(res.km) })) + "</span></li>");
+  }
+  function afterAnswer(res, message, kind) {
+    logResult(res);
+    drawEarth();
+    say($("digFeedback"), join(message, res.gem ? "" : GT("dig.deepest", { name: nm(res.deepest) })), kind);
+    if (dig.done) endDig(); else askQuestion();
+  }
+  function startDig(daily) {
+    stopDig();
+    digDaily = daily;
+    dig = Dig.create(daily ? Dig.dailyCategories(new Date()) : Dig.randomCategories(), Date.now());
+    $("digAsk").hidden = false;
+    $("digEnd").hidden = true;
+    $("digLog").innerHTML = "";
+    say($("digFeedback"), daily && PT.store.get("dig.day." + dayKey(), 0) ? GT("dig.todayBest", { km: fmt(PT.store.get("dig.day." + dayKey(), 0)) }) : "");
+    drawEarth();
+    askQuestion();
+    digTimer = setInterval(function () {
+      if (!dig || dig.done) return;
+      if (Dig.tick(dig, Date.now()) === "timeup") afterAnswer(dig.results[dig.results.length - 1], GT("dig.timeup"), "bad");
+      else digTickView();
+    }, 250);
+  }
+  function endDig() {
+    stopDig();
+    $("digAsk").hidden = true;
+    $("digEnd").hidden = false;
+    var best = Math.max(PT.store.get("dig.best", 0), dig.total);
+    PT.store.set("dig.best", best);
+    if (digDaily) PT.store.set("dig.day." + dayKey(), Math.max(PT.store.get("dig.day." + dayKey(), 0), dig.total));
+    $("digEndTitle").textContent = GT("dig.endTitle", { km: fmt(dig.total) });
+    $("digEndText").textContent = join(GT("dig.endText", { pct: Math.round(dig.total / 12742 * 100) }), GT("earth." + Dig.layerAt(dig.total)));
+    $("digSquares").textContent = dig.results.map(square).join("");
+    $("digAgain").focus();
+  }
+  function setupDig() {
+    $("digForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = $("digInput"), text = input.value, r = Dig.answer(dig, text, Date.now()), fb = $("digFeedback");
+      if (r.type === "ok") {
+        afterAnswer(r, r.gem ? GT("dig.gotGem", { name: nm(r.el.number), km: fmt(r.km) })
+          : GT("dig.got", { name: nm(r.el.number), tier: GT("tier." + r.tier), km: fmt(r.km) }), r.gem ? "good" : "good");
+      } else if (r.type === "wrong") { say(fb, "✗ " + r.why, "bad"); input.value = ""; input.focus(); }
+      else if (r.type === "unknown") { say(fb, GT("hunt.unknown", { text: text.trim() }), "bad"); input.focus(); }
+    });
+    $("digSkip").addEventListener("click", function () {
+      if (!dig || dig.done) return;
+      afterAnswer(Dig.skip(dig, Date.now()), GT("dig.skipped"), "meh");
+    });
+    $("digDaily").addEventListener("click", function () { startDig(true); });
+    $("digNew").addEventListener("click", function () { startDig(false); });
+    $("digAgain").addEventListener("click", function () { startDig(false); });
+    $("digCopy").addEventListener("click", function () {
+      var text = GT("dig.shareTitle") + (digDaily ? GT("dig.shareToday") : "") + " · " + GT("dig.total", { km: fmt(dig.total) }) + "\n" +
+        dig.results.map(square).join("") + "\n" + location.href.split("?")[0].split("#")[0] + "?lang=" + lang + "#dig";
+      var done = function () { $("digCopy").textContent = GT("hunt.copied"); setTimeout(function () { $("digCopy").textContent = GT("dig.copy"); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt(GT("hunt.copyPrompt"), text); });
+      else window.prompt(GT("hunt.copyPrompt"), text);
     });
   }
 
@@ -94,13 +210,13 @@
       }
       html += '<div class="band band-' + L.key + (here ? " is-here" : "") + (L.answers.length ? "" : " is-empty") + '">' +
         '<div class="band-head"><b>' + LAYER_ICON[L.key] + " " + esc(GT("layer." + L.key)) + "</b>" +
-        '<span class="band-km">' + esc(GT("dig.km", { km: L.km.toLocaleString() })) + "</span>" +
+        '<span class="band-km">' + esc(GT("dig.km", { km: fmt(L.km) })) + "</span>" +
         (here ? '<span class="digger" aria-hidden="true">⛏️</span>' : "") +
         '<span class="band-count">' + esc(!L.answers.length ? GT("dig.none") : hunt.done ? L.found.length + " / " + L.answers.length : GT("dig.hidden", { n: hidden })) + "</span></div>" +
         '<div class="band-tiles">' + tiles.join("") + "</div></div>";
     });
     $("huntDig").innerHTML = '<p class="dig-title">' + esc(GT("dig.title")) + "</p>" + html +
-      '<p class="dig-depth">' + esc(d ? GT("dig.depth", { km: d.km.toLocaleString(), layer: GT("layer." + d.key) }) : GT("dig.start")) + "</p>";
+      '<p class="dig-depth">' + esc(d ? GT("dig.depth", { km: fmt(d.km), layer: GT("layer." + d.key) }) : GT("dig.start")) + "</p>";
   }
 
   /* ---------- Element Hunt ---------- */
@@ -373,10 +489,11 @@
     applyText();
     setupLanguages();
     setupHub();
+    setupDig();
     setupHunt();
     setupAtom();
     var hash = (location.hash || "").replace("#", "");
-    if (hash === "hunt" || hash === "atom") document.querySelector('[data-open="' + hash + '"]').click();
+    if (hash === "hunt" || hash === "atom" || hash === "dig") document.querySelector('[data-open="' + hash + '"]').click();
     else show("hub");
   }
   var want = i18n.initial(PT.store.get("lang", null));

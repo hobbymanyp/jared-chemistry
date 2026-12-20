@@ -82,3 +82,9 @@ Accept English names (case and accents ignored), symbols, and common alternate s
 ## Digging down (fourth round, 2026-12-19)
 - The user asked for Krillion's "going down" mechanic. Krillion's pages don't describe it (the game is drawn by JavaScript); its FAQ only ties depth to rarity ("past a certain depth, rarity gets hard to disambiguate"). Our own take: answers are buried in Earth's layers by rarity (topsoil, rock, mantle, and the single rarest answer at the core). Each layer shows how many answers are hidden, and the digger goes down as rarer answers are found. Earth layers instead of an ocean keep it original and on-theme.
 - 69 tests pass, including layer placement, digging deeper only on a new deepest layer, and layer names in every language.
+
+## Deep Dig, the 7-question daily (fifth round, 2026-12-19)
+- The user explained Krillion's mechanic: 7 questions; a rarer answer takes you deeper, and rarity stacks up into depth. Built as a third game, ⛏️ Deep Dig, so Element Hunt stays the "find them all" game.
+- Rules: 7 categories a day (seeded by date, easiest first), one answer each, 30 s per question, wrong answers explain and allow a retry, and a skip or timeout adds 0 km. Depth: common 150 km, uncommon 600 km, rare 1,200 km, +620 km for the question's rarest answer. 7 × 1,820 = 12,740 km, about Earth's diameter (12,742 km), so a perfect day digs all the way through.
+- Earth cross-section SVG with layer radii to scale (crust, mantle, outer core to 3,480 km, inner core to 1,221 km), the tunnel colored by tier, a results list with the deepest possible answer, and Wordle-style share squares. All four languages, with numbers formatted per locale.
+- 73 tests pass, including daily stability, stacking, the countdown, skips and timeouts, and Earth layers by depth.

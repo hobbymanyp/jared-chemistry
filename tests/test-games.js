@@ -247,3 +247,43 @@ test("dig: every language names the layers", function () {
     ["surface", "rock", "mantle", "core"].forEach(function (k) { assert(GAME_TEXT[l].ui["layer." + k], l + " layer." + k); });
   });
 });
+
+/* ---------- Deep Dig: 7 questions, rarity stacks up into depth ---------- */
+test("deep dig: 7 different daily questions, the same all day", function () {
+  var a = Dig.dailyCategories(new Date(2026, 11, 19, 8)), b = Dig.dailyCategories(new Date(2026, 11, 19, 22));
+  assertEqual(a.length, 7);
+  assertEqual(a, b);
+  assertEqual(a.filter(function (x, i) { return a.indexOf(x) === i; }).length, 7, "no repeats");
+  assert(JSON.stringify(a) !== JSON.stringify(Dig.dailyCategories(new Date(2026, 11, 20))), "changes the next day");
+});
+test("deep dig: rarer answers dig deeper and depth stacks up", function () {
+  var d = Dig.create(["noble", "halogen", "alkali", "earth", "metalloid", "nonmetal", "gas"], 0);
+  var r1 = Dig.answer(d, "neon", 1000);          // common
+  assertEqual([r1.type, r1.km, r1.tier, r1.gem], ["ok", 150, "common", false]);
+  assertEqual([d.index, d.total], [1, 150]);
+  var w = Dig.answer(d, "neon", 2000);           // neon isn't a halogen
+  assertEqual([w.type, d.index], ["wrong", 1]);
+  var r2 = Dig.answer(d, "astatine", 3000);      // the rarest halogen
+  assertEqual([r2.km, r2.gem, r2.tier], [1200 + 620, true, "rare"]);
+  assertEqual(d.total, 150 + 1820);
+  assertEqual(ELEMENTS[r1.deepest - 1].symbol, "Rn", "shows the deepest possible answer");
+});
+test("deep dig: each question has a 30 s countdown; time out or skip digs 0 km", function () {
+  var d = Dig.create(["noble", "halogen", "alkali", "earth", "metalloid", "nonmetal", "gas"], 0);
+  assertEqual(d.endAt, 30000);
+  assertEqual(Dig.tick(d, 29999), null);
+  assertEqual(Dig.tick(d, 30000), "timeup");
+  assertEqual([d.index, d.results[0].km, d.results[0].n, d.endAt], [1, 0, null, 60000]);
+  Dig.skip(d, 40000);
+  assertEqual([d.index, d.results[1].km, d.endAt], [2, 0, 70000]);
+});
+test("deep dig: after 7 answers it's done, with an Earth layer for the depth", function () {
+  var cats = ["noble", "halogen", "alkali", "earth", "metalloid", "nonmetal", "gas"];
+  var d = Dig.create(cats, 0);
+  cats.forEach(function (c, i) { Dig.answer(d, ELEMENTS[Games.answers(c)[0] - 1].symbol, 1000 * (i + 1)); });
+  assertEqual([d.done, d.results.length], [true, 7]);
+  assertEqual(Dig.answer(d, "neon", 9000).type, "done");
+  assertEqual([Dig.layerAt(10), Dig.layerAt(1000), Dig.layerAt(4000), Dig.layerAt(6000), Dig.layerAt(9000)],
+    ["crust", "mantle", "outerCore", "innerCore", "pastCenter"]);
+  assertEqual(Dig.MAX_KM, 12740);
+});

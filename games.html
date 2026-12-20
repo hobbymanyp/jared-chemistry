@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612191852">
-  <link rel="stylesheet" href="css/games.css?v=202612191852">
+  <link rel="stylesheet" href="css/styles.css?v=202612191859">
+  <link rel="stylesheet" href="css/games.css?v=202612191859">
 </head>
 <body class="games-page">
   <header class="banner game-banner">
@@ -30,6 +30,12 @@
 
   <main class="games-main">
     <section id="hub" class="hub">
+      <button type="button" class="game-card dig-card" data-open="dig">
+        <span class="game-emoji" aria-hidden="true">⛏️</span>
+        <span class="game-name" data-gt="hub.digName">Deep Dig</span>
+        <span class="game-desc" data-gt="hub.digDesc"></span>
+        <span class="game-best" id="digBest"></span>
+      </button>
       <button type="button" class="game-card" data-open="hunt">
         <span class="game-emoji" aria-hidden="true">🔎</span>
         <span class="game-name" data-gt="hub.huntName">Element Hunt</span>
@@ -73,6 +79,53 @@
         <button type="button" class="btn ghost" id="huntCopy" data-gt="hunt.copy" hidden>📋 Copy my score</button>
       </div>
       <p class="legend-note" data-gt="hunt.points"></p>
+    </section>
+
+    <section id="dig" class="game" hidden>
+      <div class="game-top">
+        <button type="button" class="linkish back-to-hub" data-gt="all">← All games</button>
+        <div class="seg">
+          <button type="button" id="digDaily" data-gt="dig.daily">📅 Today's dig</button>
+          <button type="button" id="digNew" data-gt="dig.new">🎲 New dig</button>
+        </div>
+      </div>
+      <div class="dig-grid">
+        <div class="earth-card">
+          <svg id="earth" class="earth" viewBox="0 0 300 300" role="img"></svg>
+          <p class="dig-total" id="digTotal"></p>
+          <p class="dig-layer" id="digLayer"></p>
+        </div>
+        <div class="dig-play">
+          <div id="digAsk">
+            <div class="prompt-card">
+              <p class="prompt-kicker" id="digKicker"></p>
+              <h2 class="prompt-title"><span id="digEmoji"></span> <span id="digTitle"></span></h2>
+              <p class="prompt-meta"><span id="digDiff" class="diff"></span></p>
+              <div class="timer" aria-hidden="true"><div class="timer-bar" id="digBar"></div></div>
+              <p class="timer-text" id="digTime"></p>
+            </div>
+            <form class="answer-row" id="digForm" autocomplete="off">
+              <label class="visually-hidden" for="digInput" data-gt="hunt.inputLabel">Type an element name or symbol</label>
+              <input id="digInput" type="text" data-gt-attr="placeholder:hunt.placeholder" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+              <button type="submit" class="btn primary" data-gt="dig.go">Dig ⛏️</button>
+            </form>
+            <div class="game-actions"><button type="button" class="btn ghost" id="digSkip" data-gt="dig.skip">Skip</button></div>
+          </div>
+          <div id="digEnd" class="critical dig-end" hidden>
+            <p class="boom" aria-hidden="true">🌍</p>
+            <h2 id="digEndTitle"></h2>
+            <p id="digEndText"></p>
+            <p class="dig-squares" id="digSquares"></p>
+            <div class="game-actions center">
+              <button type="button" class="btn primary" id="digAgain" data-gt="dig.again">🎲 Dig again</button>
+              <button type="button" class="btn ghost" id="digCopy" data-gt="dig.copy">📋 Copy my dig</button>
+            </div>
+          </div>
+          <p class="feedback" id="digFeedback" aria-live="polite"></p>
+          <ol class="dig-log" id="digLog"></ol>
+        </div>
+      </div>
+      <p class="legend-note" data-gt="dig.points"></p>
     </section>
 
     <section id="atom" class="game" hidden>
@@ -137,19 +190,20 @@
 
   <footer class="foot"><p id="gameFooter"></p></footer>
 
-  <script>window.APP_VERSION = "202612191852";</script>
-  <script src="js/data/elements-1.js?v=202612191852"></script>
-  <script src="js/data/elements-2.js?v=202612191852"></script>
-  <script src="js/data/elements-3.js?v=202612191852"></script>
-  <script src="js/data/phase.js?v=202612191852"></script>
-  <script src="js/i18n.js?v=202612191852"></script>
-  <script src="js/i18n/en.js?v=202612191852"></script>
-  <script src="js/table.js?v=202612191852"></script>
-  <script src="js/learn.js?v=202612191852"></script>
-  <script src="js/games/text.js?v=202612191852"></script>
-  <script src="js/games/categories.js?v=202612191852"></script>
-  <script src="js/games/hunt.js?v=202612191852"></script>
-  <script src="js/games/hotatom.js?v=202612191852"></script>
-  <script src="js/games/ui.js?v=202612191852"></script>
+  <script>window.APP_VERSION = "202612191859";</script>
+  <script src="js/data/elements-1.js?v=202612191859"></script>
+  <script src="js/data/elements-2.js?v=202612191859"></script>
+  <script src="js/data/elements-3.js?v=202612191859"></script>
+  <script src="js/data/phase.js?v=202612191859"></script>
+  <script src="js/i18n.js?v=202612191859"></script>
+  <script src="js/i18n/en.js?v=202612191859"></script>
+  <script src="js/table.js?v=202612191859"></script>
+  <script src="js/learn.js?v=202612191859"></script>
+  <script src="js/games/text.js?v=202612191859"></script>
+  <script src="js/games/categories.js?v=202612191859"></script>
+  <script src="js/games/hunt.js?v=202612191859"></script>
+  <script src="js/games/dig.js?v=202612191859"></script>
+  <script src="js/games/hotatom.js?v=202612191859"></script>
+  <script src="js/games/ui.js?v=202612191859"></script>
 </body>
 </html>

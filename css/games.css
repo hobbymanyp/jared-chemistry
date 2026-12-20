@@ -158,3 +158,32 @@
 .dig-depth { margin: 0; padding: 10px 16px; background: #3A2A1A; color: #FFE38A; font-weight: 800; }
 @media (max-width: 600px) { .band-tiles .g-tile { width: 62px; height: 72px; } .band-tiles .g-tile b { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .digger { animation: none; } }
+
+/* ---------- Deep Dig ---------- */
+.hub { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.game-card.dig-card { background: #FFD08A; }
+.dig-grid { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 18px; align-items: start; }
+.earth-card { background: var(--mat-raised); border-radius: 22px; padding: 14px; text-align: center; position: sticky; top: 12px; }
+.earth { width: 100%; height: auto; display: block; }
+.dig-total { margin: 8px 0 0; font-family: var(--display); font-size: 2rem; font-weight: 800; color: var(--flame); font-variant-numeric: tabular-nums; }
+.dig-layer { margin: 2px 0 0; color: var(--chalk-dim); font-weight: 700; }
+.dig-play { display: grid; gap: 12px; }
+#digAsk { display: grid; gap: 12px; }
+#digAsk[hidden], .dig-end[hidden] { display: none; }
+.dig-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dig-log li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; background: var(--mat-raised); border-radius: 14px; padding: 8px 12px; }
+.dig-log .q { color: var(--chalk-dim); font-size: .85rem; }
+.dig-log .a { font-weight: 800; }
+.dig-log .km { font-weight: 800; color: var(--flame); white-space: nowrap; }
+.dig-log .deep { display: block; font-size: .8rem; color: var(--chalk-dim); font-weight: 400; }
+.dig-log .sq { font-size: 1.3rem; }
+.dig-squares { font-size: 1.8rem; letter-spacing: 2px; margin: 0; }
+@media (max-width: 700px) {
+  .dig-grid { grid-template-columns: 1fr; }
+  .earth-card { position: static; display: grid; grid-template-columns: 130px 1fr; align-items: center; text-align: left; gap: 12px; padding: 10px 14px; }
+  .dig-total { font-size: 1.6rem; margin: 0; }
+}
+@media (max-width: 700px) {
+  .earth-card .earth { grid-row: span 2; }
+  .earth-card .dig-total, .earth-card .dig-layer { grid-column: 2; }
+}
