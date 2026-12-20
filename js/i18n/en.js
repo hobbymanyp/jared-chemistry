@@ -16,6 +16,7 @@ window.I18N.en = {
     "me.dueOne": "1 card to review today",
     "me.dueNone": "Nothing to review today. Open some cards and come back tomorrow!",
     "me.mastered": "{n} remembered well (you still knew them after 15 days)",
+    "me.masteredOne": "1 remembered well (you still knew it after 15 days)",
     "me.how": "Every card you open joins your review list. Review it the next day, then after 2, 4, 7, 15 and 30 days. Spacing it out like this helps you remember.",
     "me.bests": "Best scores",
     "me.quiz": "Quiz: {n} right",

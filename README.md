@@ -185,7 +185,7 @@ About the emails and passwords:
 
 Until then, kids in WeChat use email sign-in or the progress code. Inside WeChat's built-in browser the Google and Apple buttons are hidden, because Google blocks sign-in there. Firebase itself isn't reachable from mainland China, so kids there use the progress code.
 
-**Languages:** these screens are in English and Chinese. French and Spanish show the English text for now, on purpose. `tests/check_data.py` allows only the `me.`, `review.` and `account.` keys to be missing in those two.
+**Languages:** these screens are in all four languages: English, Chinese, French and Spanish.
 
 ## Banner and share picture
 

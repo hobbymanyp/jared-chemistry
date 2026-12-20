@@ -643,3 +643,12 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
 .me-login-msg:empty { display: none; }
 .me-login-msg.is-good { color: #137A4A; font-weight: 700; }
 .me-login-msg.is-wrong { color: #B02446; font-weight: 700; }
+/* Laptops: the tool row gained Me and Review, so the search box flexes and the language button shows its short label. */
+@media (min-width: 720px) {
+  .top .search { flex: 1 1 150px; max-width: 260px; }
+  .top .search input { width: 100%; }
+}
+@media (min-width: 720px) and (max-width: 1439px) {
+  .top .lang-full { display: none; }
+  .top .lang-short { display: inline; }
+}

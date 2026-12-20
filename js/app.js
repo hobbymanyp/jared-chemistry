@@ -739,7 +739,7 @@
     $("meExplored").textContent = t("me.explored", { n: st.explored });
     $("meMeter").style.width = (st.explored / 118 * 100).toFixed(1) + "%";
     $("meDue").textContent = st.due === 0 ? t("me.dueNone") : st.due === 1 ? t("me.dueOne") : t("me.due", { n: st.due });
-    $("meMastered").textContent = t("me.mastered", { n: st.mastered });
+    $("meMastered").textContent = st.mastered === 1 ? t("me.masteredOne") : t("me.mastered", { n: st.mastered });
     $("meMastered").hidden = !st.mastered;
     $("meReview").hidden = !st.due;
     $("meBests").innerHTML = bestsHtml();
