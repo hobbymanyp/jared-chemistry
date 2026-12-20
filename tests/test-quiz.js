@@ -21,7 +21,7 @@ test("round has 10 well-formed questions", function () {
 test("round mixes question kinds and doesn't repeat elements", function () {
   var qs = round(7), kinds = {};
   qs.forEach(function (q) { kinds[q.kind] = (kinds[q.kind] || 0) + 1; });
-  assert(kinds.bank === 4 && kinds.symbol === 2 && kinds.famous === 2 && kinds.discoverer === 2, JSON.stringify(kinds));
+  assert(kinds.bank === 4 && kinds.symbol === 2 && kinds.famous === 3 && kinds.discoverer === 1, JSON.stringify(kinds));
   var els = qs.map(function (q) { return q.element; });
   assertEqual(els.filter(function (e, i) { return els.indexOf(e) === i; }).length, 10);
 });

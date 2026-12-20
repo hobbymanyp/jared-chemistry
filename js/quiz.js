@@ -130,7 +130,7 @@
   }
 
   var PATTERNS = {
-    explorer: ["bank", "symbol", "famous", "bank", "discoverer", "bank", "symbol", "famous", "bank", "discoverer"],
+    explorer: ["bank", "symbol", "famous", "bank", "discoverer", "bank", "symbol", "famous", "bank", "famous"],
     scientist: ["protons", "state", "metal", "position", "discoverer", "protons", "state", "metal", "position", "bank"]
   };
 

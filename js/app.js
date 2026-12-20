@@ -586,11 +586,19 @@
       var got = err ? "en" : code;
       i18n.setLang(got);
       select.value = got;
+      showLangFace(got);
       PT.store.set("lang", got);
       localize();
       renderAll();
       openFromAddress();
     });
+  }
+
+  var SHORT = { en: "EN", zh: "中", es: "ES", fr: "FR" };
+  function showLangFace(code) {
+    var l = i18n.LANGS.filter(function (x) { return x.code === code; })[0] || i18n.LANGS[0];
+    $("langFull").textContent = l.label;
+    $("langShort").textContent = SHORT[l.code] || l.code.toUpperCase();
   }
 
   function setupLanguages() {
@@ -613,6 +621,9 @@
   setupLearn();
   setupLanguages();
   $("lang").value = "en";
+  showLangFace("en");
+  // "More ways to explore" starts open on wide screens and folded on phones, to keep the table close.
+  $("more").open = !window.matchMedia("(max-width: 719px)").matches;
   renderAll();
   /* A link like ?el=26 opens that element's card (handy for sharing). */
   var openedFromAddress = false;

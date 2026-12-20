@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612191748">
+  <link rel="stylesheet" href="css/styles.css?v=202612191805">
 </head>
 <body>
   <a class="skip" href="#ptable" data-i18n="skip">Skip to the table</a>
@@ -113,7 +113,7 @@
       <button id="learnBtn" class="btn ghost" type="button" data-i18n="learn.button">📘 Learn</button>
       <button id="quizBtn" class="btn primary" type="button" data-i18n="quiz.button">Quiz me</button>
       <label class="lang">
-        <span aria-hidden="true">🌐</span>
+        <span class="lang-face" aria-hidden="true">🌐 <span class="lang-full" id="langFull">English</span><span class="lang-short" id="langShort">EN</span> <span class="caret">▾</span></span>
         <span class="visually-hidden" data-i18n="lang.label">Language</span>
         <select id="lang"></select>
       </label>
@@ -130,6 +130,9 @@
       <button type="button" data-view="table" aria-pressed="true" data-i18n="view.table">Table</button>
       <button type="button" data-view="list" aria-pressed="false" data-i18n="view.list">List</button>
     </div>
+    <details class="more" id="more">
+      <summary data-i18n="more.label">⚙️ More ways to explore</summary>
+      <div class="more-body">
     <div class="colorby">
       <span class="colorby-label" id="colorByLabel" data-i18n="colorBy.label">Color by</span>
       <div class="seg" role="group" aria-labelledby="colorByLabel" id="colorBy"></div>
@@ -145,10 +148,13 @@
       <span class="switch-track" aria-hidden="true"></span>
       <span data-i18n="pop.toggle">Pop quizzes</span>
     </label>
+      </div>
+    </details>
     <p id="status" class="status" aria-live="polite"></p>
   </div>
 
   <main>
+    <div class="legend" id="legend" aria-label="Element families" data-i18n-attr="aria-label:legend.aria"></div>
     <div class="table-scroller" id="tableScroller">
       <div class="ptable" id="ptable">
         <section class="spotlight" id="spotlight" aria-live="polite" aria-label="Spotlight" data-i18n-attr="aria-label:spot.aria"></section>
@@ -157,7 +163,6 @@
     <p class="swipe-hint" id="swipeHint" data-i18n="swipe">Swipe sideways to see all 118 →</p>
     <div id="list" class="list" hidden></div>
     <p id="empty" class="empty" hidden></p>
-    <div class="legend" id="legend" aria-label="Element families" data-i18n-attr="aria-label:legend.aria"></div>
   </main>
 
   <footer class="foot">
@@ -277,17 +282,17 @@
 
   <div id="burst" class="burst" aria-hidden="true"></div>
 
-  <script>window.APP_VERSION = "202612191748";</script>
-  <script src="js/data/elements-1.js?v=202612191748"></script>
-  <script src="js/data/elements-2.js?v=202612191748"></script>
-  <script src="js/data/elements-3.js?v=202612191748"></script>
-  <script src="js/data/quiz-bank.js?v=202612191748"></script>
-  <script src="js/data/images.js?v=202612191748"></script>
-  <script src="js/i18n.js?v=202612191748"></script>
-  <script src="js/i18n/en.js?v=202612191748"></script>
-  <script src="js/table.js?v=202612191748"></script>
-  <script src="js/learn.js?v=202612191748"></script>
-  <script src="js/quiz.js?v=202612191748"></script>
-  <script src="js/app.js?v=202612191748"></script>
+  <script>window.APP_VERSION = "202612191805";</script>
+  <script src="js/data/elements-1.js?v=202612191805"></script>
+  <script src="js/data/elements-2.js?v=202612191805"></script>
+  <script src="js/data/elements-3.js?v=202612191805"></script>
+  <script src="js/data/quiz-bank.js?v=202612191805"></script>
+  <script src="js/data/images.js?v=202612191805"></script>
+  <script src="js/i18n.js?v=202612191805"></script>
+  <script src="js/i18n/en.js?v=202612191805"></script>
+  <script src="js/table.js?v=202612191805"></script>
+  <script src="js/learn.js?v=202612191805"></script>
+  <script src="js/quiz.js?v=202612191805"></script>
+  <script src="js/app.js?v=202612191805"></script>
 </body>
 </html>
