@@ -175,6 +175,14 @@ def check_images():
             if not img.get(f):
                 problem(f"{where}: image is missing {f}")
 
+    for n in range(1, 119):
+        entry = images.get(str(n), {})
+        if "photo" not in entry:
+            problem(f"#{n}: every element needs a photo at the top of its card")
+        if "thing" not in entry:
+            problem(f"#{n}: every element needs a 'what it's used for' photo")
+        if entry.get("photo", {}).get("src") and entry.get("photo", {}).get("src") == entry.get("thing", {}).get("src"):
+            problem(f"#{n}: the two photos on its card are the same picture")
     for key, entry in images.items():
         if not key.isdigit() or not 1 <= int(key) <= 118:
             problem(f"images.js: bad element key {key}")

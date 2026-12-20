@@ -2112,6 +2112,15 @@ window.IMAGES = {
 ]
 },
 "61": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Promethium_Metal_Buttons.png/500px-Promethium_Metal_Buttons.png",
+"width": 500,
+"height": 309,
+"page": "https://commons.wikimedia.org/wiki/File:Promethium_Metal_Buttons.png",
+"credit": "E. J. Wheelwright",
+"license": "Public domain",
+"alt": "A sample of promethium"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Prometheus_and_Atlas%2C_Laconian_black-figure_kylix%2C_by_the_Arkesilas_Painter%2C_560-550_BC%2C_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg/500px-Prometheus_and_Atlas%2C_Laconian_black-figure_kylix%2C_by_the_Arkesilas_Painter%2C_560-550_BC%2C_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg",
 "width": 500,
@@ -2532,6 +2541,15 @@ window.IMAGES = {
 ]
 },
 "72": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Hf-crystal_bar.jpg/500px-Hf-crystal_bar.jpg",
+"width": 500,
+"height": 142,
+"page": "https://commons.wikimedia.org/wiki/File:Hf-crystal_bar.jpg",
+"credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+"license": "CC BY-SA 3.0 de",
+"alt": "A sample of hafnium"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/500px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
 "width": 500,
@@ -3003,6 +3021,16 @@ window.IMAGES = {
 ]
 },
 "87": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Francium-87.jpg/500px-Francium-87.jpg",
+"width": 500,
+"height": 499,
+"page": "https://commons.wikimedia.org/wiki/File:Francium-87.jpg",
+"credit": "Theodore Gray",
+"license": "CC BY-SA 4.0",
+"alt": "A sample of francium",
+"captionKey": "img.frOre"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Institut-Curie-IMG_1253.JPG/500px-Institut-Curie-IMG_1253.JPG",
 "width": 500,
@@ -3362,6 +3390,15 @@ window.IMAGES = {
 ]
 },
 "96": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Cm-Fluoreszenz.png/500px-Cm-Fluoreszenz.png",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:Cm-Fluoreszenz.png",
+"credit": "Eschenmoser + Kollegen",
+"license": "Public domain",
+"alt": "A sample of curium"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/MER_APXS_PIA05113.jpg/500px-MER_APXS_PIA05113.jpg",
 "width": 500,
@@ -3548,6 +3585,16 @@ window.IMAGES = {
 ]
 },
 "100": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Fermium-Ytterbium_Alloy.jpg",
+"width": 246,
+"height": 228,
+"page": "https://commons.wikimedia.org/wiki/File:Fermium-Ytterbium_Alloy.jpg",
+"credit": "Ben E. Lewis.",
+"license": "Public domain",
+"alt": "A sample of fermium",
+"captionKey": "img.fmAlloy"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Stagg_Field_reactor.jpg/500px-Stagg_Field_reactor.jpg",
 "width": 500,
@@ -3574,6 +3621,17 @@ window.IMAGES = {
 ]
 },
 "101": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg/500px-Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg",
+"width": 500,
+"height": 333,
+"page": "https://commons.wikimedia.org/wiki/File:Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_(52230758982).jpg",
+"credit": "U.S. Department of Energy from United States",
+"license": "Public domain",
+"alt": "Lawrence Berkeley Laboratory, California",
+"captionKey": "img.lab",
+"place": "Lawrence Berkeley Laboratory, California"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dmitri_Mendeleev.jpg/500px-Dmitri_Mendeleev.jpg",
 "width": 500,
@@ -3611,6 +3669,17 @@ window.IMAGES = {
 ]
 },
 "102": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Joint Institute for Nuclear Research, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Alfred_Nobel3.jpg/500px-Alfred_Nobel3.jpg",
 "width": 500,
@@ -3637,6 +3706,17 @@ window.IMAGES = {
 ]
 },
 "103": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg/500px-Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg",
+"width": 500,
+"height": 333,
+"page": "https://commons.wikimedia.org/wiki/File:Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_(52230758982).jpg",
+"credit": "U.S. Department of Energy from United States",
+"license": "Public domain",
+"alt": "Lawrence Berkeley Laboratory, California",
+"captionKey": "img.lab",
+"place": "Lawrence Berkeley Laboratory, California"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ernest_Lawrence.jpg",
 "width": 280,
@@ -3663,6 +3743,17 @@ window.IMAGES = {
 ]
 },
 "104": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Joint Institute for Nuclear Research, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg/500px-Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg",
 "width": 500,
@@ -3700,6 +3791,17 @@ window.IMAGES = {
 ]
 },
 "105": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg/500px-Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg",
+"width": 500,
+"height": 333,
+"page": "https://commons.wikimedia.org/wiki/File:Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_(52230758982).jpg",
+"credit": "U.S. Department of Energy from United States",
+"license": "Public domain",
+"alt": "Lawrence Berkeley Laboratory, California",
+"captionKey": "img.lab",
+"place": "Lawrence Berkeley Laboratory, California"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
 "width": 480,
@@ -3737,6 +3839,17 @@ window.IMAGES = {
 ]
 },
 "106": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg/500px-Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_%2852230758982%29.jpg",
+"width": 500,
+"height": 333,
+"page": "https://commons.wikimedia.org/wiki/File:Molecular_Foundry_at_Lawrence_Berkeley_National_Laboratory_(52230758982).jpg",
+"credit": "U.S. Department of Energy from United States",
+"license": "Public domain",
+"alt": "Lawrence Berkeley Laboratory, California",
+"captionKey": "img.lab",
+"place": "Lawrence Berkeley Laboratory, California"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glenn_Seaborg_-_1964.jpg/500px-Glenn_Seaborg_-_1964.jpg",
 "width": 500,
@@ -3763,6 +3876,17 @@ window.IMAGES = {
 ]
 },
 "107": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg",
+"credit": "commander-pirx",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Niels_Bohr.jpg/500px-Niels_Bohr.jpg",
 "width": 500,
@@ -3776,6 +3900,17 @@ window.IMAGES = {
 }
 },
 "108": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Part_of_UNILAC_GSI.jpg/500px-Part_of_UNILAC_GSI.jpg",
+"width": 500,
+"height": 536,
+"page": "https://commons.wikimedia.org/wiki/File:Part_of_UNILAC_GSI.jpg",
+"credit": "LSDSL",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
 "width": 500,
@@ -3789,6 +3924,17 @@ window.IMAGES = {
 }
 },
 "109": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg",
+"credit": "commander-pirx",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lise_Meitner_NatGeo.jpg/500px-Lise_Meitner_NatGeo.jpg",
 "width": 500,
@@ -3802,6 +3948,17 @@ window.IMAGES = {
 }
 },
 "110": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg",
+"credit": "commander-pirx",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Luisenplatz%2C_Darmstadt.jpg/500px-Luisenplatz%2C_Darmstadt.jpg",
 "width": 500,
@@ -3815,6 +3972,17 @@ window.IMAGES = {
 }
 },
 "111": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg",
+"credit": "commander-pirx",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg/500px-Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg",
 "width": 500,
@@ -3828,6 +3996,17 @@ window.IMAGES = {
 }
 },
 "112": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+"width": 500,
+"height": 375,
+"page": "https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg",
+"credit": "commander-pirx",
+"license": "CC BY-SA 3.0",
+"alt": "GSI Helmholtz Centre, Darmstadt, Germany",
+"captionKey": "img.lab",
+"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Nikolaus_Kopernikus_MOT.jpg/500px-Nikolaus_Kopernikus_MOT.jpg",
 "width": 500,
@@ -3841,6 +4020,17 @@ window.IMAGES = {
 }
 },
 "113": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Riken_src.jpg/500px-Riken_src.jpg",
+"width": 500,
+"height": 261,
+"page": "https://commons.wikimedia.org/wiki/File:Riken_src.jpg",
+"credit": "Eto shorcy",
+"license": "CC BY-SA 3.0",
+"alt": "RIKEN Nishina Center, Wako, Japan",
+"captionKey": "img.lab",
+"place": "RIKEN Nishina Center, Wako, Japan"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Wako_Shiyakusyo.jpg/500px-Wako_Shiyakusyo.jpg",
 "width": 500,
@@ -3867,6 +4057,17 @@ window.IMAGES = {
 ]
 },
 "114": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Flerov Laboratory, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Flerov Laboratory, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/RUSMARKA-1660.jpg/500px-RUSMARKA-1660.jpg",
 "width": 500,
@@ -3893,6 +4094,17 @@ window.IMAGES = {
 ]
 },
 "115": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Joint Institute for Nuclear Research, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%2850116392561%29.jpg/500px-%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%2850116392561%29.jpg",
 "width": 500,
@@ -3919,6 +4131,17 @@ window.IMAGES = {
 ]
 },
 "116": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Joint Institute for Nuclear Research, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/IMAG3049-livermore-lab_cropped.jpg",
 "width": 500,
@@ -3945,6 +4168,17 @@ window.IMAGES = {
 ]
 },
 "117": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
+"width": 480,
+"height": 640,
+"page": "https://commons.wikimedia.org/wiki/File:Dubna.house_of_scientiests.jpg",
+"credit": "The original uploader was Hrustov at Russian Wikipedia.",
+"license": "CC BY-SA 3.0",
+"alt": "Joint Institute for Nuclear Research, Dubna, Russia",
+"captionKey": "img.lab",
+"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Oak_Ridge_National_Laboratory_Aerial_View.jpg/500px-Oak_Ridge_National_Laboratory_Aerial_View.jpg",
 "width": 500,
@@ -3971,6 +4205,17 @@ window.IMAGES = {
 ]
 },
 "118": {
+"photo": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/IMAG3049-livermore-lab_cropped.jpg",
+"width": 500,
+"height": 500,
+"page": "https://commons.wikimedia.org/wiki/File:IMAG3049-livermore-lab_cropped.jpg",
+"credit": "Alfred Twu",
+"license": "CC0",
+"alt": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)",
+"captionKey": "img.lab",
+"place": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)"
+},
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
 "width": 480,
