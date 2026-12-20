@@ -30,7 +30,7 @@ window.I18N.en = {
     "quiz.scientistHint": "Middle school: protons, groups and periods, metals, solids, liquids and gases",
     "quiz.changeLevel": "Change level",
     "skip": "Skip to the table",
-    "title": "Element Party",
+    "title": "Element Explorers",
     "maker": "Built by Jared Yue",
     "tagline.hover": "118 elements, 118 weird stories. Hover over one to hear its secret.",
     "tagline.tap": "118 elements, 118 weird stories. Tap one to hear its secret.",

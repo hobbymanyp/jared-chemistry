@@ -1,4 +1,4 @@
-# Element Party
+# Element Explorers
 
 A fun, interactive periodic table for curious kids (and grown-ups). All 118 elements, each with:
 
