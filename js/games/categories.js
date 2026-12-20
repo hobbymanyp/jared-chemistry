@@ -18,6 +18,11 @@
   var PLACES = [21, 31, 32, 38, 39, 44, 63, 65, 67, 68, 70, 71, 72, 75, 84, 87, 95, 97, 98, 105, 108, 110, 113, 115, 116, 117];
   var PEOPLE = [62, 64, 96, 99, 100, 101, 102, 103, 104, 106, 107, 109, 111, 112, 114, 118];
   var SPACE = [2, 34, 46, 52, 58, 92, 93, 94];
+  var COLORS = [24, 37, 45, 49, 53, 55, 59, 77, 81];          // chromium "color", rubidium "deep red", rhodium "rose"…
+  var MYTHS = [22, 23, 27, 28, 41, 61, 73, 77, 90];           // Titans, Vanadís, kobolds, Niobe, Prometheus, Tantalus, Iris, Thor
+  function melt(e) { var p = (window.PHASE || {})[e.number]; return p ? p[0] : null; }
+  function year(e) { var m = String(e.year).match(/^\d{4}$/); return m ? parseInt(m[0], 10) : null; }
+  function group(g) { return function (e) { return e.group === g; }; }
 
   /* why: "family" explains the element's real family; other kinds have their own sentence. */
   var CATEGORIES = [
@@ -45,7 +50,20 @@
     { id: "person", emoji: "🧑‍🔬", test: list(PEOPLE), why: "person" },
     { id: "space", emoji: "🪐", test: list(SPACE), why: "space" },
     { id: "ancient", emoji: "🏺", test: function (e) { return e.year === "Ancient"; }, why: "ancient" },
-    { id: "lab", emoji: "🔬", test: function (e) { return window.Learn.origin(e) === "lab"; }, why: "lab" }
+    { id: "lab", emoji: "🔬", test: function (e) { return window.Learn.origin(e) === "lab"; }, why: "lab" },
+    { id: "period2", emoji: "2️⃣", test: function (e) { return e.period === 2; }, why: "period" },
+    { id: "first20", emoji: "🔢", test: function (e) { return e.number <= 20; }, why: "number" },
+    { id: "group14", emoji: "💎", test: group(14), why: "group" },
+    { id: "group15", emoji: "🌱", test: group(15), why: "group" },
+    { id: "group16", emoji: "🫁", test: group(16), why: "group" },
+    { id: "lowmelt", emoji: "♨️", test: function (e) { var m = melt(e); return window.Learn.metalType(e) === "metal" && m != null && m < 100; }, why: "melt" },
+    { id: "highmelt", emoji: "🔥", test: function (e) { var m = melt(e); return window.Learn.metalType(e) === "metal" && m != null && m >= 2500; }, why: "melt" },
+    { id: "color", emoji: "🎨", test: list(COLORS), why: "color" },
+    { id: "myth", emoji: "🐉", test: list(MYTHS), why: "myth" },
+    { id: "csymbol", emoji: "🅲", test: function (e) { return e.symbol[0] === "C"; }, why: "csymbol" },
+    { id: "y1700s", emoji: "🕯️", test: function (e) { var y = year(e); return y != null && y >= 1700 && y <= 1799; }, why: "year" },
+    { id: "after1900", emoji: "🚀", test: function (e) { var y = year(e); return y != null && y >= 1901; }, why: "year" },
+    { id: "radioactive", emoji: "☢️", test: function (e) { return window.Learn.origin(e) !== "stable"; }, why: "radioactive" }
   ];
   var BY_ID = {};
   CATEGORIES.forEach(function (c) {
@@ -76,9 +94,14 @@
     return cache[id];
   }
 
+  var LOCALE = { en: "en-US", zh: "zh-CN", fr: "fr-FR", es: "es-ES" };
   function why(id, el) {
-    var c = BY_ID[id], tx = TX();
-    return fill(tx.why[c.why], {
+    var c = BY_ID[id], tx = TX(), kind = c.why;
+    if (kind === "melt") kind = window.Learn.metalType(el) !== "metal" ? "notMetal" : melt(el) == null ? "noMelt" : "melt";
+    if (kind === "year" && el.year === "Ancient") kind = "yearAncient";
+    return fill(tx.why[kind], {
+      period: el.period, group: el.group, number: el.number,
+      melt: melt(el) == null ? "" : Number(melt(el)).toLocaleString(LOCALE[lang] || "en-US"),
       name: name(el.number), english: el.name, title: c.title, symbol: el.symbol, year: el.year,
       family: tx.familyOne[el.category], state: tx.state[window.Learn.state(el.number)]
     });
