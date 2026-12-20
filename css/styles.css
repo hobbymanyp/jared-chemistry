@@ -579,3 +579,52 @@ html[lang="zh-Hans"] .banner h1 { max-width: none; letter-spacing: 0.02em; }
 .d-dots-title { font-size: var(--s-14); text-align: center; max-width: 12ch; }
 @media (max-width: 420px) { .d-atom { grid-template-columns: auto auto; justify-items: start; } .d-bohr svg { width: 150px; height: 150px; } }
 .d-photo figcaption { font-size: var(--s-14); color: #4A5190; margin-top: 6px; }
+
+/* ---------- My progress and review ---------- */
+.me-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 2px solid rgba(244, 242, 255, 0.25); background: var(--mat-raised); color: var(--chalk); font-weight: 700;
+}
+.me-chip:hover { border-color: var(--chalk); }
+.me-count { color: var(--chalk-dim); font-weight: 600; }
+.review-btn[hidden] { display: none; }
+
+.me .learn-body h3 { margin-bottom: 4px; }
+.me-account { padding: 12px 14px; border-radius: 14px; background: #F1F2FB; }
+.me-account p { margin: 4px 0; }
+.me-signin { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.me-small { font-size: var(--s-14); color: #4A5190; }
+.me-small.is-wrong { color: #B02446; }
+.me-account .btn.ghost, .me .btn.ghost { color: var(--ink); box-shadow: inset 0 0 0 2px #C9CBE6; }
+.me-explored { font-weight: 700; font-size: var(--s-20); }
+.me-meter { height: 12px; border-radius: 999px; background: #E4E5F5; overflow: hidden; margin: 6px 0 10px; max-width: 420px; }
+.me-meter span { display: block; height: 100%; width: 0; background: var(--flame); border-radius: inherit; }
+.me-how { font-size: var(--s-14); color: #4A5190; max-width: 60ch; }
+.me-bests { margin: 4px 0; padding-left: 1.2em; }
+.me-bests li { margin: 2px 0; }
+.me-code {
+  display: block; width: 100%; max-width: 520px; margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px;
+  border: 2px solid #D5D7EE; font: 0.85rem/1.35 ui-monospace, Menlo, monospace; color: var(--ink); background: #fff;
+}
+.me-msg { min-height: 1.4em; font-weight: 700; color: #137A4A; }
+
+.review .r-front { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+.r-photo { flex: 1; margin: 0; min-width: 0; }
+.r-photo img, .r-photo .art-swap svg { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; background: #E9EAF6; }
+.r-tile {
+  flex: none; width: 96px; aspect-ratio: 1 / 1.12; border-radius: 12px; position: relative; background: var(--tile-bg, #FFE38A);
+  display: flex; align-items: center; justify-content: center; transform: rotate(-3deg); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+}
+.r-num { position: absolute; top: 6px; left: 8px; font-size: 0.8rem; font-weight: 700; }
+.r-sym { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; }
+.r-answer { padding: 12px 14px; border-radius: 12px; background: #F1F2FB; }
+.r-answer p { margin: 4px 0; }
+.r-name { font-family: var(--display); font-size: var(--s-28); font-weight: 800; }
+.r-fun { color: #4A5190; }
+@media (max-width: 719px) {
+  /* second row on phones: [ Me ............ ][ Language ], or [ Me ...... ][ Review ][ Language ] */
+  .top .me-chip { grid-column: span 3; justify-content: center; border-radius: 16px; min-height: 52px; font-size: 0.9rem; }
+  .top .tools:has(#reviewBtn:not([hidden])) .me-chip { grid-column: span 2; }
+  .r-tile { width: 76px; }
+  .r-sym { font-size: 2rem; }
+}

@@ -408,6 +408,7 @@
     $("dNext").disabled = e.number === 118;
     drawer.querySelector(".drawer-body").scrollTop = 0;
     if (state.viewed.indexOf(e.number) < 0) state.viewed.push(e.number);
+    Progress.see(e.number);
   }
 
   function degrees(c) { return t("temp.deg", { c: Math.round(c * 10) / 10, f: Learn.toF(c) }); }
@@ -614,6 +615,145 @@
     $("popOff").addEventListener("click", function () { setPop(false); });
   }
 
+  /* ---------- My progress and review (spaced along the Ebbinghaus forgetting curve) ---------- */
+  var review = $("review"), me = $("me"), rv = null;
+  var LOCALES = { en: "en-US", zh: "zh-CN", fr: "fr-FR", es: "es-ES" };
+  function num(n) { return Math.round(n).toLocaleString(LOCALES[i18n.lang()] || "en-US"); }
+  function cloudOn() { return !!(window.Cloud && Cloud.enabled()); }
+
+  function updateMeBar() {
+    var st = Progress.stats(), user = cloudOn() && Cloud.user();
+    $("meName").textContent = user ? user.name : "";
+    $("meName").hidden = !user;
+    $("meCount").textContent = t("me.bar", { n: st.explored });
+    $("reviewBtn").textContent = t("review.button", { n: st.due });
+    $("reviewBtn").hidden = !st.due;
+  }
+
+  function openReview() {
+    var list = Progress.due();
+    if (!list.length) return;
+    hidePop();
+    if (me.open) me.close();
+    rv = { list: list, i: 0 };
+    $("rPlay").hidden = false;
+    $("rEnd").hidden = true;
+    showReviewCard();
+    if (!review.open) review.showModal();
+  }
+  function showReviewCard() {
+    var e = byN[rv.list[rv.i]], pic = (IMAGES[e.number] || {}).photo;
+    review.style.setProperty("--tile-bg", artColor(e));
+    $("rCount").textContent = t("review.count", { i: rv.i + 1, total: rv.list.length });
+    $("rPhoto").innerHTML = pic ? imgTag(pic, t("img.sample", { name: "?" }), e.number, "sample")
+      : '<span class="art-swap">' + Art.sample(e, artColor(e)) + "</span>";
+    $("rTile").innerHTML = '<span class="r-num">' + e.number + '</span><span class="r-sym">' + esc(e.symbol) + "</span>";
+    $("rAnswer").hidden = true;
+    $("rShow").hidden = false;
+    $("rYes").hidden = $("rNo").hidden = true;
+    $("rShow").focus();
+  }
+  function showReviewAnswer() {
+    var e = byN[rv.list[rv.i]];
+    $("rAnswer").innerHTML = '<p class="r-name">' + nameSayHtml(e) + " " + e.emoji + "</p><p>" +
+      esc(t("review.usedFor", { use: e.uses[0] })) + '</p><p class="r-fun">' + esc(e.funFact) + "</p>";
+    $("rAnswer").hidden = false;
+    $("rShow").hidden = true;
+    $("rYes").hidden = $("rNo").hidden = false;
+    $("rYes").focus();
+  }
+  function gradeReview(remembered) {
+    Progress.grade(rv.list[rv.i], remembered);
+    rv.i++;
+    if (rv.i < rv.list.length) return showReviewCard();
+    $("rPlay").hidden = true;
+    $("rEnd").hidden = false;
+    $("rDone").textContent = rv.i === 1 ? t("review.doneOne") : t("review.done", { n: rv.i });
+    $("rFinish").focus();
+    updateMeBar();
+  }
+
+  function accountHtml() {
+    var user = cloudOn() && Cloud.user();
+    if (user) {
+      return "<p>" + esc(t("account.signedIn", { name: user.name })) + '</p><button type="button" class="btn ghost" data-account="out">' +
+        esc(t("account.signOut")) + "</button>";
+    }
+    var html = "<p>" + esc(t("me.guest")) + (cloudOn() ? " " + esc(t("me.guestSignIn")) : "") + "</p>";
+    if (cloudOn()) {
+      html += '<div class="me-signin">' + Cloud.providers().map(function (p) {
+        return '<button type="button" class="btn primary" data-account="' + p + '">' + esc(t("account." + p)) + "</button>";
+      }).join("") + "</div>";
+      if (Cloud.inWeChat()) html += '<p class="me-small">' + esc(t("account.wechat")) + "</p>";
+    }
+    return html + '<p class="me-small">' + esc(t(cloudOn() ? "me.keepSafe" : "me.keepSafeCode")) + "</p>";
+  }
+  function bestsHtml() {
+    var items = [], quizBest = PT.store.get("bestScore", 0), dig = PT.store.get("dig.best", 0), atom = PT.store.get("atom.soloBest", 0);
+    var hunt = PT.store.keys().filter(function (k) { return /^hunt\.best\./.test(k) && PT.store.get(k, 0) > 0; }).length;
+    if (quizBest) items.push(t("me.quiz", { n: quizBest }));
+    if (dig) items.push(t("me.dig", { km: num(dig) }));
+    if (hunt) items.push(hunt === 1 ? t("me.huntOne") : t("me.hunt", { n: hunt }));
+    if (atom) items.push(t("me.atom", { n: atom }));
+    if (!items.length) items.push(t("me.noGames"));
+    return items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  }
+  function fillMe() {
+    var st = Progress.stats();
+    $("meAccount").innerHTML = accountHtml();
+    $("meExplored").textContent = t("me.explored", { n: st.explored });
+    $("meMeter").style.width = (st.explored / 118 * 100).toFixed(1) + "%";
+    $("meDue").textContent = st.due === 0 ? t("me.dueNone") : st.due === 1 ? t("me.dueOne") : t("me.due", { n: st.due });
+    $("meMastered").textContent = t("me.mastered", { n: st.mastered });
+    $("meMastered").hidden = !st.mastered;
+    $("meReview").hidden = !st.due;
+    $("meBests").innerHTML = bestsHtml();
+  }
+  function openMe() {
+    hidePop();
+    $("meMsg").textContent = "";
+    fillMe();
+    if (!me.open) me.showModal();
+    $("meBody").scrollTop = 0;
+  }
+  function copyCode() {
+    var code = Progress.toCode(), box = $("meCode");
+    box.value = code;
+    function manual() { box.focus(); box.select(); $("meMsg").textContent = t("me.copyManual"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { $("meMsg").textContent = t("me.copied"); }, manual);
+    } else manual();
+  }
+  function importCode() {
+    var ok = Progress.importCode($("meCode").value);
+    $("meMsg").textContent = t(ok ? "me.imported" : "me.bad");
+    if (ok) { $("meCode").value = ""; fillMe(); updateMeBar(); }
+  }
+  function setupMe() {
+    $("meBtn").addEventListener("click", openMe);
+    $("meClose").addEventListener("click", function () { me.close(); });
+    me.addEventListener("click", function (ev) { if (ev.target === me) me.close(); });
+    $("meReview").addEventListener("click", openReview);
+    $("meCopy").addEventListener("click", copyCode);
+    $("meImport").addEventListener("click", importCode);
+    $("meAccount").addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-account]");
+      if (!b || !cloudOn()) return;
+      var what = b.getAttribute("data-account");
+      if (what === "out") return Cloud.signOut();
+      Cloud.signIn(what).catch(function () { $("meMsg").textContent = ""; $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.failed")) + "</p>"); });
+    });
+    $("reviewBtn").addEventListener("click", openReview);
+    $("rShow").addEventListener("click", showReviewAnswer);
+    $("rYes").addEventListener("click", function () { gradeReview(true); });
+    $("rNo").addEventListener("click", function () { gradeReview(false); });
+    $("rClose").addEventListener("click", function () { review.close(); });
+    $("rFinish").addEventListener("click", function () { review.close(); });
+    review.addEventListener("close", updateMeBar);
+    Progress.onChange(function () { updateMeBar(); });
+    if (window.Cloud) Cloud.onUser(function () { updateMeBar(); if (me.open) fillMe(); });
+  }
+
   /* ---------- Learn guide ---------- */
   var learn = $("learn");
   function fillLearn() { $("learnBody").innerHTML = i18n.pack().learnHtml || window.I18N.en.learnHtml; }
@@ -648,6 +788,9 @@
     applyStaticText();
     relabelTiles();
     relabelControls();
+    updateMeBar();
+    if (me.open) fillMe();
+    if (review.open) review.close();
     recolor();
     spotlight(dailyElement(), true);
     applyFilters();
@@ -699,6 +842,7 @@
   setupQuiz();
   setupPop();
   setupLearn();
+  setupMe();
   setupLanguages();
   $("lang").value = "en";
   showLangFace("en");
@@ -711,6 +855,7 @@
     if (openedFromAddress) return;
     var m = /[?&]el=(\d{1,3})\b/.exec(window.location.search), n = m && parseInt(m[1], 10);
     if (n >= 1 && n <= 118) { openedFromAddress = true; openDrawer(n, tiles[n]); }
+    else if (/[?&]me=1\b/.test(window.location.search)) { openedFromAddress = true; openMe(); }
   }
   var startLang = i18n.initial(PT.store.get("lang", null));
   if (startLang !== "en") setLanguage(startLang);
