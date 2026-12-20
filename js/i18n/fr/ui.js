@@ -30,7 +30,7 @@ window.I18N.fr = {
 "quiz.scientistHint": "Collège : protons, groupes et périodes, métaux, solides, liquides et gaz",
 "quiz.changeLevel": "Changer de niveau",
 "skip": "Aller au tableau",
-"title": "La Fête des Éléments",
+"title": "Les éléments chimiques amusants",
 "maker": "Créé par Jared Yue",
 "tagline.hover": "118 éléments, 118 histoires étonnantes. Survole-en un pour découvrir son secret.",
 "tagline.tap": "118 éléments, 118 histoires étonnantes. Touche-en un pour découvrir son secret.",
