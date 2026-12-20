@@ -1,0 +1,64 @@
+# Element Games Implementation Plan (English only, first version)
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Two non-quiz games that teach element families and categories by having kids *name* elements, in the style of category-answer games (like Krillion's daily game and its pass-the-puffer party mode). The names, art and rules are our own, about elements.
+
+**Architecture:** A separate page, `games.html`, reuses the element data, the `Learn` helpers and the site styles. Pure game logic lives in `js/games/` (category lists, answer matching, Element Hunt state, Hot Atom state) and is unit-tested in the existing headless-Chrome harness. `js/games/ui.js` draws the screens. All game wording sits in one `GAME_TEXT` object, so translating later is a copy job. The main page gets a "🎮 Games" button in all four languages; the games page itself is English for now, as requested.
+
+**Tech Stack:** Same as the site: vanilla JS, CSS, SVG; no server; works on iPhone and laptop.
+
+## The two games
+
+### 🔎 Element Hunt (solo; daily and unlimited)
+- A category appears: "Find elements that are… **noble gases** (6 to find)".
+- Type a name or symbol. Each correct answer drops its tile into the "Found" tray with points by rarity: **common 10 · uncommon 25 · rare 50**. The single rarest answer in the set is the **💎 Rare find**, worth +50 more.
+- **Wrong answers teach:** "Chlorine is real, but it isn't a noble gas. It's a halogen." Unknown words: "Hmm, that's not an element name or symbol." Repeats: "Already found!"
+- No timer (calm for younger kids). **Reveal answers** ends the round: found tiles in color, missed ones dimmed with names, and the rare find highlighted. Each tile links to its card on the main table (`index.html?el=N`).
+- **Today's Hunt:** the same category for everyone each day (seeded by date). **New hunt:** a random category. Best score per category is saved. **Copy my score** copies a short text to share.
+
+### ⚛️ Hot Atom (pass-and-play, 1–6 players on one device)
+- Setup: number of players and names (default "Player 1…"), lives 1–3 (default 2).
+- A category appears and a **hidden fuse** starts (random 15–35 s). The player holding the atom types an element in the category that hasn't been used this fuse, and the atom passes to the next player. The fuse keeps running; if under 6 s are left when it's passed, it resets to 6 s, so nobody gets an impossible turn.
+- When the fuse runs out, the atom **goes critical 💥**: the holder loses a life, the game shows 3 answers they could have said (learning moment), then a new category and fuse start with that player.
+- If every answer in a category gets used, everyone is safe and the next category starts.
+- Out of lives → out of the game. Last one standing wins. **Solo (1 player):** survival mode; score = answers given before losing all lives; best score is saved.
+- **💡 Hint:** once per turn, shows the symbol of an unused answer.
+- The atom drawing wobbles faster the longer the current fuse has run (time *elapsed*, so it doesn't give away the hidden time left).
+
+## Categories (each must have at least 5 answers; checked by tests)
+- **Families:** alkali metals, alkaline earth metals, noble gases (He–Rn), halogens, metalloids, lanthanides, actinides, transition metals, nonmetals.
+- **States:** gases at room temperature.
+- **Uses (from `tags`):** in your food, in your body, goes boom, helps things fly, inside gadgets, doctors use it, glows, treasure.
+- **Symbol puzzles:** one-letter symbols; symbols that don't match the English name (Fe, Na, K, Cu, Ag, Au, Sn, Sb, Hg, Pb, W).
+- **Names:** named after a place; named after a person; named after something in space (He, Se, Te, Ce, Pd, U, Np, Pu).
+- **History and origin:** known since ancient times; made in labs.
+
+## Answer matching (shared)
+Accept English names (case and accents ignored), symbols, and common alternate spellings (aluminium, caesium, sulphur, wolfram). Small typos are forgiven: one wrong letter in names of 5+ letters, two in names of 9+, when only one element is that close.
+
+## File structure
+| File | Responsibility |
+|---|---|
+| `games.html` | Game hub plus the two game screens |
+| `css/games.css` | Game layouts (uses the site's colors and fonts) |
+| `js/games/categories.js` | `Games.CATEGORIES`, `Games.answers(id)`, `Games.rarity(el)`, `Games.match(input)`, `Games.dailyCategory(date)` |
+| `js/games/hunt.js` | `Hunt.create(categoryId)`, `Hunt.guess(state, text)`, `Hunt.reveal(state)` |
+| `js/games/hotatom.js` | `HotAtom.create(players, lives, rng, now)`, `HotAtom.answer(state, text, now)`, `HotAtom.tick(state, now)`, `HotAtom.hint(state)` |
+| `js/games/ui.js` | Screens, `GAME_TEXT` strings, local storage for best scores |
+| `tests/test-games.js` | Unit tests for the four logic files |
+
+## Tasks
+- [ ] **Task 1: categories + matching (test first).** Every category has ≥5 answers; known answers pinned (noble gases = He Ne Ar Kr Xe Rn; mismatched symbols include Fe and W; Pd is in "named after space"); matching accepts "iron", "FE", "Aluminium", "sulphur", "Hydrogn" (typo) and rejects "banana" and the ambiguous "ten"; daily category is stable for a date.
+- [ ] **Task 2: Element Hunt logic (test first).** Correct → points by rarity; rare find gets the bonus once; repeat and wrong-category results carry an explanation naming the element's real family; reveal lists missed answers.
+- [ ] **Task 3: Hot Atom logic (test first).** Turn order skips eliminated players; used answers are rejected; a pass keeps the fuse but enforces the 6 s floor; `tick` past the fuse → critical, lose a life, new fuse with the same player; an exhausted category rolls a new one; last player standing wins; solo scoring.
+- [ ] **Task 4: UI.** Hub, both games, phone and laptop layouts, keyboard (Enter to submit), focus on the input, reduced motion respected; "🎮 Games" button on the main page in all four languages.
+- [ ] **Task 5: Verify and publish.** Drive both games in headless Chrome, take screenshots, play a full Hot Atom game with 2 players, fix issues, bump the version, commit, push, verify live.
+
+## Review of this plan (before building)
+1. **Kid-friendliness:** A timer in Element Hunt would stress grade 4 players, so the hunt is untimed; the tension lives in Hot Atom, which is opt-in.
+2. **Fairness:** A hidden fuse can expire right after a pass and feel unfair. The 6 s floor fixes that.
+3. **Learning value:** Wrong answers must teach, not just buzz. Every rejection names the element's actual family or why it doesn't fit.
+4. **Typing burden on phones:** Symbols are accepted ("Ne" instead of "neon"), and typo tolerance avoids "spelling police" moments.
+5. **Category quality:** Small categories (liquids: only 2) are excluded by the ≥5 rule. Overlapping ones (group 18 vs noble gases) are dropped to avoid confusion about Og.
+6. **Originality:** No borrowed names, characters, art or wording. The atom "goes critical" (a chemistry idea) instead of popping, and the rarity gem is our own "💎 Rare find".
