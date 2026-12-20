@@ -125,15 +125,16 @@ Each element card can show three kinds of pictures, all freely licensed from Wik
 
 - a photo of the element itself, for **all 118**. For the 18 lab-made elements no one has ever seen (101–118), it's a photo of the lab where they were made, with a caption that says so in every language; francium shows the uranium ore that holds a few of its atoms, and fermium a tiny alloy sample
 - a photo of something that contains or uses it, or, for lab-made elements, where it was made or who it's named after (all 118)
-- portraits of the people who discovered it (when a free portrait exists)
+- portraits of the people who discovered it. When no free portrait exists (24 elements), the card shows a drawing instead, labelled as a drawing in every language: an ancient scene for elements people used before anyone wrote down a discoverer (carbon, sulfur, iron, copper, silver, tin, antimony, gold, mercury, lead), a lab team for the GSI elements (107–112), and a cartoon scientist for the rest. The drawings are SVG made in `js/art.js`.
 
 The pictures are chosen in `scripts/image-picks.json` and turned into `js/data/images.js` by a script. To change a picture:
 
 1. Edit `scripts/image-picks.json`. `things` is an ordered list of Wikipedia articles plus captions (the first one with a free photo wins); `people` lists the discoverers' Wikipedia article titles; `photo` overrides the element's own article.
 2. Run `python3 scripts/fetch_images.py` (needs internet, takes a couple of minutes; it prints anything it couldn't find). To refresh only some elements, add `--only 61,72`. Besides `things` and `people`, a pick can name an exact Commons file (`photoFile`), a caption key (`photoCaption`), or labs to show when no sample photo exists (`photoLab`).
-3. Run `bash scripts/test.sh`, look at the cards, then commit and push.
+3. Run `python3 scripts/save_images.py`. It saves a copy of every picture in `assets/pics/` (skipping ones already saved, deleting ones no longer used) and records each copy's path as `local` in `js/data/images.js`.
+4. Run `bash scripts/test.sh`, look at the cards, then commit and push.
 
-The images are loaded straight from `upload.wikimedia.org`, so they need an internet connection. Without one, the cards still work, just without pictures.
+The site shows its own copies from `assets/pics/`, so phones don't depend on Wikimedia answering in time. If a copy fails to load, the card tries the Wikimedia original, and if that fails too it shows a drawing of the element (`js/art.js`), so a card never ends up without pictures.
 
 ## Update it later
 

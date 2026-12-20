@@ -56,13 +56,34 @@
   }
 
   /* ---------- Pictures (free Wikimedia images, see scripts/fetch_images.py) ---------- */
-  function imgTag(img, alt) {
-    return '<img src="' + esc(img.src) + '" alt="' + esc(alt || img.alt) + '" width="' + img.width +
-      '" height="' + img.height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'figure\') ? this.closest(\'figure\').hidden = true : this.remove()">';
+  /* The site's own copy loads first; if it fails, the Wikimedia original; if that fails too, a drawing. */
+  function imgTag(img, alt, n, art) {
+    return '<img src="' + esc(img.local || img.src) + '" data-remote="' + esc(img.local ? img.src : "") +
+      '" data-n="' + n + '" data-art="' + art + '" alt="' + esc(alt || img.alt) + '" width="' + img.width +
+      '" height="' + img.height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="picFail(this)">';
   }
-  function fillFigure(fig, img, caption, alt) {
+  function artColor(e) { return Learn.colorFor("family", e).color; }
+  /* No free photo of whoever found it (or no one knows): a drawing, clearly labelled as one. */
+  function discoveryArt(e) {
+    var note = t(Art.kind(e) === "ancient" ? "art.ancient" : Art.kind(e) === "team" ? "art.team" : "art.person");
+    return '<figure class="person person-art"><span class="art-swap" role="img" aria-label="' + esc(note) + '">' +
+      Art.discovery(e, artColor(e)) + "</span><figcaption>" + esc(note) + "</figcaption></figure>";
+  }
+  window.picFail = function (img) {
+    var remote = img.getAttribute("data-remote");
+    if (remote) { img.setAttribute("data-remote", ""); img.src = remote; return; }
+    var e = byN[+img.getAttribute("data-n")];
+    if (!e) { img.remove(); return; }
+    var holder = document.createElement("span");
+    holder.className = "art-swap";
+    holder.setAttribute("role", "img");
+    holder.setAttribute("aria-label", img.alt);
+    holder.innerHTML = img.getAttribute("data-art") === "person" ? Art.discovery(e, artColor(e)) : Art.sample(e, artColor(e));
+    img.replaceWith(holder);
+  };
+  function fillFigure(fig, img, caption, alt, n) {
     if (!img) { fig.hidden = true; fig.innerHTML = ""; return; }
-    fig.innerHTML = imgTag(img, alt) + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
+    fig.innerHTML = imgTag(img, alt, n, "sample") + (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "");
     fig.hidden = false;
   }
   /* Photos that aren't a plain sample (a lab, an ore, an alloy) say what they show, in the page's language. */
@@ -158,7 +179,7 @@
       '<div class="sp-text"><p class="sp-kicker">' + esc(isDaily ? t("spot.daily") : catOne(e.category)) +
       '</p><h2 class="sp-name">' + nameSayHtml(e) + " " + e.emoji + '</h2><p class="sp-fun">' + esc(e.funFact) +
       '</p><p class="sp-use">' + esc(t("spot.usedFor", { use: e.uses[0] })) + " " + esc(t(canHover ? "spot.moreHover" : "spot.moreTap")) + "</p></div>" +
-      (pic ? '<figure class="sp-photo">' + imgTag(pic, photoCaption(e, pic) || t("img.sample", { name: e.name })) + "</figure>" : "");
+      (pic ? '<figure class="sp-photo">' + imgTag(pic, photoCaption(e, pic) || t("img.sample", { name: e.name }), e.number, "sample") + "</figure>" : "");
   }
 
   /* ---------- Filters, search, legend, list ---------- */
@@ -371,17 +392,17 @@
 
     var pics = IMAGES[e.number] || {}, credits = [];
     var photoNote = photoCaption(e, pics.photo);
-    fillFigure($("dPhoto"), pics.photo, photoNote, photoNote || t("img.sample", { name: e.name }));
+    fillFigure($("dPhoto"), pics.photo, photoNote, photoNote || t("img.sample", { name: e.name }), e.number);
     if (pics.photo) credits.push(Object.assign({}, pics.photo, { label: e.name }));
     var caption = pics.thing && (e.caption || pics.thing.caption);
-    fillFigure($("dThing"), pics.thing, caption, caption);
+    fillFigure($("dThing"), pics.thing, caption, caption, e.number);
     if (pics.thing) credits.push(Object.assign({}, pics.thing, { label: pics.thing.article }));
     var people = pics.people || [];
-    $("dPeople").innerHTML = people.map(function (p) {
+    $("dPeople").innerHTML = people.length ? people.map(function (p) {
       credits.push(Object.assign({}, p, { label: p.name }));
-      return '<figure class="person">' + imgTag(p, t("img.portrait", { name: p.name })) + "<figcaption>" + esc(p.name) + "</figcaption></figure>";
-    }).join("");
-    $("dPeople").hidden = !people.length;
+      return '<figure class="person">' + imgTag(p, t("img.portrait", { name: p.name }), e.number, "person") + "<figcaption>" + esc(p.name) + "</figcaption></figure>";
+    }).join("") : discoveryArt(e);
+    $("dPeople").hidden = false;
     $("dCredits").innerHTML = creditsHtml(credits);
     $("dPrev").disabled = e.number === 1;
     $("dNext").disabled = e.number === 118;

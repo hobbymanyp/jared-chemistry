@@ -8,7 +8,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Hydrogen_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of hydrogen"
+"alt": "A sample of hydrogen",
+"local": "assets/pics/d6b4e9eb6147e29e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shuttle_Main_Engine_Test_Firing.jpg/500px-Shuttle_Main_Engine_Test_Firing.jpg",
@@ -19,7 +20,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Liquid hydrogen fueled the Space Shuttle’s main engines",
 "article": "Space Shuttle main engine",
-"alt": "Liquid hydrogen fueled the Space Shuttle’s main engines"
+"alt": "Liquid hydrogen fueled the Space Shuttle’s main engines",
+"local": "assets/pics/fafacbfa59e16630.jpg"
 },
 "people": [
 {
@@ -31,7 +33,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Henry Cavendish",
 "article": "Henry Cavendish",
-"alt": "Portrait of Henry Cavendish"
+"alt": "Portrait of Henry Cavendish",
+"local": "assets/pics/5fd66db3316956ff.png"
 }
 ]
 },
@@ -43,7 +46,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Helium_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "GFDL 1.2",
-"alt": "A sample of helium"
+"alt": "A sample of helium",
+"local": "assets/pics/f0c89f407c0cb5d7.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Congrats_bqt.jpg/500px-Congrats_bqt.jpg",
@@ -54,7 +58,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Helium makes party balloons float",
 "article": "Balloon",
-"alt": "Helium makes party balloons float"
+"alt": "Helium makes party balloons float",
+"local": "assets/pics/a1f57ae0d1951a54.jpg"
 },
 "people": [
 {
@@ -66,7 +71,8 @@ window.IMAGES = {
 "license": "CC0",
 "name": "Pierre Janssen",
 "article": "Pierre Janssen",
-"alt": "Portrait of Pierre Janssen"
+"alt": "Portrait of Pierre Janssen",
+"local": "assets/pics/80fbc4d5e86997fb.png"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Picture_of_Norman_Lockyer.jpg/250px-Picture_of_Norman_Lockyer.jpg",
@@ -77,7 +83,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Norman Lockyer",
 "article": "Norman Lockyer",
-"alt": "Portrait of Norman Lockyer"
+"alt": "Portrait of Norman Lockyer",
+"local": "assets/pics/cf5367ee390ef293.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/William_Ramsay.jpg/250px-William_Ramsay.jpg",
@@ -88,7 +95,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Ramsay",
 "article": "William Ramsay",
-"alt": "Portrait of William Ramsay"
+"alt": "Portrait of William Ramsay",
+"local": "assets/pics/92b0ed0186a62bd9.jpg"
 }
 ]
 },
@@ -100,7 +108,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Purified_lithium_in_an_ampoule_under_argon,_dark_background.png",
 "credit": "AdvancedTinkering",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of lithium"
+"alt": "A sample of lithium",
+"local": "assets/pics/4449a2c70e2c8161.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Li_ion_laptop_battery.jpg/500px-Li_ion_laptop_battery.jpg",
@@ -111,7 +120,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Lithium-ion batteries power phones, laptops and electric cars",
 "article": "Lithium-ion battery",
-"alt": "Lithium-ion batteries power phones, laptops and electric cars"
+"alt": "Lithium-ion batteries power phones, laptops and electric cars",
+"local": "assets/pics/162ac8f76cbbd3fe.jpg"
 },
 "people": [
 {
@@ -123,7 +133,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Johan August Arfwedson",
 "article": "Johan August Arfwedson",
-"alt": "Portrait of Johan August Arfwedson"
+"alt": "Portrait of Johan August Arfwedson",
+"local": "assets/pics/e6890b3312d9bd2a.jpg"
 }
 ]
 },
@@ -135,7 +146,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Be-140g.jpg",
 "credit": "Alchemist-hp = Alchemist-hp (pse-mendelejew.de)",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of beryllium"
+"alt": "A sample of beryllium",
+"local": "assets/pics/37a626e27d521999.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/JWST_spacecraft_model_3.png/500px-JWST_spacecraft_model_3.png",
@@ -146,7 +158,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "The James Webb Space Telescope’s mirrors are gold-coated beryllium",
 "article": "James Webb Space Telescope",
-"alt": "The James Webb Space Telescope’s mirrors are gold-coated beryllium"
+"alt": "The James Webb Space Telescope’s mirrors are gold-coated beryllium",
+"local": "assets/pics/7d71fb480cd3bf2a.png"
 },
 "people": [
 {
@@ -158,7 +171,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Louis Nicolas Vauquelin",
 "article": "Louis Nicolas Vauquelin",
-"alt": "Portrait of Louis Nicolas Vauquelin"
+"alt": "Portrait of Louis Nicolas Vauquelin",
+"local": "assets/pics/6e9387314b1f23c4.jpg"
 }
 ]
 },
@@ -170,7 +184,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Boron_R105.jpg",
 "credit": "James L Marshall",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of boron"
+"alt": "A sample of boron",
+"local": "assets/pics/748290969eeb653e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Borax_crystals.jpg/500px-Borax_crystals.jpg",
@@ -181,7 +196,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Borax, a boron mineral, is the secret ingredient in slime",
 "article": "Borax",
-"alt": "Borax, a boron mineral, is the secret ingredient in slime"
+"alt": "Borax, a boron mineral, is the secret ingredient in slime",
+"local": "assets/pics/93e19165963c7704.jpg"
 },
 "people": [
 {
@@ -193,7 +209,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Gaylussac.jpg/250px-Gaylussac.jpg",
@@ -204,7 +221,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Joseph Louis Gay-Lussac",
 "article": "Joseph Louis Gay-Lussac",
-"alt": "Portrait of Joseph Louis Gay-Lussac"
+"alt": "Portrait of Joseph Louis Gay-Lussac",
+"local": "assets/pics/69354e273963af12.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Louis_Jacques_Th%C3%A9nard.jpg/250px-Louis_Jacques_Th%C3%A9nard.jpg",
@@ -215,7 +233,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Louis Jacques Thénard",
 "article": "Louis Jacques Thénard",
-"alt": "Portrait of Louis Jacques Thénard"
+"alt": "Portrait of Louis Jacques Thénard",
+"local": "assets/pics/1f6b7b752eb3c8d7.jpg"
 }
 ]
 },
@@ -227,7 +246,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg",
 "credit": "Robert M. Lavinsky",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of carbon"
+"alt": "A sample of carbon",
+"local": "assets/pics/da810b85afa2b873.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Brillanten.jpg",
@@ -238,7 +258,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "A sparkling diamond is pure carbon",
 "article": "Brilliant (diamond cut)",
-"alt": "A sparkling diamond is pure carbon"
+"alt": "A sparkling diamond is pure carbon",
+"local": "assets/pics/ed3526a304955c58.jpg"
 }
 },
 "7": {
@@ -249,7 +270,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Fluessiger_Stickstoff.jpg",
 "credit": "Robin Müller",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of nitrogen"
+"alt": "A sample of nitrogen",
+"local": "assets/pics/7b9528974abd3c32.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Liquidnitrogen.jpg/500px-Liquidnitrogen.jpg",
@@ -260,7 +282,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0",
 "caption": "Liquid nitrogen is cold enough to freeze things in a flash",
 "article": "Liquid nitrogen",
-"alt": "Liquid nitrogen is cold enough to freeze things in a flash"
+"alt": "Liquid nitrogen is cold enough to freeze things in a flash",
+"local": "assets/pics/608e8e19583eb434.jpg"
 },
 "people": [
 {
@@ -272,7 +295,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Daniel Rutherford",
 "article": "Daniel Rutherford",
-"alt": "Portrait of Daniel Rutherford"
+"alt": "Portrait of Daniel Rutherford",
+"local": "assets/pics/ed8d7ecc8e5d19ff.jpg"
 }
 ]
 },
@@ -284,7 +308,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Liquid_oxygen_in_a_beaker_(cropped_and_retouched).jpg",
 "credit": "Staff Sgt. Nika Glover, U.S. Air Force",
 "license": "Public domain",
-"alt": "A sample of oxygen"
+"alt": "A sample of oxygen",
+"local": "assets/pics/0612091afc5d44db.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Simple_face_mask.jpg/500px-Simple_face_mask.jpg",
@@ -295,7 +320,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Hospital oxygen helps patients breathe",
 "article": "Oxygen therapy",
-"alt": "Hospital oxygen helps patients breathe"
+"alt": "Hospital oxygen helps patients breathe",
+"local": "assets/pics/4d56575825c422a0.jpg"
 },
 "people": [
 {
@@ -307,7 +333,8 @@ window.IMAGES = {
 "license": "PDM-owner",
 "name": "Carl Wilhelm Scheele",
 "article": "Carl Wilhelm Scheele",
-"alt": "Portrait of Carl Wilhelm Scheele"
+"alt": "Portrait of Carl Wilhelm Scheele",
+"local": "assets/pics/d6435ee8b6d09ff5.png"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Joseph_Priestley_%28NPG%29.jpg/250px-Joseph_Priestley_%28NPG%29.jpg",
@@ -318,7 +345,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Joseph Priestley",
 "article": "Joseph Priestley",
-"alt": "Portrait of Joseph Priestley"
+"alt": "Portrait of Joseph Priestley",
+"local": "assets/pics/89628f463349ea7b.jpg"
 }
 ]
 },
@@ -330,7 +358,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Fluoro_liquido_a_-196%C2%B0C_1.jpg",
 "credit": "Fulvio314",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of fluorine"
+"alt": "A sample of fluorine",
+"local": "assets/pics/10021c2e5bbd761e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toothpasteonbrush.jpg/500px-Toothpasteonbrush.jpg",
@@ -341,7 +370,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Fluoride toothpaste protects your teeth",
 "article": "Toothpaste",
-"alt": "Fluoride toothpaste protects your teeth"
+"alt": "Fluoride toothpaste protects your teeth",
+"local": "assets/pics/73a0c2de77c58fa7.jpg"
 },
 "people": [
 {
@@ -353,7 +383,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Henri Moissan",
 "article": "Henri Moissan",
-"alt": "Portrait of Henri Moissan"
+"alt": "Portrait of Henri Moissan",
+"local": "assets/pics/d810249b985fbbe6.jpg"
 }
 ]
 },
@@ -365,7 +396,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Neon_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "GFDL 1.2",
-"alt": "A sample of neon"
+"alt": "A sample of neon",
+"local": "assets/pics/a0e213c70664d819.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/StateTheaterAuburnCA.jpg/500px-StateTheaterAuburnCA.jpg",
@@ -376,7 +408,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0",
 "caption": "Classic glowing neon signs",
 "article": "Neon sign",
-"alt": "Classic glowing neon signs"
+"alt": "Classic glowing neon signs",
+"local": "assets/pics/13f47af969cbcfcf.jpg"
 },
 "people": [
 {
@@ -388,7 +421,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Ramsay",
 "article": "William Ramsay",
-"alt": "Portrait of William Ramsay"
+"alt": "Portrait of William Ramsay",
+"local": "assets/pics/92b0ed0186a62bd9.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Morris_Travers.jpg/250px-Morris_Travers.jpg",
@@ -399,7 +433,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Morris Travers",
 "article": "Morris Travers",
-"alt": "Portrait of Morris Travers"
+"alt": "Portrait of Morris Travers",
+"local": "assets/pics/7e612d8cda242253.jpg"
 }
 ]
 },
@@ -411,7 +446,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Na_(Sodium).jpg",
 "credit": "The original uploader was Dnn87 at English Wikipedia.",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of sodium"
+"alt": "A sample of sodium",
+"local": "assets/pics/f34fb97ff39a7c21.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Selpologne.jpg/500px-Selpologne.jpg",
@@ -422,7 +458,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Table salt is sodium chloride",
 "article": "Sodium chloride",
-"alt": "Table salt is sodium chloride"
+"alt": "Table salt is sodium chloride",
+"local": "assets/pics/fa82b4ab7c919161.jpg"
 },
 "people": [
 {
@@ -434,7 +471,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 }
 ]
 },
@@ -446,7 +484,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2893_Crystalised_magnesium.jpg",
 "credit": "Mark Fergus, CSIRO",
 "license": "CC BY 3.0",
-"alt": "A sample of magnesium"
+"alt": "A sample of magnesium",
+"local": "assets/pics/a25e87e5f10dd2bd.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lisc_lipy.jpg/500px-Lisc_lipy.jpg",
@@ -457,7 +496,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Every green leaf has magnesium inside its chlorophyll",
 "article": "Leaf",
-"alt": "Every green leaf has magnesium inside its chlorophyll"
+"alt": "Every green leaf has magnesium inside its chlorophyll",
+"local": "assets/pics/b5dbaad2b9b177bb.jpg"
 },
 "people": [
 {
@@ -469,7 +509,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 }
 ]
 },
@@ -481,7 +522,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Aluminium-4.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of aluminum"
+"alt": "A sample of aluminum",
+"local": "assets/pics/a148217814a4af96.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Drinking_can_ring-pull_tab.jpg/500px-Drinking_can_ring-pull_tab.jpg",
@@ -492,7 +534,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Soda cans are made of aluminum",
 "article": "Beverage can",
-"alt": "Soda cans are made of aluminum"
+"alt": "Soda cans are made of aluminum",
+"local": "assets/pics/4c63ff4a589b5e1a.jpg"
 },
 "people": [
 {
@@ -504,7 +547,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Hans Christian Ørsted",
 "article": "Hans Christian Ørsted",
-"alt": "Portrait of Hans Christian Ørsted"
+"alt": "Portrait of Hans Christian Ørsted",
+"local": "assets/pics/8b6e3df3ed3aa59c.jpg"
 }
 ]
 },
@@ -516,7 +560,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:A_piece_of_zone_refined_silicon.JPG",
 "credit": "Rasiel Suarez on behalf of Luciteria LLC",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of silicon"
+"alt": "A sample of silicon",
+"local": "assets/pics/d5baa2359032eff3.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/EPROM_Microchip_SuperMacro.jpg/500px-EPROM_Microchip_SuperMacro.jpg",
@@ -527,7 +572,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Computer chips are made from silicon",
 "article": "Integrated circuit",
-"alt": "Computer chips are made from silicon"
+"alt": "Computer chips are made from silicon",
+"local": "assets/pics/029a3afc5626a15c.jpg"
 },
 "people": [
 {
@@ -539,7 +585,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jöns Jacob Berzelius",
 "article": "Jöns Jacob Berzelius",
-"alt": "Portrait of Jöns Jacob Berzelius"
+"alt": "Portrait of Jöns Jacob Berzelius",
+"local": "assets/pics/b442bd6fac38f27b.jpg"
 }
 ]
 },
@@ -551,7 +598,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Phosphor_rot.jpg",
 "credit": "Tomihahndorf",
 "license": "Public domain",
-"alt": "A sample of phosphorus"
+"alt": "A sample of phosphorus",
+"local": "assets/pics/05f1a0e71d09bd32.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Friction_d%27une_allumette.jpg/500px-Friction_d%27une_allumette.jpg",
@@ -562,7 +610,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Match heads and striking strips use phosphorus",
 "article": "Match",
-"alt": "Match heads and striking strips use phosphorus"
+"alt": "Match heads and striking strips use phosphorus",
+"local": "assets/pics/faab7258d6399b0b.jpg"
 },
 "people": [
 {
@@ -574,7 +623,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Hennig Brand",
 "article": "Hennig Brand",
-"alt": "Portrait of Hennig Brand"
+"alt": "Portrait of Hennig Brand",
+"local": "assets/pics/7ab9ef58b0d917ec.jpg"
 }
 ]
 },
@@ -586,7 +636,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potos%C3%AD,_Bolivia.jpg",
 "credit": "Ivar Leidus",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of sulfur"
+"alt": "A sample of sulfur",
+"local": "assets/pics/726b14c828c8fe87.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/500px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg",
@@ -597,7 +648,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Sulfur collects around volcanic vents like Kawah Ijen in Indonesia",
 "article": "Kawah Ijen",
-"alt": "Sulfur collects around volcanic vents like Kawah Ijen in Indonesia"
+"alt": "Sulfur collects around volcanic vents like Kawah Ijen in Indonesia",
+"local": "assets/pics/0bccd5dad66ecbf8.jpg"
 }
 },
 "17": {
@@ -608,7 +660,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Chlorine_in_bottle.jpg",
 "credit": "W. Oelen",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of chlorine"
+"alt": "A sample of chlorine",
+"local": "assets/pics/31779fa4f92e010d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Backyardpool.jpg/500px-Backyardpool.jpg",
@@ -619,7 +672,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Chlorine keeps swimming pools germ-free",
 "article": "Swimming pool",
-"alt": "Chlorine keeps swimming pools germ-free"
+"alt": "Chlorine keeps swimming pools germ-free",
+"local": "assets/pics/0c825741bc22abc0.jpg"
 },
 "people": [
 {
@@ -631,7 +685,8 @@ window.IMAGES = {
 "license": "PDM-owner",
 "name": "Carl Wilhelm Scheele",
 "article": "Carl Wilhelm Scheele",
-"alt": "Portrait of Carl Wilhelm Scheele"
+"alt": "Portrait of Carl Wilhelm Scheele",
+"local": "assets/pics/d6435ee8b6d09ff5.png"
 }
 ]
 },
@@ -643,7 +698,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Argon_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "GFDL 1.2",
-"alt": "A sample of argon"
+"alt": "A sample of argon",
+"local": "assets/pics/50df2eed18f77c5d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Gluehlampe_01_KMJ.png/500px-Gluehlampe_01_KMJ.png",
@@ -654,7 +710,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Argon fills light bulbs so the filament doesn’t burn up",
 "article": "Incandescent light bulb",
-"alt": "Argon fills light bulbs so the filament doesn’t burn up"
+"alt": "Argon fills light bulbs so the filament doesn’t burn up",
+"local": "assets/pics/4a4f7c0500ecd2d5.png"
 },
 "people": [
 {
@@ -666,7 +723,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Lord Rayleigh",
 "article": "John William Strutt, 3rd Baron Rayleigh",
-"alt": "Portrait of John William Strutt"
+"alt": "Portrait of John William Strutt",
+"local": "assets/pics/374f2f5cae802b43.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/William_Ramsay.jpg/250px-William_Ramsay.jpg",
@@ -677,7 +735,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Ramsay",
 "article": "William Ramsay",
-"alt": "Portrait of William Ramsay"
+"alt": "Portrait of William Ramsay",
+"local": "assets/pics/92b0ed0186a62bd9.jpg"
 }
 ]
 },
@@ -689,7 +748,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Purified_potassium_metal_in_a_glass_ampoule_showing_dendritic_crystals.jpg",
 "credit": "AdvancedTinkering",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of potassium"
+"alt": "A sample of potassium",
+"local": "assets/pics/80c77c5e4cdbd8da.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg",
@@ -700,7 +760,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Bananas are rich in potassium",
 "article": "Banana",
-"alt": "Bananas are rich in potassium"
+"alt": "Bananas are rich in potassium",
+"local": "assets/pics/5e4811970299451e.jpg"
 },
 "people": [
 {
@@ -712,7 +773,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 }
 ]
 },
@@ -724,7 +786,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Calcium_crystals_in_ampoule_cropped.jpg",
 "credit": "Original upload by 范皓程",
 "license": "CC BY 4.0",
-"alt": "A sample of calcium"
+"alt": "A sample of calcium",
+"local": "assets/pics/25bb97831a271609.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/White_Cliffs_of_Dover_02.JPG/500px-White_Cliffs_of_Dover_02.JPG",
@@ -735,7 +798,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "The White Cliffs of Dover are chalk: calcium carbonate",
 "article": "White cliffs of Dover",
-"alt": "The White Cliffs of Dover are chalk: calcium carbonate"
+"alt": "The White Cliffs of Dover are chalk: calcium carbonate",
+"local": "assets/pics/93aac29699d3c9bc.jpg"
 },
 "people": [
 {
@@ -747,7 +811,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 }
 ]
 },
@@ -759,7 +824,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Scandium_sublimed_dendritic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of scandium"
+"alt": "A sample of scandium",
+"local": "assets/pics/bc86c8829b4c1a3f.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Fourbats.jpg/500px-Fourbats.jpg",
@@ -770,7 +836,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Light scandium-aluminum alloys make baseball bats and bike frames",
 "article": "Baseball bat",
-"alt": "Light scandium-aluminum alloys make baseball bats and bike frames"
+"alt": "Light scandium-aluminum alloys make baseball bats and bike frames",
+"local": "assets/pics/bfcd03580890f51f.jpg"
 },
 "people": [
 {
@@ -782,7 +849,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Lars Fredrik Nilson",
 "article": "Lars Fredrik Nilson",
-"alt": "Portrait of Lars Fredrik Nilson"
+"alt": "Portrait of Lars Fredrik Nilson",
+"local": "assets/pics/497c053417e05fa1.jpg"
 }
 ]
 },
@@ -794,7 +862,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Titan-crystal_bar.JPG",
 "credit": "Alchemist-hp (pse-mendelejew.de)",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of titanium"
+"alt": "A sample of titanium",
+"local": "assets/pics/5d9cb2af6a770400.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Lockheed_SR-71_Blackbird.jpg/500px-Lockheed_SR-71_Blackbird.jpg",
@@ -805,7 +874,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "The SR-71 Blackbird spy plane was built mostly of titanium",
 "article": "Lockheed SR-71 Blackbird",
-"alt": "The SR-71 Blackbird spy plane was built mostly of titanium"
+"alt": "The SR-71 Blackbird spy plane was built mostly of titanium",
+"local": "assets/pics/f2c2e4bbd3e9c3ff.jpg"
 },
 "people": [
 {
@@ -817,7 +887,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Gregor",
 "article": "William Gregor",
-"alt": "Portrait of William Gregor"
+"alt": "Portrait of William Gregor",
+"local": "assets/pics/182cc60080a9887a.jpg"
 }
 ]
 },
@@ -829,7 +900,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Vanadium_crystal_bar_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (pse-mendelejew.de).",
 "license": "FAL",
-"alt": "A sample of vanadium"
+"alt": "A sample of vanadium",
+"local": "assets/pics/bee04570d8f8c81e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg/500px-Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg",
@@ -840,7 +912,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Tough wrenches are made of chrome-vanadium steel",
 "article": "Wrench",
-"alt": "Tough wrenches are made of chrome-vanadium steel"
+"alt": "Tough wrenches are made of chrome-vanadium steel",
+"local": "assets/pics/1e8de9c929ff9964.jpg"
 },
 "people": [
 {
@@ -852,7 +925,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "name": "Andrés Manuel del Río",
 "article": "Andrés Manuel del Río",
-"alt": "Portrait of Andrés Manuel del Río"
+"alt": "Portrait of Andrés Manuel del Río",
+"local": "assets/pics/8ecb16bc69f48beb.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Nils_Gabriel_Sefstr%C3%B6m_%281787-1845%29_3.png/250px-Nils_Gabriel_Sefstr%C3%B6m_%281787-1845%29_3.png",
@@ -863,7 +937,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Nils Gabriel Sefström",
 "article": "Nils Gabriel Sefström",
-"alt": "Portrait of Nils Gabriel Sefström"
+"alt": "Portrait of Nils Gabriel Sefström",
+"local": "assets/pics/0209e09ed7c6cc6b.png"
 }
 ]
 },
@@ -875,7 +950,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Chromium_crystals_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of chromium"
+"alt": "A sample of chromium",
+"local": "assets/pics/382d5d2860746ec5.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Motorcycle_Reflections_bw_edit.jpg/500px-Motorcycle_Reflections_bw_edit.jpg",
@@ -886,7 +962,8 @@ window.IMAGES = {
 "license": "CC BY 2.5",
 "caption": "Shiny chrome plating",
 "article": "Chrome plating",
-"alt": "Shiny chrome plating"
+"alt": "Shiny chrome plating",
+"local": "assets/pics/9cb996d233742f95.jpg"
 },
 "people": [
 {
@@ -898,7 +975,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Louis Nicolas Vauquelin",
 "article": "Louis Nicolas Vauquelin",
-"alt": "Portrait of Louis Nicolas Vauquelin"
+"alt": "Portrait of Louis Nicolas Vauquelin",
+"local": "assets/pics/6e9387314b1f23c4.jpg"
 }
 ]
 },
@@ -910,7 +988,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Manganese_electrolytic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of manganese"
+"alt": "A sample of manganese",
+"local": "assets/pics/d36a8de5cd7d2063.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Lascaux_painting.jpg/500px-Lascaux_painting.jpg",
@@ -921,7 +1000,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Prehistoric cave art like Lascaux used manganese black",
 "article": "Lascaux",
-"alt": "Prehistoric cave art like Lascaux used manganese black"
+"alt": "Prehistoric cave art like Lascaux used manganese black",
+"local": "assets/pics/641b051b65535ae9.jpg"
 },
 "people": [
 {
@@ -933,7 +1013,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Johan Gottlieb Gahn",
 "article": "Johan Gottlieb Gahn",
-"alt": "Portrait of Johan Gottlieb Gahn"
+"alt": "Portrait of Johan Gottlieb Gahn",
+"local": "assets/pics/db841db3d65d53cf.jpg"
 }
 ]
 },
@@ -945,7 +1026,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Iron_electrolytic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of iron"
+"alt": "A sample of iron",
+"local": "assets/pics/8489399604598f81.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/500px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
@@ -956,7 +1038,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "The Eiffel Tower is made of iron",
 "article": "Eiffel Tower",
-"alt": "The Eiffel Tower is made of iron"
+"alt": "The Eiffel Tower is made of iron",
+"local": "assets/pics/a55966abf5fc76d5.jpg"
 }
 },
 "27": {
@@ -967,7 +1050,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Kobalt_electrolytic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of cobalt"
+"alt": "A sample of cobalt",
+"local": "assets/pics/81ba4d51fefd4502.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Cobalt_Blue.JPG/500px-Cobalt_Blue.JPG",
@@ -978,7 +1062,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Cobalt gives glass and paint a deep blue",
 "article": "Cobalt blue",
-"alt": "Cobalt gives glass and paint a deep blue"
+"alt": "Cobalt gives glass and paint a deep blue",
+"local": "assets/pics/c7337b4e882d7b3c.jpg"
 }
 },
 "28": {
@@ -989,7 +1074,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Nickel_electrolytic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of nickel"
+"alt": "A sample of nickel",
+"local": "assets/pics/493f41ec0027969c.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/US_Nickel_2013_Rev.png/500px-US_Nickel_2013_Rev.png",
@@ -1000,7 +1086,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "A US nickel is 75% copper and 25% nickel",
 "article": "Nickel (United States coin)",
-"alt": "A US nickel is 75% copper and 25% nickel"
+"alt": "A US nickel is 75% copper and 25% nickel",
+"local": "assets/pics/b6f10faf0f672950.png"
 },
 "people": [
 {
@@ -1012,7 +1099,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Axel Fredrik Cronstedt",
 "article": "Axel Fredrik Cronstedt",
-"alt": "Portrait of Axel Fredrik Cronstedt"
+"alt": "Portrait of Axel Fredrik Cronstedt",
+"local": "assets/pics/31670ec5d70cb77d.jpg"
 }
 ]
 },
@@ -1024,7 +1112,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:NatCopper.jpg",
 "credit": "Native_Copper_Macro_Digon3.jpg: “Jonathan Zander (Digon3)\" derivative work: Materialscien…",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of copper"
+"alt": "A sample of copper",
+"local": "assets/pics/6c95b29b0bc20f7a.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/500px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
@@ -1035,7 +1124,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "The Statue of Liberty’s green skin is copper",
 "article": "Statue of Liberty",
-"alt": "The Statue of Liberty’s green skin is copper"
+"alt": "The Statue of Liberty’s green skin is copper",
+"local": "assets/pics/ab61290dd550ab87.jpg"
 }
 },
 "30": {
@@ -1046,7 +1136,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Zinc_fragment_sublimed_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of zinc"
+"alt": "A sample of zinc",
+"local": "assets/pics/3e6cf3aa18e3e388.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sunscreen_on_back_under_normal_and_UV_light.jpg/500px-Sunscreen_on_back_under_normal_and_UV_light.jpg",
@@ -1057,7 +1148,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Zinc oxide sunscreen",
 "article": "Sunscreen",
-"alt": "Zinc oxide sunscreen"
+"alt": "Zinc oxide sunscreen",
+"local": "assets/pics/825aed75ae3d35be.jpg"
 },
 "people": [
 {
@@ -1069,7 +1161,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Andreas Sigismund Marggraf",
 "article": "Andreas Sigismund Marggraf",
-"alt": "Portrait of Andreas Sigismund Marggraf"
+"alt": "Portrait of Andreas Sigismund Marggraf",
+"local": "assets/pics/728c5a37dd8e9142.jpg"
 }
 ]
 },
@@ -1081,7 +1174,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
 "credit": "Arònel123",
 "license": "CC BY 4.0",
-"alt": "A sample of gallium"
+"alt": "A sample of gallium",
+"local": "assets/pics/12fa77e921f7a28a.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/RGB-%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%D1%85%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9_f002.jpg/500px-RGB-%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D0%B5%D1%85%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9_f002.jpg",
@@ -1092,7 +1186,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Blue and white LEDs use gallium nitride",
 "article": "Light-emitting diode",
-"alt": "Blue and white LEDs use gallium nitride"
+"alt": "Blue and white LEDs use gallium nitride",
+"local": "assets/pics/c83e81d3438e3405.jpg"
 },
 "people": [
 {
@@ -1104,7 +1199,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Paul-Émile Lecoq de Boisbaudran",
 "article": "Paul-Émile Lecoq de Boisbaudran",
-"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran"
+"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran",
+"local": "assets/pics/761bf2e8d01daddb.jpg"
 }
 ]
 },
@@ -1116,7 +1212,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg",
 "credit": "Jurii",
 "license": "CC BY 3.0",
-"alt": "A sample of germanium"
+"alt": "A sample of germanium",
+"local": "assets/pics/3fe94b39d5494452.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/4/49/Fibreoptic.jpg",
@@ -1127,7 +1224,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Fiber-optic cables use germanium-doped glass",
 "article": "Optical fiber",
-"alt": "Fiber-optic cables use germanium-doped glass"
+"alt": "Fiber-optic cables use germanium-doped glass",
+"local": "assets/pics/4a298a569a2c6678.jpg"
 },
 "people": [
 {
@@ -1139,7 +1237,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Clemens Winkler",
 "article": "Clemens Winkler",
-"alt": "Portrait of Clemens Winkler"
+"alt": "Portrait of Clemens Winkler",
+"local": "assets/pics/6e56a86c8304f4b0.jpg"
 }
 ]
 },
@@ -1151,7 +1250,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Arsen_1a.jpg",
 "credit": "Arsen_1.jpg: Original uploader was Tomihahndorf at de.wikipedia derivative work: Material…",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of arsenic"
+"alt": "A sample of arsenic",
+"local": "assets/pics/1fa2b12885551342.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Orpiment-148270.jpg/500px-Orpiment-148270.jpg",
@@ -1162,7 +1262,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Orpiment, a bright arsenic mineral once used as paint",
 "article": "Orpiment",
-"alt": "Orpiment, a bright arsenic mineral once used as paint"
+"alt": "Orpiment, a bright arsenic mineral once used as paint",
+"local": "assets/pics/a14ca7c6398b8ae2.jpg"
 },
 "people": [
 {
@@ -1174,7 +1275,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albertus Magnus",
 "article": "Albertus Magnus",
-"alt": "Portrait of Albertus Magnus"
+"alt": "Portrait of Albertus Magnus",
+"local": "assets/pics/9c32505baf63dc96.jpg"
 }
 ]
 },
@@ -1186,7 +1288,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:SeBlackRed.jpg",
 "credit": "W. Oelen",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of selenium"
+"alt": "A sample of selenium",
+"local": "assets/pics/8f78709707203428.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Bertholletia_excelsa_compose.jpg/500px-Bertholletia_excelsa_compose.jpg",
@@ -1197,7 +1300,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Brazil nuts are packed with selenium",
 "article": "Brazil nut",
-"alt": "Brazil nuts are packed with selenium"
+"alt": "Brazil nuts are packed with selenium",
+"local": "assets/pics/70b640dca5b3d48a.jpg"
 },
 "people": [
 {
@@ -1209,7 +1313,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jöns Jacob Berzelius",
 "article": "Jöns Jacob Berzelius",
-"alt": "Portrait of Jöns Jacob Berzelius"
+"alt": "Portrait of Jöns Jacob Berzelius",
+"local": "assets/pics/b442bd6fac38f27b.jpg"
 }
 ]
 },
@@ -1221,7 +1326,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Bromine_vial_in_acrylic_cube.jpg",
 "credit": "Alchemist-hp (pse-mendelejew.de)",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of bromine"
+"alt": "A sample of bromine",
+"local": "assets/pics/ea1e38f8c9274b1d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Purple_Purpur_%28retouched%29.jpg/500px-Purple_Purpur_%28retouched%29.jpg",
@@ -1232,7 +1338,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Royal Tyrian purple dye is a bromine compound made from sea snails",
 "article": "Tyrian purple",
-"alt": "Royal Tyrian purple dye is a bromine compound made from sea snails"
+"alt": "Royal Tyrian purple dye is a bromine compound made from sea snails",
+"local": "assets/pics/87ae271bbeac3189.jpg"
 },
 "people": [
 {
@@ -1244,7 +1351,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Antoine Jérôme Balard",
 "article": "Antoine Jérôme Balard",
-"alt": "Portrait of Antoine Jérôme Balard"
+"alt": "Portrait of Antoine Jérôme Balard",
+"local": "assets/pics/87d5ad2f7aa71be5.jpg"
 }
 ]
 },
@@ -1256,7 +1364,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Krypton_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "GFDL 1.2",
-"alt": "A sample of krypton"
+"alt": "A sample of krypton",
+"local": "assets/pics/f5bc9ccbcdc8b330.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Metric_standards_Rijksmuseum.jpg/500px-Metric_standards_Rijksmuseum.jpg",
@@ -1267,7 +1376,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Krypton’s orange light once defined the length of a metre",
 "article": "Metre",
-"alt": "Krypton’s orange light once defined the length of a metre"
+"alt": "Krypton’s orange light once defined the length of a metre",
+"local": "assets/pics/01eb1c22f4bfb75d.jpg"
 },
 "people": [
 {
@@ -1279,7 +1389,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Ramsay",
 "article": "William Ramsay",
-"alt": "Portrait of William Ramsay"
+"alt": "Portrait of William Ramsay",
+"local": "assets/pics/92b0ed0186a62bd9.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Morris_Travers.jpg/250px-Morris_Travers.jpg",
@@ -1290,7 +1401,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Morris Travers",
 "article": "Morris Travers",
-"alt": "Portrait of Morris Travers"
+"alt": "Portrait of Morris Travers",
+"local": "assets/pics/7e612d8cda242253.jpg"
 }
 ]
 },
@@ -1302,7 +1414,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Rubidium_crystal.jpg",
 "credit": "范皓程",
 "license": "CC BY 4.0",
-"alt": "A sample of rubidium"
+"alt": "A sample of rubidium",
+"local": "assets/pics/53a8b84c10bc1099.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Cell_tower_aerial.jpg/500px-Cell_tower_aerial.jpg",
@@ -1313,7 +1426,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Rubidium atomic clocks help keep cell towers in sync",
 "article": "Cell site",
-"alt": "Rubidium atomic clocks help keep cell towers in sync"
+"alt": "Rubidium atomic clocks help keep cell towers in sync",
+"local": "assets/pics/6e647873f47971e9.jpg"
 },
 "people": [
 {
@@ -1325,7 +1439,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "name": "Robert Bunsen",
 "article": "Robert Bunsen",
-"alt": "Portrait of Robert Bunsen"
+"alt": "Portrait of Robert Bunsen",
+"local": "assets/pics/ed6cecfdd9aa4bfe.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Gustav_Robert_Kirchhoff.jpg/250px-Gustav_Robert_Kirchhoff.jpg",
@@ -1336,7 +1451,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Gustav Kirchhoff",
 "article": "Gustav Kirchhoff",
-"alt": "Portrait of Gustav Kirchhoff"
+"alt": "Portrait of Gustav Kirchhoff",
+"local": "assets/pics/220715d1b5147417.jpg"
 }
 ]
 },
@@ -1348,7 +1464,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Strontium_dome.jpg",
 "credit": "范皓程",
 "license": "CC BY 4.0",
-"alt": "A sample of strontium"
+"alt": "A sample of strontium",
+"local": "assets/pics/ce156f17fc2d1090.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/New_Year%27s_Eve_on_Sydney_Harbour.jpg/500px-New_Year%27s_Eve_on_Sydney_Harbour.jpg",
@@ -1359,7 +1476,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0",
 "caption": "Strontium turns fireworks red",
 "article": "Fireworks",
-"alt": "Strontium turns fireworks red"
+"alt": "Strontium turns fireworks red",
+"local": "assets/pics/a7cd93b2188e686c.jpg"
 }
 },
 "39": {
@@ -1370,7 +1488,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Yttrium_sublimed_dendritic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of yttrium"
+"alt": "A sample of yttrium",
+"local": "assets/pics/a229ccd8aab4b78f.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ytterby_gruva_2769.jpg/500px-Ytterby_gruva_2769.jpg",
@@ -1381,7 +1500,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "The Ytterby mine in Sweden gave its name to four elements",
 "article": "Ytterby mine",
-"alt": "The Ytterby mine in Sweden gave its name to four elements"
+"alt": "The Ytterby mine in Sweden gave its name to four elements",
+"local": "assets/pics/6c1373a3a99f7121.jpg"
 },
 "people": [
 {
@@ -1393,7 +1513,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Johan Gadolin",
 "article": "Johan Gadolin",
-"alt": "Portrait of Johan Gadolin"
+"alt": "Portrait of Johan Gadolin",
+"local": "assets/pics/16c0f886775c894c.jpg"
 }
 ]
 },
@@ -1405,7 +1526,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Zirconium_crystal_bar_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (pse-mendelejew.de).",
 "license": "FAL",
-"alt": "A sample of zirconium"
+"alt": "A sample of zirconium",
+"local": "assets/pics/58e032cbd19bed44.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/CZ_brilliant.jpg",
@@ -1416,7 +1538,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Cubic zirconia, the sparkly fake diamond",
 "article": "Cubic zirconia",
-"alt": "Cubic zirconia, the sparkly fake diamond"
+"alt": "Cubic zirconia, the sparkly fake diamond",
+"local": "assets/pics/8c3a03afa5f34d5d.jpg"
 },
 "people": [
 {
@@ -1428,7 +1551,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Martin Heinrich Klaproth",
 "article": "Martin Heinrich Klaproth",
-"alt": "Portrait of Martin Heinrich Klaproth"
+"alt": "Portrait of Martin Heinrich Klaproth",
+"local": "assets/pics/0cf5e2d6613236e6.jpg"
 }
 ]
 },
@@ -1440,7 +1564,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Niobium_crystals_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of niobium"
+"alt": "A sample of niobium",
+"local": "assets/pics/ef33e1cbb4707221.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Apollo_CSM_lunar_orbit.jpg/500px-Apollo_CSM_lunar_orbit.jpg",
@@ -1451,7 +1576,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "The Apollo service module’s rocket nozzle used a niobium alloy",
 "article": "Apollo command and service module",
-"alt": "The Apollo service module’s rocket nozzle used a niobium alloy"
+"alt": "The Apollo service module’s rocket nozzle used a niobium alloy",
+"local": "assets/pics/3c2ebff972a98d3c.jpg"
 },
 "people": [
 {
@@ -1463,7 +1589,8 @@ window.IMAGES = {
 "license": "CC BY 4.0",
 "name": "Charles Hatchett",
 "article": "Charles Hatchett",
-"alt": "Portrait of Charles Hatchett"
+"alt": "Portrait of Charles Hatchett",
+"local": "assets/pics/918a54d74f2afbab.jpg"
 }
 ]
 },
@@ -1475,7 +1602,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Molybdenum_crystaline_fragment_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of molybdenum"
+"alt": "A sample of molybdenum",
+"local": "assets/pics/e46bbb39a5f6b207.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Soybean.USDA.jpg/500px-Soybean.USDA.jpg",
@@ -1486,7 +1614,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Bean plants like soybeans rely on a molybdenum enzyme to make their own fertilizer",
 "article": "Soybean",
-"alt": "Bean plants like soybeans rely on a molybdenum enzyme to make their own fertilizer"
+"alt": "Bean plants like soybeans rely on a molybdenum enzyme to make their own fertilizer",
+"local": "assets/pics/dd5c4656a2cc143b.jpg"
 },
 "people": [
 {
@@ -1498,7 +1627,8 @@ window.IMAGES = {
 "license": "PDM-owner",
 "name": "Carl Wilhelm Scheele",
 "article": "Carl Wilhelm Scheele",
-"alt": "Portrait of Carl Wilhelm Scheele"
+"alt": "Portrait of Carl Wilhelm Scheele",
+"local": "assets/pics/d6435ee8b6d09ff5.png"
 }
 ]
 },
@@ -1510,7 +1640,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Technetium-sample-cropped.jpg",
 "credit": "Marco Cardin",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of technetium"
+"alt": "A sample of technetium",
+"local": "assets/pics/84989db3640d2960.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Nl_bone_scan2.jpg",
@@ -1521,7 +1652,8 @@ window.IMAGES = {
 "license": "CC BY 3.0",
 "caption": "Technetium tracers light up bones in medical scans",
 "article": "Bone scintigraphy",
-"alt": "Technetium tracers light up bones in medical scans"
+"alt": "Technetium tracers light up bones in medical scans",
+"local": "assets/pics/6520395ecef59ea5.jpg"
 },
 "people": [
 {
@@ -1533,7 +1665,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Emilio Segrè",
 "article": "Emilio Segrè",
-"alt": "Portrait of Emilio Segrè"
+"alt": "Portrait of Emilio Segrè",
+"local": "assets/pics/7e3b3f0dd6cde055.jpg"
 }
 ]
 },
@@ -1545,7 +1678,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Ruthenium_a_half_bar.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of ruthenium"
+"alt": "A sample of ruthenium",
+"local": "assets/pics/4b77fda13202eced.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/ST3320620AS.jpg/500px-ST3320620AS.jpg",
@@ -1556,7 +1690,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Hard drives store data in thin layers that include ruthenium",
 "article": "Hard disk drive",
-"alt": "Hard drives store data in thin layers that include ruthenium"
+"alt": "Hard drives store data in thin layers that include ruthenium",
+"local": "assets/pics/969fe35386cbc56b.jpg"
 },
 "people": [
 {
@@ -1568,7 +1703,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Karl Ernst Claus",
 "article": "Karl Ernst Claus",
-"alt": "Portrait of Karl Ernst Claus"
+"alt": "Portrait of Karl Ernst Claus",
+"local": "assets/pics/0dc34ab207169479.png"
 }
 ]
 },
@@ -1580,7 +1716,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Rhodium_powder_pressed_melted.jpg",
 "credit": "Alchemist-hp (talk) www.pse-mendelejew.de derivative work: Purpy Pupple (talk)",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of rhodium"
+"alt": "A sample of rhodium",
+"local": "assets/pics/35cd5021167fa0b0.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/DodgeCatCon.jpg/500px-DodgeCatCon.jpg",
@@ -1591,7 +1728,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Catalytic converters clean car exhaust with rhodium",
 "article": "Catalytic converter",
-"alt": "Catalytic converters clean car exhaust with rhodium"
+"alt": "Catalytic converters clean car exhaust with rhodium",
+"local": "assets/pics/7c739e1649775c26.jpg"
 },
 "people": [
 {
@@ -1603,7 +1741,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Hyde Wollaston",
 "article": "William Hyde Wollaston",
-"alt": "Portrait of William Hyde Wollaston"
+"alt": "Portrait of William Hyde Wollaston",
+"local": "assets/pics/7941dac18ce10e3e.jpg"
 }
 ]
 },
@@ -1615,7 +1754,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Palladium_(46_Pd).jpg",
 "credit": "Hi-Res Images of Chemical Elements",
 "license": "CC BY 3.0",
-"alt": "A sample of palladium"
+"alt": "A sample of palladium",
+"local": "assets/pics/cbf9041dfa4bccec.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Potw1749a_Pallas_crop.png",
@@ -1626,7 +1766,8 @@ window.IMAGES = {
 "license": "CC BY 4.0",
 "caption": "Named after the asteroid Pallas",
 "article": "2 Pallas",
-"alt": "Named after the asteroid Pallas"
+"alt": "Named after the asteroid Pallas",
+"local": "assets/pics/94e0952c6324710c.png"
 },
 "people": [
 {
@@ -1638,7 +1779,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Hyde Wollaston",
 "article": "William Hyde Wollaston",
-"alt": "Portrait of William Hyde Wollaston"
+"alt": "Portrait of William Hyde Wollaston",
+"local": "assets/pics/7941dac18ce10e3e.jpg"
 }
 ]
 },
@@ -1650,7 +1792,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of silver"
+"alt": "A sample of silver",
+"local": "assets/pics/9df003fe98a54cab.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/1896_Olympic_medal.jpg",
@@ -1661,7 +1804,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Second place wins silver",
 "article": "Olympic medal",
-"alt": "Second place wins silver"
+"alt": "Second place wins silver",
+"local": "assets/pics/53372eff53924b77.jpg"
 }
 },
 "48": {
@@ -1672,7 +1816,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Cadmium-crystal_bar.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of cadmium"
+"alt": "A sample of cadmium",
+"local": "assets/pics/c85059a9bcd7733e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Kadmiumrot.JPG/500px-Kadmiumrot.JPG",
@@ -1683,7 +1828,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Bright cadmium yellow and orange paints",
 "article": "Cadmium pigments",
-"alt": "Bright cadmium yellow and orange paints"
+"alt": "Bright cadmium yellow and orange paints",
+"local": "assets/pics/2ff283274cc11d47.jpg"
 },
 "people": [
 {
@@ -1695,7 +1841,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Friedrich Stromeyer",
 "article": "Friedrich Stromeyer",
-"alt": "Portrait of Friedrich Stromeyer"
+"alt": "Portrait of Friedrich Stromeyer",
+"local": "assets/pics/c6c68fed780f9e0e.jpg"
 }
 ]
 },
@@ -1707,7 +1854,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Indium.jpg",
 "credit": "Nerdtalker",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of indium"
+"alt": "A sample of indium",
+"local": "assets/pics/49594e84803a7529.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Hear_Music_touchscreen.jpg/500px-Hear_Music_touchscreen.jpg",
@@ -1718,7 +1866,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Touchscreens work thanks to see-through indium tin oxide",
 "article": "Touchscreen",
-"alt": "Touchscreens work thanks to see-through indium tin oxide"
+"alt": "Touchscreens work thanks to see-through indium tin oxide",
+"local": "assets/pics/e28b7e43252a9c62.jpg"
 },
 "people": [
 {
@@ -1730,7 +1879,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Ferdinand Reich",
 "article": "Ferdinand Reich",
-"alt": "Portrait of Ferdinand Reich"
+"alt": "Portrait of Ferdinand Reich",
+"local": "assets/pics/3cdcddeb80251382.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Hieronymus_Theodor_Richter.jpg/250px-Hieronymus_Theodor_Richter.jpg",
@@ -1741,7 +1891,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Hieronymous Theodor Richter",
 "article": "Hieronymous Theodor Richter",
-"alt": "Portrait of Hieronymous Theodor Richter"
+"alt": "Portrait of Hieronymous Theodor Richter",
+"local": "assets/pics/1b24f02c3404f5ed.jpg"
 }
 ]
 },
@@ -1753,7 +1904,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Sn-Alpha-Beta.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of tin"
+"alt": "A sample of tin",
+"local": "assets/pics/dade66c014d2e4fd.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Empty_tin_can2009-01-19.jpg/500px-Empty_tin_can2009-01-19.jpg",
@@ -1764,7 +1916,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "‘Tin’ cans are steel with a thin tin coat",
 "article": "Tin can",
-"alt": "‘Tin’ cans are steel with a thin tin coat"
+"alt": "‘Tin’ cans are steel with a thin tin coat",
+"local": "assets/pics/d99f1b80db17e112.jpg"
 }
 },
 "51": {
@@ -1775,7 +1928,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Antimony-4.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of antimony"
+"alt": "A sample of antimony",
+"local": "assets/pics/06b7ecde8f3554ad.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Antimonit_02.jpg/500px-Antimonit_02.jpg",
@@ -1786,7 +1940,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Stibnite, the antimony mineral ancient Egyptians used as eyeliner",
 "article": "Stibnite",
-"alt": "Stibnite, the antimony mineral ancient Egyptians used as eyeliner"
+"alt": "Stibnite, the antimony mineral ancient Egyptians used as eyeliner",
+"local": "assets/pics/be62d52bdf601c90.jpg"
 }
 },
 "52": {
@@ -1797,7 +1952,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Tellurium2.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of tellurium"
+"alt": "A sample of tellurium",
+"local": "assets/pics/0c0e0d6c62d44220.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/5/5b/NREL_Array.jpg",
@@ -1808,7 +1964,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Cadmium telluride solar panels",
 "article": "Cadmium telluride photovoltaics",
-"alt": "Cadmium telluride solar panels"
+"alt": "Cadmium telluride solar panels",
+"local": "assets/pics/09101dd2c45d91dd.jpg"
 }
 },
 "53": {
@@ -1819,7 +1976,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Sample_of_iodine.jpg",
 "credit": "LHcheM",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of iodine"
+"alt": "A sample of iodine",
+"local": "assets/pics/e078855b6711b5c0.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Iodized_salt_packet.jpg/500px-Iodized_salt_packet.jpg",
@@ -1830,7 +1988,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Iodized salt keeps your thyroid healthy",
 "article": "Iodised salt",
-"alt": "Iodized salt keeps your thyroid healthy"
+"alt": "Iodized salt keeps your thyroid healthy",
+"local": "assets/pics/b7034507786f3723.jpg"
 }
 },
 "54": {
@@ -1841,7 +2000,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Xenon_discharge_tube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of xenon"
+"alt": "A sample of xenon",
+"local": "assets/pics/19907e9e513235c7.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ion_Engine_Test_Firing_-_GPN-2000-000482.jpg/500px-Ion_Engine_Test_Firing_-_GPN-2000-000482.jpg",
@@ -1852,7 +2012,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Xenon ion engines glow blue as they push spacecraft",
 "article": "Ion thruster",
-"alt": "Xenon ion engines glow blue as they push spacecraft"
+"alt": "Xenon ion engines glow blue as they push spacecraft",
+"local": "assets/pics/2ca3442019ce9615.jpg"
 },
 "people": [
 {
@@ -1864,7 +2025,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Ramsay",
 "article": "William Ramsay",
-"alt": "Portrait of William Ramsay"
+"alt": "Portrait of William Ramsay",
+"local": "assets/pics/92b0ed0186a62bd9.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Morris_Travers.jpg/250px-Morris_Travers.jpg",
@@ -1875,7 +2037,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Morris Travers",
 "article": "Morris Travers",
-"alt": "Portrait of Morris Travers"
+"alt": "Portrait of Morris Travers",
+"local": "assets/pics/7e612d8cda242253.jpg"
 }
 ]
 },
@@ -1887,7 +2050,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
 "credit": "Dnn87 Contact email: Dnn87yahoo.dk",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of cesium"
+"alt": "A sample of cesium",
+"local": "assets/pics/ab7f1c151cf00748.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nist-f1.jpg",
@@ -1898,7 +2062,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "NIST-F1, a cesium fountain clock that helped keep official time",
 "article": "NIST-F1",
-"alt": "NIST-F1, a cesium fountain clock that helped keep official time"
+"alt": "NIST-F1, a cesium fountain clock that helped keep official time",
+"local": "assets/pics/7521e2c793f4d1c6.jpg"
 },
 "people": [
 {
@@ -1910,7 +2075,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "name": "Robert Bunsen",
 "article": "Robert Bunsen",
-"alt": "Portrait of Robert Bunsen"
+"alt": "Portrait of Robert Bunsen",
+"local": "assets/pics/ed6cecfdd9aa4bfe.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Gustav_Robert_Kirchhoff.jpg/250px-Gustav_Robert_Kirchhoff.jpg",
@@ -1921,7 +2087,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Gustav Kirchhoff",
 "article": "Gustav Kirchhoff",
-"alt": "Portrait of Gustav Kirchhoff"
+"alt": "Portrait of Gustav Kirchhoff",
+"local": "assets/pics/220715d1b5147417.jpg"
 }
 ]
 },
@@ -1933,7 +2100,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Barium_dome.jpg",
 "credit": "范皓程",
 "license": "CC BY 4.0",
-"alt": "A sample of barium"
+"alt": "A sample of barium",
+"local": "assets/pics/6894501fda8e13cb.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Bariumsulfatpulver.png/500px-Bariumsulfatpulver.png",
@@ -1944,7 +2112,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Barium sulfate is the chalky stuff in a ‘barium meal’ for X-rays",
 "article": "Barium sulfate",
-"alt": "Barium sulfate is the chalky stuff in a ‘barium meal’ for X-rays"
+"alt": "Barium sulfate is the chalky stuff in a ‘barium meal’ for X-rays",
+"local": "assets/pics/86abce4e2d437583.png"
 },
 "people": [
 {
@@ -1956,7 +2125,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Humphry Davy",
 "article": "Humphry Davy",
-"alt": "Portrait of Humphry Davy"
+"alt": "Portrait of Humphry Davy",
+"local": "assets/pics/d793b6dbe80f208a.jpg"
 }
 ]
 },
@@ -1968,7 +2138,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Lanthanum-2.jpg",
 "credit": "Jurii (Original uploader was Lanthanum-138 at en.wikipedia",
 "license": "CC BY 3.0",
-"alt": "A sample of lanthanum"
+"alt": "A sample of lanthanum",
+"local": "assets/pics/921971162a01ccf1.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg/500px-Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg",
@@ -1979,7 +2150,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 de",
 "caption": "Hybrid car batteries contain lanthanum",
 "article": "Toyota Prius",
-"alt": "Hybrid car batteries contain lanthanum"
+"alt": "Hybrid car batteries contain lanthanum",
+"local": "assets/pics/f96e318b0abd7e5c.jpg"
 },
 "people": [
 {
@@ -1991,7 +2163,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Carl Gustaf Mosander",
 "article": "Carl Gustaf Mosander",
-"alt": "Portrait of Carl Gustaf Mosander"
+"alt": "Portrait of Carl Gustaf Mosander",
+"local": "assets/pics/db67b3ffa5cb2a3e.jpg"
 }
 ]
 },
@@ -2003,7 +2176,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Cerium2.jpg",
 "credit": "Jurii",
 "license": "CC BY 3.0",
-"alt": "A sample of cerium"
+"alt": "A sample of cerium",
+"local": "assets/pics/4277a8bd06f86c45.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Lighter_flint_spark_trails.png/500px-Lighter_flint_spark_trails.png",
@@ -2014,7 +2188,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Ferrocerium fire starters throw sparks",
 "article": "Ferrocerium",
-"alt": "Ferrocerium fire starters throw sparks"
+"alt": "Ferrocerium fire starters throw sparks",
+"local": "assets/pics/def9e474d6579830.png"
 },
 "people": [
 {
@@ -2026,7 +2201,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jöns Jacob Berzelius",
 "article": "Jöns Jacob Berzelius",
-"alt": "Portrait of Jöns Jacob Berzelius"
+"alt": "Portrait of Jöns Jacob Berzelius",
+"local": "assets/pics/b442bd6fac38f27b.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Wilhelm_Hisinger.JPG",
@@ -2037,7 +2213,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Wilhelm Hisinger",
 "article": "Wilhelm Hisinger",
-"alt": "Portrait of Wilhelm Hisinger"
+"alt": "Portrait of Wilhelm Hisinger",
+"local": "assets/pics/8c6d4a9c96e72cf2.jpg"
 }
 ]
 },
@@ -2049,7 +2226,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
 "credit": "Jurii",
 "license": "CC BY 3.0",
-"alt": "A sample of praseodymium"
+"alt": "A sample of praseodymium",
+"local": "assets/pics/3b2848f96498adb7.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Glass_bubble.jpg/500px-Glass_bubble.jpg",
@@ -2060,7 +2238,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Glassblowers wear goggles made with praseodymium glass",
 "article": "Glassblowing",
-"alt": "Glassblowers wear goggles made with praseodymium glass"
+"alt": "Glassblowers wear goggles made with praseodymium glass",
+"local": "assets/pics/ab3e9306b034cf13.jpg"
 },
 "people": [
 {
@@ -2072,7 +2251,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Carl Auer von Welsbach",
 "article": "Carl Auer von Welsbach",
-"alt": "Portrait of Carl Auer von Welsbach"
+"alt": "Portrait of Carl Auer von Welsbach",
+"local": "assets/pics/7a3377e9e24d5361.jpg"
 }
 ]
 },
@@ -2084,7 +2264,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Ultrapure_neodymium_under_argon,_5_grams.jpg",
 "credit": "Hi-Res Images of Chemical Elements",
 "license": "CC BY 3.0",
-"alt": "A sample of neodymium"
+"alt": "A sample of neodymium",
+"local": "assets/pics/b807581d341365a2.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Big_neodymium_magnet.jpg/500px-Big_neodymium_magnet.jpg",
@@ -2095,7 +2276,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Super-strong neodymium magnets",
 "article": "Neodymium magnet",
-"alt": "Super-strong neodymium magnets"
+"alt": "Super-strong neodymium magnets",
+"local": "assets/pics/a1eb5543e2d82d75.jpg"
 },
 "people": [
 {
@@ -2107,7 +2289,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Carl Auer von Welsbach",
 "article": "Carl Auer von Welsbach",
-"alt": "Portrait of Carl Auer von Welsbach"
+"alt": "Portrait of Carl Auer von Welsbach",
+"local": "assets/pics/7a3377e9e24d5361.jpg"
 }
 ]
 },
@@ -2119,7 +2302,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Promethium_Metal_Buttons.png",
 "credit": "E. J. Wheelwright",
 "license": "Public domain",
-"alt": "A sample of promethium"
+"alt": "A sample of promethium",
+"local": "assets/pics/8e02b8e0399a89dc.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Prometheus_and_Atlas%2C_Laconian_black-figure_kylix%2C_by_the_Arkesilas_Painter%2C_560-550_BC%2C_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg/500px-Prometheus_and_Atlas%2C_Laconian_black-figure_kylix%2C_by_the_Arkesilas_Painter%2C_560-550_BC%2C_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg",
@@ -2130,7 +2314,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Prometheus, who stole fire from the gods",
 "article": "Prometheus",
-"alt": "Named after Prometheus, who stole fire from the gods"
+"alt": "Named after Prometheus, who stole fire from the gods",
+"local": "assets/pics/9931ad81ccc8d737.jpg"
 },
 "people": [
 {
@@ -2142,7 +2327,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jacob A. Marinsky",
 "article": "Jacob A. Marinsky",
-"alt": "Portrait of Jacob A. Marinsky"
+"alt": "Portrait of Jacob A. Marinsky",
+"local": "assets/pics/40aa2fd41866720f.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Larry_E_Glendenin.jpg",
@@ -2153,7 +2339,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Lawrence E. Glendenin",
 "article": "Lawrence E. Glendenin",
-"alt": "Portrait of Lawrence E. Glendenin"
+"alt": "Portrait of Lawrence E. Glendenin",
+"local": "assets/pics/550d3080dec732b5.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Charles_D._Coryell_M.I.T._May_1947.png",
@@ -2164,7 +2351,8 @@ window.IMAGES = {
 "license": "GFDL",
 "name": "Charles D. Coryell",
 "article": "Charles D. Coryell",
-"alt": "Portrait of Charles D. Coryell"
+"alt": "Portrait of Charles D. Coryell",
+"local": "assets/pics/8f1f7cfbc3868b24.png"
 }
 ]
 },
@@ -2176,7 +2364,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Samarium-2.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of samarium"
+"alt": "A sample of samarium",
+"local": "assets/pics/d8aa49c9cfcd8c0d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Samarskite-%28Y%29-351417.jpg/500px-Samarskite-%28Y%29-351417.jpg",
@@ -2187,7 +2376,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Samarskite, the mineral samarium is named after",
 "article": "Samarskite",
-"alt": "Samarskite, the mineral samarium is named after"
+"alt": "Samarskite, the mineral samarium is named after",
+"local": "assets/pics/39b52326177cf820.jpg"
 },
 "people": [
 {
@@ -2199,7 +2389,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Paul-Émile Lecoq de Boisbaudran",
 "article": "Paul-Émile Lecoq de Boisbaudran",
-"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran"
+"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran",
+"local": "assets/pics/761bf2e8d01daddb.jpg"
 }
 ]
 },
@@ -2211,7 +2402,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Europium.jpg",
 "credit": "Jurii",
 "license": "CC BY 3.0",
-"alt": "A sample of europium"
+"alt": "A sample of europium",
+"local": "assets/pics/ede703386cde4764.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Euro_banknotes%2C_Europa_series.png/500px-Euro_banknotes%2C_Europa_series.png",
@@ -2222,7 +2414,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Euro banknotes glow under UV light",
 "article": "Euro banknotes",
-"alt": "Euro banknotes glow under UV light"
+"alt": "Euro banknotes glow under UV light",
+"local": "assets/pics/9f6bce12cc7d51cb.png"
 },
 "people": [
 {
@@ -2234,7 +2427,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Eugène-Anatole Demarçay",
 "article": "Eugène-Anatole Demarçay",
-"alt": "Portrait of Eugène-Anatole Demarçay"
+"alt": "Portrait of Eugène-Anatole Demarçay",
+"local": "assets/pics/a04dea4649b6922e.jpg"
 }
 ]
 },
@@ -2246,7 +2440,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-4.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of gadolinium"
+"alt": "A sample of gadolinium",
+"local": "assets/pics/d4db0ba426692c0c.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/PWR_control_rod_assemby.jpg",
@@ -2257,7 +2452,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Gadolinium control rods help keep nuclear reactors in check",
 "article": "Control rod",
-"alt": "Gadolinium control rods help keep nuclear reactors in check"
+"alt": "Gadolinium control rods help keep nuclear reactors in check",
+"local": "assets/pics/a64244575bc68b67.jpg"
 },
 "people": [
 {
@@ -2269,7 +2465,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jean Charles Galissard de Marignac",
 "article": "Jean Charles Galissard de Marignac",
-"alt": "Portrait of Jean Charles Galissard de Marignac"
+"alt": "Portrait of Jean Charles Galissard de Marignac",
+"local": "assets/pics/1010815afb17dbe1.jpg"
 }
 ]
 },
@@ -2281,7 +2478,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Terbium-2.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of terbium"
+"alt": "A sample of terbium",
+"local": "assets/pics/1a9b48d55f6deb20.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Energiesparlampe_01_retouched.jpg/500px-Energiesparlampe_01_retouched.jpg",
@@ -2292,7 +2490,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Energy-saving bulbs get their green glow from terbium",
 "article": "Compact fluorescent lamp",
-"alt": "Energy-saving bulbs get their green glow from terbium"
+"alt": "Energy-saving bulbs get their green glow from terbium",
+"local": "assets/pics/23f4496d668e6628.jpg"
 },
 "people": [
 {
@@ -2304,7 +2503,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Carl Gustaf Mosander",
 "article": "Carl Gustaf Mosander",
-"alt": "Portrait of Carl Gustaf Mosander"
+"alt": "Portrait of Carl Gustaf Mosander",
+"local": "assets/pics/db67b3ffa5cb2a3e.jpg"
 }
 ]
 },
@@ -2316,7 +2516,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Dy_chips.jpg",
 "credit": "Materialscientist at en.wikipedia",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of dysprosium"
+"alt": "A sample of dysprosium",
+"local": "assets/pics/22bb4d2885e0e5a8.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Windmills_D1-D4_%28Thornton_Bank%29.jpg/500px-Windmills_D1-D4_%28Thornton_Bank%29.jpg",
@@ -2327,7 +2528,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Wind turbine magnets use dysprosium to stay strong when hot",
 "article": "Wind turbine",
-"alt": "Wind turbine magnets use dysprosium to stay strong when hot"
+"alt": "Wind turbine magnets use dysprosium to stay strong when hot",
+"local": "assets/pics/f11f079ba714fa5b.jpg"
 },
 "people": [
 {
@@ -2339,7 +2541,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Paul-Émile Lecoq de Boisbaudran",
 "article": "Paul-Émile Lecoq de Boisbaudran",
-"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran"
+"alt": "Portrait of Paul-Émile Lecoq de Boisbaudran",
+"local": "assets/pics/761bf2e8d01daddb.jpg"
 }
 ]
 },
@@ -2351,7 +2554,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Holmium2.jpg",
 "credit": "Unknown authorUnknown author",
 "license": "CC BY 3.0",
-"alt": "A sample of holmium"
+"alt": "A sample of holmium",
+"local": "assets/pics/1303595d5450077a.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Nefrolit.jpg/500px-Nefrolit.jpg",
@@ -2362,7 +2566,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Holmium lasers break up kidney stones",
 "article": "Kidney stone disease",
-"alt": "Holmium lasers break up kidney stones"
+"alt": "Holmium lasers break up kidney stones",
+"local": "assets/pics/1fe6c59dbc2a9918.jpg"
 },
 "people": [
 {
@@ -2374,7 +2579,8 @@ window.IMAGES = {
 "license": "No restrictions",
 "name": "Jacques-Louis Soret",
 "article": "Jacques-Louis Soret",
-"alt": "Portrait of Jacques-Louis Soret"
+"alt": "Portrait of Jacques-Louis Soret",
+"local": "assets/pics/75e658e86e01675c.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Marc_Delafontaine.jpg/250px-Marc_Delafontaine.jpg",
@@ -2385,7 +2591,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Marc Delafontaine",
 "article": "Marc Delafontaine",
-"alt": "Portrait of Marc Delafontaine"
+"alt": "Portrait of Marc Delafontaine",
+"local": "assets/pics/7fe0d80339be993f.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Per_Teodor_Cleve_c1885.jpg/250px-Per_Teodor_Cleve_c1885.jpg",
@@ -2396,7 +2603,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Per Teodor Cleve",
 "article": "Per Teodor Cleve",
-"alt": "Portrait of Per Teodor Cleve"
+"alt": "Portrait of Per Teodor Cleve",
+"local": "assets/pics/d16a13acdb103574.jpg"
 }
 ]
 },
@@ -2408,7 +2616,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Erbium_(68_Er).jpg",
 "credit": "Hi-Res Images of Chemical Elements",
 "license": "CC BY 3.0",
-"alt": "A sample of erbium"
+"alt": "A sample of erbium",
+"local": "assets/pics/23436aa7b9d8ee78.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Optical-fibre-junction-box.jpg/500px-Optical-fibre-junction-box.jpg",
@@ -2419,7 +2628,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Long-distance fiber-optic links use erbium to boost their light",
 "article": "Fiber-optic communication",
-"alt": "Long-distance fiber-optic links use erbium to boost their light"
+"alt": "Long-distance fiber-optic links use erbium to boost their light",
+"local": "assets/pics/9a806d28ae00a4fb.jpg"
 },
 "people": [
 {
@@ -2431,7 +2641,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Carl Gustaf Mosander",
 "article": "Carl Gustaf Mosander",
-"alt": "Portrait of Carl Gustaf Mosander"
+"alt": "Portrait of Carl Gustaf Mosander",
+"local": "assets/pics/db67b3ffa5cb2a3e.jpg"
 }
 ]
 },
@@ -2443,7 +2654,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Thulium_sublimed_dendritic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of thulium"
+"alt": "A sample of thulium",
+"local": "assets/pics/e2af208ae75ba936.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Thule_carta_marina_Olaus_Magnus.jpg/500px-Thule_carta_marina_Olaus_Magnus.jpg",
@@ -2454,7 +2666,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Thule, the mythical far north",
 "article": "Thule",
-"alt": "Named after Thule, the mythical far north"
+"alt": "Named after Thule, the mythical far north",
+"local": "assets/pics/6bba6c791239419d.jpg"
 },
 "people": [
 {
@@ -2466,7 +2679,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Per Teodor Cleve",
 "article": "Per Teodor Cleve",
-"alt": "Portrait of Per Teodor Cleve"
+"alt": "Portrait of Per Teodor Cleve",
+"local": "assets/pics/d16a13acdb103574.jpg"
 }
 ]
 },
@@ -2478,7 +2692,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Ytterbium-3.jpg",
 "credit": "Jurii",
 "license": "CC BY 3.0",
-"alt": "A sample of ytterbium"
+"alt": "A sample of ytterbium",
+"local": "assets/pics/35b347f3e022b7c8.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ytterby_gruva_2769.jpg/500px-Ytterby_gruva_2769.jpg",
@@ -2489,7 +2704,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "The village of Ytterby, Sweden, its namesake",
 "article": "Ytterby",
-"alt": "The village of Ytterby, Sweden, its namesake"
+"alt": "The village of Ytterby, Sweden, its namesake",
+"local": "assets/pics/6c1373a3a99f7121.jpg"
 },
 "people": [
 {
@@ -2501,7 +2717,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jean Charles Galissard de Marignac",
 "article": "Jean Charles Galissard de Marignac",
-"alt": "Portrait of Jean Charles Galissard de Marignac"
+"alt": "Portrait of Jean Charles Galissard de Marignac",
+"local": "assets/pics/1010815afb17dbe1.jpg"
 }
 ]
 },
@@ -2513,7 +2730,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Lutetium_sublimed_dendritic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of lutetium"
+"alt": "A sample of lutetium",
+"local": "assets/pics/d00756449808d6aa.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/500px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
@@ -2524,7 +2742,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0",
 "caption": "Named after Lutetia, the Roman name for Paris",
 "article": "Paris",
-"alt": "Named after Lutetia, the Roman name for Paris"
+"alt": "Named after Lutetia, the Roman name for Paris",
+"local": "assets/pics/abb5b19b88bdfbef.jpg"
 },
 "people": [
 {
@@ -2536,7 +2755,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Georges Urbain",
 "article": "Georges Urbain",
-"alt": "Portrait of Georges Urbain"
+"alt": "Portrait of Georges Urbain",
+"local": "assets/pics/02c4ba1e3e88be62.png"
 }
 ]
 },
@@ -2548,7 +2768,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Hf-crystal_bar.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of hafnium"
+"alt": "A sample of hafnium",
+"local": "assets/pics/454ed223f22bd914.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/500px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
@@ -2559,7 +2780,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Named after Hafnia, the Latin name for Copenhagen",
 "article": "Copenhagen",
-"alt": "Named after Hafnia, the Latin name for Copenhagen"
+"alt": "Named after Hafnia, the Latin name for Copenhagen",
+"local": "assets/pics/1cf8d532063971f1.jpg"
 },
 "people": [
 {
@@ -2571,7 +2793,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Dirk Coster",
 "article": "Dirk Coster",
-"alt": "Portrait of Dirk Coster"
+"alt": "Portrait of Dirk Coster",
+"local": "assets/pics/00cd9cb3846eb458.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/George_de_Hevesy.jpg/250px-George_de_Hevesy.jpg",
@@ -2582,7 +2805,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "George de Hevesy",
 "article": "George de Hevesy",
-"alt": "Portrait of George de Hevesy"
+"alt": "Portrait of George de Hevesy",
+"local": "assets/pics/1639181d6a1f3335.jpg"
 }
 ]
 },
@@ -2594,7 +2818,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Tantalum_single_crystal_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of tantalum"
+"alt": "A sample of tantalum",
+"local": "assets/pics/77b66223104563c2.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Tantal-P1100196c.jpg/500px-Tantal-P1100196c.jpg",
@@ -2605,7 +2830,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Tiny tantalum capacitors inside electronics",
 "article": "Tantalum capacitor",
-"alt": "Tiny tantalum capacitors inside electronics"
+"alt": "Tiny tantalum capacitors inside electronics",
+"local": "assets/pics/a34c985a971319a6.jpg"
 },
 "people": [
 {
@@ -2617,7 +2843,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Anders Gustaf Ekeberg",
 "article": "Anders Gustaf Ekeberg",
-"alt": "Portrait of Anders Gustaf Ekeberg"
+"alt": "Portrait of Anders Gustaf Ekeberg",
+"local": "assets/pics/c1911d35269a8711.jpg"
 }
 ]
 },
@@ -2629,7 +2856,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Wolfram_evaporated_crystals_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of tungsten"
+"alt": "A sample of tungsten",
+"local": "assets/pics/af56b719c1052102.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Drillbits.jpg/500px-Drillbits.jpg",
@@ -2640,7 +2868,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Tough drill bits are made of tungsten carbide",
 "article": "Drill bit",
-"alt": "Tough drill bits are made of tungsten carbide"
+"alt": "Tough drill bits are made of tungsten carbide",
+"local": "assets/pics/415616b25928c4fb.jpg"
 },
 "people": [
 {
@@ -2652,7 +2881,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Fausto Elhuyar",
 "article": "Fausto Elhuyar",
-"alt": "Portrait of Fausto Elhuyar"
+"alt": "Portrait of Fausto Elhuyar",
+"local": "assets/pics/89e3d9f7fa8c4b67.jpg"
 }
 ]
 },
@@ -2664,7 +2894,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Rhenium_single_crystal_bar_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of rhenium"
+"alt": "A sample of rhenium",
+"local": "assets/pics/52cf9923d8b7a499.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/F100_F-15_engine.JPG/500px-F100_F-15_engine.JPG",
@@ -2675,7 +2906,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Jet engine turbine blades contain rhenium",
 "article": "Jet engine",
-"alt": "Jet engine turbine blades contain rhenium"
+"alt": "Jet engine turbine blades contain rhenium",
+"local": "assets/pics/43180d21b7f2ba9e.jpg"
 },
 "people": [
 {
@@ -2687,7 +2919,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Walter Noddack",
 "article": "Walter Noddack",
-"alt": "Portrait of Walter Noddack"
+"alt": "Portrait of Walter Noddack",
+"local": "assets/pics/a79cdc9f2ff61b82.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Ida_Noddack-Tacke.png/250px-Ida_Noddack-Tacke.png",
@@ -2698,7 +2931,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "name": "Ida Noddack",
 "article": "Ida Noddack",
-"alt": "Portrait of Ida Noddack"
+"alt": "Portrait of Ida Noddack",
+"local": "assets/pics/d847e11f6035a456.png"
 }
 ]
 },
@@ -2710,7 +2944,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Osmium_crystals.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of osmium"
+"alt": "A sample of osmium",
+"local": "assets/pics/d0fdf6f208a2222c.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Fountain_pen_writing_%28literacy%29.jpg/500px-Fountain_pen_writing_%28literacy%29.jpg",
@@ -2721,7 +2956,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Fountain-pen nib tips use osmium alloys",
 "article": "Fountain pen",
-"alt": "Fountain-pen nib tips use osmium alloys"
+"alt": "Fountain-pen nib tips use osmium alloys",
+"local": "assets/pics/ef2244aa006068c0.jpg"
 }
 },
 "77": {
@@ -2732,7 +2968,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Iridium_(77_Ir)_(cropped).jpg",
 "credit": "Hi-Res Images of Chemical Elements",
 "license": "CC BY 3.0",
-"alt": "A sample of iridium"
+"alt": "A sample of iridium",
+"local": "assets/pics/b009c277a7bba6dd.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/KT_boundary_054.jpg/500px-KT_boundary_054.jpg",
@@ -2743,7 +2980,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "This rock layer, rich in iridium, marks the asteroid that ended the dinosaurs",
 "article": "Cretaceous–Paleogene boundary",
-"alt": "This rock layer, rich in iridium, marks the asteroid that ended the dinosaurs"
+"alt": "This rock layer, rich in iridium, marks the asteroid that ended the dinosaurs",
+"local": "assets/pics/7a47f0f690c20cff.jpg"
 }
 },
 "78": {
@@ -2754,7 +2992,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
 "credit": "Periodictableru",
 "license": "CC BY 3.0",
-"alt": "A sample of platinum"
+"alt": "A sample of platinum",
+"local": "assets/pics/58b32768b142e397.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Traditional_Wedding_Ring.jpg/500px-Traditional_Wedding_Ring.jpg",
@@ -2765,7 +3004,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Platinum is popular for wedding rings",
 "article": "Wedding ring",
-"alt": "Platinum is popular for wedding rings"
+"alt": "Platinum is popular for wedding rings",
+"local": "assets/pics/0d63f9c759c52006.jpg"
 },
 "people": [
 {
@@ -2777,7 +3017,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Antonio de Ulloa",
 "article": "Antonio de Ulloa",
-"alt": "Portrait of Antonio de Ulloa"
+"alt": "Portrait of Antonio de Ulloa",
+"local": "assets/pics/9d0a6f4e319d7b7f.jpg"
 }
 ]
 },
@@ -2789,7 +3030,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Gold-crystals.jpg",
 "credit": "Alchemist-hp (talk) www.pse-mendelejew.de",
 "license": "CC BY-SA 3.0 de",
-"alt": "A sample of gold"
+"alt": "A sample of gold",
+"local": "assets/pics/2140c7d5939f8aa3.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/500px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
@@ -2800,7 +3042,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Tutankhamun’s golden mask still shines after 3,300 years",
 "article": "Mask of Tutankhamun",
-"alt": "Tutankhamun’s golden mask still shines after 3,300 years"
+"alt": "Tutankhamun’s golden mask still shines after 3,300 years",
+"local": "assets/pics/21619da27b4b34e9.jpg"
 }
 },
 "80": {
@@ -2811,7 +3054,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Pouring_liquid_mercury_bionerd.jpg",
 "credit": "Bionerd",
 "license": "CC BY 3.0",
-"alt": "A sample of mercury"
+"alt": "A sample of mercury",
+"local": "assets/pics/1038dad4db2b880a.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Mercury_Thermometer.jpg/500px-Mercury_Thermometer.jpg",
@@ -2822,7 +3066,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Old-fashioned mercury thermometers",
 "article": "Mercury-in-glass thermometer",
-"alt": "Old-fashioned mercury thermometers"
+"alt": "Old-fashioned mercury thermometers",
+"local": "assets/pics/7ffbb146ed79d65c.jpg"
 }
 },
 "81": {
@@ -2833,7 +3078,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Thallium_pieces_in_ampoule.jpg",
 "credit": "W. Oelen",
 "license": "CC BY-SA 3.0",
-"alt": "A sample of thallium"
+"alt": "A sample of thallium",
+"local": "assets/pics/7201df3566eede1a.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Gas_discharge_tube%2C_named_after_William_Crookes%2C_c._1890_-_R%C3%B6ntgen-Ged%C3%A4chtnisst%C3%A4tte_W%C3%BCrzburg_-_W%C3%BCrzburg%2C_Germany_-_DSC04264.jpg/500px-Gas_discharge_tube%2C_named_after_William_Crookes%2C_c._1890_-_R%C3%B6ntgen-Ged%C3%A4chtnisst%C3%A4tte_W%C3%BCrzburg_-_W%C3%BCrzburg%2C_Germany_-_DSC04264.jpg",
@@ -2844,7 +3090,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Thallium’s discoverer, William Crookes, also invented this glowing tube",
 "article": "Crookes tube",
-"alt": "Thallium’s discoverer, William Crookes, also invented this glowing tube"
+"alt": "Thallium’s discoverer, William Crookes, also invented this glowing tube",
+"local": "assets/pics/0d3d668927c0aff2.jpg"
 },
 "people": [
 {
@@ -2856,7 +3103,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "William Crookes",
 "article": "William Crookes",
-"alt": "Portrait of William Crookes"
+"alt": "Portrait of William Crookes",
+"local": "assets/pics/5e49e1f580e57487.jpg"
 }
 ]
 },
@@ -2868,7 +3116,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Lead_electrolytic_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of lead"
+"alt": "A sample of lead",
+"local": "assets/pics/8e827893005966f9.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Photo-CarBattery.jpg/500px-Photo-CarBattery.jpg",
@@ -2879,7 +3128,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Car batteries are lead–acid batteries",
 "article": "Lead–acid battery",
-"alt": "Car batteries are lead–acid batteries"
+"alt": "Car batteries are lead–acid batteries",
+"local": "assets/pics/f39861c26ee25fef.jpg"
 }
 },
 "83": {
@@ -2890,7 +3140,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Bismuth_crystals_and_1cm3_cube.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of bismuth"
+"alt": "A sample of bismuth",
+"local": "assets/pics/8e7b01b186c880ee.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Fire_sprinkler_roof_mount_side_view.jpg/500px-Fire_sprinkler_roof_mount_side_view.jpg",
@@ -2901,7 +3152,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0",
 "caption": "Some fire sprinklers have bismuth-alloy plugs that melt in a fire",
 "article": "Fire sprinkler",
-"alt": "Some fire sprinklers have bismuth-alloy plugs that melt in a fire"
+"alt": "Some fire sprinklers have bismuth-alloy plugs that melt in a fire",
+"local": "assets/pics/85749b43761fd8bb.jpg"
 }
 },
 "84": {
@@ -2912,7 +3164,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Polonium_on_brass_sheet.jpg",
 "credit": "范皓程",
 "license": "CC BY 4.0",
-"alt": "A sample of polonium"
+"alt": "A sample of polonium",
+"local": "assets/pics/d08ebc6d8d01e225.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Soviet_moonrover.JPG/500px-Soviet_moonrover.JPG",
@@ -2923,7 +3176,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Polonium heaters kept the Soviet Lunokhod Moon rovers warm",
 "article": "Lunokhod 1",
-"alt": "Polonium heaters kept the Soviet Lunokhod Moon rovers warm"
+"alt": "Polonium heaters kept the Soviet Lunokhod Moon rovers warm",
+"local": "assets/pics/81e9356ada855186.jpg"
 },
 "people": [
 {
@@ -2935,7 +3189,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Marie Curie",
 "article": "Marie Curie",
-"alt": "Portrait of Marie Curie"
+"alt": "Portrait of Marie Curie",
+"local": "assets/pics/5d3c5c8868533ff0.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pierre_Curie_by_Dujardin_c1906.jpg/250px-Pierre_Curie_by_Dujardin_c1906.jpg",
@@ -2946,7 +3201,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Pierre Curie",
 "article": "Pierre Curie",
-"alt": "Portrait of Pierre Curie"
+"alt": "Portrait of Pierre Curie",
+"local": "assets/pics/592cf438f492b3ba.jpg"
 }
 ]
 },
@@ -2958,7 +3214,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Glow_from_a_sample_of_astatine_(cropped).jpg",
 "credit": "NuclearAlex",
 "license": "CC BY 4.0",
-"alt": "A sample of astatine"
+"alt": "A sample of astatine",
+"local": "assets/pics/a3ada48aaf8498ba.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Cyclotron_with_glowing_beam.jpg/500px-Cyclotron_with_glowing_beam.jpg",
@@ -2969,7 +3226,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Astatine is made in cyclotrons",
 "article": "Cyclotron",
-"alt": "Astatine is made in cyclotrons"
+"alt": "Astatine is made in cyclotrons",
+"local": "assets/pics/4e56fde8d0287375.jpg"
 },
 "people": [
 {
@@ -2981,7 +3239,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Emilio Segrè",
 "article": "Emilio Segrè",
-"alt": "Portrait of Emilio Segrè"
+"alt": "Portrait of Emilio Segrè",
+"local": "assets/pics/7e3b3f0dd6cde055.jpg"
 }
 ]
 },
@@ -2993,7 +3252,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Radon-222_tube_cropped.png",
 "credit": "Boborama",
 "license": "CC BY-SA 4.0",
-"alt": "A sample of radon"
+"alt": "A sample of radon",
+"local": "assets/pics/e4d01bfb56e10b61.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Basement-after.jpg",
@@ -3004,7 +3264,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Radon can seep into basements from the ground",
 "article": "Basement",
-"alt": "Radon can seep into basements from the ground"
+"alt": "Radon can seep into basements from the ground",
+"local": "assets/pics/d7c347ab60ebfc51.jpg"
 },
 "people": [
 {
@@ -3016,7 +3277,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "name": "Friedrich Ernst Dorn",
 "article": "Friedrich Ernst Dorn",
-"alt": "Portrait of Friedrich Ernst Dorn"
+"alt": "Portrait of Friedrich Ernst Dorn",
+"local": "assets/pics/dc5a5d0a71d2da33.jpg"
 }
 ]
 },
@@ -3029,7 +3291,8 @@ window.IMAGES = {
 "credit": "Theodore Gray",
 "license": "CC BY-SA 4.0",
 "alt": "A sample of francium",
-"captionKey": "img.frOre"
+"captionKey": "img.frOre",
+"local": "assets/pics/53915c7d8a0bf79d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Institut-Curie-IMG_1253.JPG/500px-Institut-Curie-IMG_1253.JPG",
@@ -3040,7 +3303,8 @@ window.IMAGES = {
 "license": "CC BY-SA 2.0 fr",
 "caption": "Discovered at Marie Curie’s lab in Paris, now the Curie Museum",
 "article": "Musée Curie",
-"alt": "Discovered at Marie Curie’s lab in Paris, now the Curie Museum"
+"alt": "Discovered at Marie Curie’s lab in Paris, now the Curie Museum",
+"local": "assets/pics/8195a60500d5ebfd.jpg"
 }
 },
 "88": {
@@ -3051,7 +3315,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Radium226.jpg",
 "credit": "grenadier",
 "license": "CC BY 3.0",
-"alt": "A sample of radium"
+"alt": "A sample of radium",
+"local": "assets/pics/b7f3b3f8f23d0a5d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/All_women_or_girls_using_radium_paint_with_no_protection_or_warnings_in_1922%2C_from-_USRadiumGirls-Argonne1%2Cca1922-23-150dpi_%28cropped%29.jpg/500px-All_women_or_girls_using_radium_paint_with_no_protection_or_warnings_in_1922%2C_from-_USRadiumGirls-Argonne1%2Cca1922-23-150dpi_%28cropped%29.jpg",
@@ -3062,7 +3327,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Radium paint once made watch dials glow, harming the workers who painted them",
 "article": "Radium Girls",
-"alt": "Radium paint once made watch dials glow, harming the workers who painted them"
+"alt": "Radium paint once made watch dials glow, harming the workers who painted them",
+"local": "assets/pics/488c0ef4cd352d73.jpg"
 },
 "people": [
 {
@@ -3074,7 +3340,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Marie Curie",
 "article": "Marie Curie",
-"alt": "Portrait of Marie Curie"
+"alt": "Portrait of Marie Curie",
+"local": "assets/pics/5d3c5c8868533ff0.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pierre_Curie_by_Dujardin_c1906.jpg/250px-Pierre_Curie_by_Dujardin_c1906.jpg",
@@ -3085,7 +3352,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Pierre Curie",
 "article": "Pierre Curie",
-"alt": "Portrait of Pierre Curie"
+"alt": "Portrait of Pierre Curie",
+"local": "assets/pics/592cf438f492b3ba.jpg"
 }
 ]
 },
@@ -3097,7 +3365,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Actinium_sample_(31481701837).png",
 "credit": "Oak Ridge National Laboratory",
 "license": "CC BY 2.0",
-"alt": "A sample of actinium"
+"alt": "A sample of actinium",
+"local": "assets/pics/b89f5a9a83de332e.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Radiation_therapy.jpg/500px-Radiation_therapy.jpg",
@@ -3108,7 +3377,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Actinium is being tested in cancer treatments",
 "article": "Radiation therapy",
-"alt": "Actinium is being tested in cancer treatments"
+"alt": "Actinium is being tested in cancer treatments",
+"local": "assets/pics/722c16e9cf60fc88.jpg"
 },
 "people": [
 {
@@ -3120,7 +3390,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "André-Louis Debierne",
 "article": "André-Louis Debierne",
-"alt": "Portrait of André-Louis Debierne"
+"alt": "Portrait of André-Louis Debierne",
+"local": "assets/pics/c8124ac2c0084b43.jpg"
 }
 ]
 },
@@ -3132,7 +3403,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Thorium_sample_0.1g.jpg",
 "credit": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
 "license": "FAL",
-"alt": "A sample of thorium"
+"alt": "A sample of thorium",
+"local": "assets/pics/e4d31ebf3c8d9835.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg/500px-A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg",
@@ -3143,7 +3415,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Thor, the Norse god of thunder",
 "article": "Thor",
-"alt": "Named after Thor, the Norse god of thunder"
+"alt": "Named after Thor, the Norse god of thunder",
+"local": "assets/pics/32ad4e3198b6ff30.jpg"
 },
 "people": [
 {
@@ -3155,7 +3428,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Jöns Jacob Berzelius",
 "article": "Jöns Jacob Berzelius",
-"alt": "Portrait of Jöns Jacob Berzelius"
+"alt": "Portrait of Jöns Jacob Berzelius",
+"local": "assets/pics/b442bd6fac38f27b.jpg"
 }
 ]
 },
@@ -3167,7 +3441,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Protactinium_(Element_-_91)_2.jpg",
 "credit": "James St. John",
 "license": "CC BY 2.0",
-"alt": "A sample of protactinium"
+"alt": "A sample of protactinium",
+"local": "assets/pics/9f50a2b2f1747d4d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Common_stingray_tenerife.jpg/500px-Common_stingray_tenerife.jpg",
@@ -3178,7 +3453,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Protactinium helps scientists date ocean-floor mud",
 "article": "Seabed",
-"alt": "Protactinium helps scientists date ocean-floor mud"
+"alt": "Protactinium helps scientists date ocean-floor mud",
+"local": "assets/pics/285aa71463bf424c.jpg"
 },
 "people": [
 {
@@ -3190,7 +3466,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Kasimir Fajans",
 "article": "Kasimir Fajans",
-"alt": "Portrait of Kasimir Fajans"
+"alt": "Portrait of Kasimir Fajans",
+"local": "assets/pics/9b470b1f3b4306fa.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Otto_Hahn_1970.jpg/250px-Otto_Hahn_1970.jpg",
@@ -3201,7 +3478,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Otto Hahn",
 "article": "Otto Hahn",
-"alt": "Portrait of Otto Hahn"
+"alt": "Portrait of Otto Hahn",
+"local": "assets/pics/eee2cdcde8342170.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lise_Meitner_NatGeo.jpg/250px-Lise_Meitner_NatGeo.jpg",
@@ -3212,7 +3490,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Lise Meitner",
 "article": "Lise Meitner",
-"alt": "Portrait of Lise Meitner"
+"alt": "Portrait of Lise Meitner",
+"local": "assets/pics/de49b068eccb5d5a.jpg"
 }
 ]
 },
@@ -3224,7 +3503,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:HEUraniumC.jpg",
 "credit": "Unspecified",
 "license": "Public domain",
-"alt": "A sample of uranium"
+"alt": "A sample of uranium",
+"local": "assets/pics/1e0e0b92ef8870d1.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Centrale-nucl%C3%A9aire-de-saint-alban-1.jpg/500px-Centrale-nucl%C3%A9aire-de-saint-alban-1.jpg",
@@ -3235,7 +3515,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Uranium fuels nuclear power plants",
 "article": "Nuclear power plant",
-"alt": "Uranium fuels nuclear power plants"
+"alt": "Uranium fuels nuclear power plants",
+"local": "assets/pics/b7ab09a11b6bcc7f.jpg"
 },
 "people": [
 {
@@ -3247,7 +3528,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Martin Heinrich Klaproth",
 "article": "Martin Heinrich Klaproth",
-"alt": "Portrait of Martin Heinrich Klaproth"
+"alt": "Portrait of Martin Heinrich Klaproth",
+"local": "assets/pics/0cf5e2d6613236e6.jpg"
 }
 ]
 },
@@ -3259,7 +3541,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Neptunium_(Element_-_93)_3.jpg",
 "credit": "Originally by James St. John, edited by Arònel123",
 "license": "CC BY 2.0",
-"alt": "A sample of neptunium"
+"alt": "A sample of neptunium",
+"local": "assets/pics/2241f99c114f3b98.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/500px-Neptune_Voyager2_color_calibrated.png",
@@ -3270,7 +3553,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Named after the planet Neptune",
 "article": "Neptune",
-"alt": "Named after the planet Neptune"
+"alt": "Named after the planet Neptune",
+"local": "assets/pics/78d5b7b74fde5775.png"
 },
 "people": [
 {
@@ -3282,7 +3566,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Edwin McMillan",
 "article": "Edwin McMillan",
-"alt": "Portrait of Edwin McMillan"
+"alt": "Portrait of Edwin McMillan",
+"local": "assets/pics/508ec38b180a35ef.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Phillip_H._Abelson_450901-N-NO204-0001.jpg/250px-Phillip_H._Abelson_450901-N-NO204-0001.jpg",
@@ -3293,7 +3578,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Philip Abelson",
 "article": "Philip Abelson",
-"alt": "Portrait of Philip Abelson"
+"alt": "Portrait of Philip Abelson",
+"local": "assets/pics/38a083e0a406f35e.jpg"
 }
 ]
 },
@@ -3305,7 +3591,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Plutonium_ring.jpg",
 "credit": "Los Alamos National Laboratory",
 "license": "Attribution",
-"alt": "A sample of plutonium"
+"alt": "A sample of plutonium",
+"local": "assets/pics/21f8eb3ad6c629c0.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Voyager_probes_with_the_outer_worlds.jpg/500px-Voyager_probes_with_the_outer_worlds.jpg",
@@ -3316,7 +3603,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "The Voyager probes still run on plutonium power",
 "article": "Voyager program",
-"alt": "The Voyager probes still run on plutonium power"
+"alt": "The Voyager probes still run on plutonium power",
+"local": "assets/pics/2cd5c54472b107dd.jpg"
 },
 "people": [
 {
@@ -3328,7 +3616,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Edwin_McMillan_Nobel.jpg/250px-Edwin_McMillan_Nobel.jpg",
@@ -3339,7 +3628,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Edwin McMillan",
 "article": "Edwin McMillan",
-"alt": "Portrait of Edwin McMillan"
+"alt": "Portrait of Edwin McMillan",
+"local": "assets/pics/508ec38b180a35ef.jpg"
 }
 ]
 },
@@ -3351,7 +3641,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Americium_microscope.jpg",
 "credit": "Bionerd",
 "license": "CC BY 3.0",
-"alt": "A sample of americium"
+"alt": "A sample of americium",
+"local": "assets/pics/7074be7dceebf7b5.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Smoke_detector.JPG/500px-Smoke_detector.JPG",
@@ -3362,7 +3653,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Most home smoke detectors hold a speck of americium",
 "article": "Smoke detector",
-"alt": "Most home smoke detectors hold a speck of americium"
+"alt": "Most home smoke detectors hold a speck of americium",
+"local": "assets/pics/b3277dd8a2af7128.jpg"
 },
 "people": [
 {
@@ -3374,7 +3666,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3385,7 +3678,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3397,7 +3691,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Cm-Fluoreszenz.png",
 "credit": "Eschenmoser + Kollegen",
 "license": "Public domain",
-"alt": "A sample of curium"
+"alt": "A sample of curium",
+"local": "assets/pics/e9d0655d76c153b2.png"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/MER_APXS_PIA05113.jpg/500px-MER_APXS_PIA05113.jpg",
@@ -3408,7 +3703,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Mars rovers analyze rocks with a curium-powered instrument",
 "article": "Alpha particle X-ray spectrometer",
-"alt": "Mars rovers analyze rocks with a curium-powered instrument"
+"alt": "Mars rovers analyze rocks with a curium-powered instrument",
+"local": "assets/pics/35fb88647653ec5e.jpg"
 },
 "people": [
 {
@@ -3420,7 +3716,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3431,7 +3728,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3443,7 +3741,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Berkelium_metal.jpg",
 "credit": "Oak Ridge National Laboratory, US Department of Energy",
 "license": "Public domain",
-"alt": "A sample of berkelium"
+"alt": "A sample of berkelium",
+"local": "assets/pics/4d226854feda16c1.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Berkeley_cityscape.jpg/500px-Berkeley_cityscape.jpg",
@@ -3454,7 +3753,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Named after Berkeley, California",
 "article": "Berkeley, California",
-"alt": "Named after Berkeley, California"
+"alt": "Named after Berkeley, California",
+"local": "assets/pics/d71e4d2254b625c9.jpg"
 },
 "people": [
 {
@@ -3466,7 +3766,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Stanley Gerald Thompson",
 "article": "Stanley Gerald Thompson",
-"alt": "Portrait of Stanley Gerald Thompson"
+"alt": "Portrait of Stanley Gerald Thompson",
+"local": "assets/pics/2acbbb88b086092b.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3477,7 +3778,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glenn_Seaborg_-_1964.jpg/250px-Glenn_Seaborg_-_1964.jpg",
@@ -3488,7 +3790,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 }
 ]
 },
@@ -3500,7 +3803,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Californium.jpg",
 "credit": "United States Department of Energy (see File:Einsteinium.jpg)",
 "license": "Public domain",
-"alt": "A sample of californium"
+"alt": "A sample of californium",
+"local": "assets/pics/70782018d66abb36.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/500px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
@@ -3511,7 +3815,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Named after California",
 "article": "Golden Gate Bridge",
-"alt": "Named after California"
+"alt": "Named after California",
+"local": "assets/pics/bd3c0d8025864a75.jpg"
 },
 "people": [
 {
@@ -3523,7 +3828,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Stanley Gerald Thompson",
 "article": "Stanley Gerald Thompson",
-"alt": "Portrait of Stanley Gerald Thompson"
+"alt": "Portrait of Stanley Gerald Thompson",
+"local": "assets/pics/2acbbb88b086092b.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3534,7 +3840,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glenn_Seaborg_-_1964.jpg/250px-Glenn_Seaborg_-_1964.jpg",
@@ -3545,7 +3852,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 }
 ]
 },
@@ -3557,7 +3865,8 @@ window.IMAGES = {
 "page": "https://commons.wikimedia.org/wiki/File:Einsteinium.jpg",
 "credit": "Haire, R. G., US Department of Energy. Touched up by Materialscientist at en.wikipedia.",
 "license": "Public domain",
-"alt": "A sample of einsteinium"
+"alt": "A sample of einsteinium",
+"local": "assets/pics/d893993b9093b03f.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/%22Ivy_Mike%22_Nuclear_test.jpg/500px-%22Ivy_Mike%22_Nuclear_test.jpg",
@@ -3568,7 +3877,8 @@ window.IMAGES = {
 "license": "CC BY-SA 4.0",
 "caption": "Found in the debris of the Ivy Mike hydrogen bomb test",
 "article": "Ivy Mike",
-"alt": "Found in the debris of the Ivy Mike hydrogen bomb test"
+"alt": "Found in the debris of the Ivy Mike hydrogen bomb test",
+"local": "assets/pics/6d8f23081cc6f0bc.jpg"
 },
 "people": [
 {
@@ -3580,7 +3890,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3593,7 +3904,8 @@ window.IMAGES = {
 "credit": "Ben E. Lewis.",
 "license": "Public domain",
 "alt": "A sample of fermium",
-"captionKey": "img.fmAlloy"
+"captionKey": "img.fmAlloy",
+"local": "assets/pics/0ef157a542e9fb8d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Stagg_Field_reactor.jpg/500px-Stagg_Field_reactor.jpg",
@@ -3604,7 +3916,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Enrico Fermi, who built the first nuclear reactor, Chicago Pile-1",
 "article": "Chicago Pile-1",
-"alt": "Named after Enrico Fermi, who built the first nuclear reactor, Chicago Pile-1"
+"alt": "Named after Enrico Fermi, who built the first nuclear reactor, Chicago Pile-1",
+"local": "assets/pics/fc7d44f46125ab4e.jpg"
 },
 "people": [
 {
@@ -3616,7 +3929,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3630,7 +3944,8 @@ window.IMAGES = {
 "license": "Public domain",
 "alt": "Lawrence Berkeley Laboratory, California",
 "captionKey": "img.lab",
-"place": "Lawrence Berkeley Laboratory, California"
+"place": "Lawrence Berkeley Laboratory, California",
+"local": "assets/pics/7f4edf210f72089d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dmitri_Mendeleev.jpg/500px-Dmitri_Mendeleev.jpg",
@@ -3641,7 +3956,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Dmitri Mendeleev, father of the periodic table",
 "article": "Dmitri Mendeleev",
-"alt": "Named after Dmitri Mendeleev, father of the periodic table"
+"alt": "Named after Dmitri Mendeleev, father of the periodic table",
+"local": "assets/pics/d800eef3afcf1719.jpg"
 },
 "people": [
 {
@@ -3653,7 +3969,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glenn_Seaborg_-_1964.jpg/250px-Glenn_Seaborg_-_1964.jpg",
@@ -3664,7 +3981,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Glenn T. Seaborg",
 "article": "Glenn T. Seaborg",
-"alt": "Portrait of Glenn T. Seaborg"
+"alt": "Portrait of Glenn T. Seaborg",
+"local": "assets/pics/cff5e4a6349b6622.jpg"
 }
 ]
 },
@@ -3678,7 +3996,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Joint Institute for Nuclear Research, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+"place": "Joint Institute for Nuclear Research, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Alfred_Nobel3.jpg/500px-Alfred_Nobel3.jpg",
@@ -3689,7 +4008,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Alfred Nobel, founder of the Nobel Prizes",
 "article": "Alfred Nobel",
-"alt": "Named after Alfred Nobel, founder of the Nobel Prizes"
+"alt": "Named after Alfred Nobel, founder of the Nobel Prizes",
+"local": "assets/pics/d4d7658d8cdfe952.jpg"
 },
 "people": [
 {
@@ -3701,7 +4021,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Georgy Flyorov",
 "article": "Georgy Flyorov",
-"alt": "Portrait of Georgy Flyorov"
+"alt": "Portrait of Georgy Flyorov",
+"local": "assets/pics/8801b1652fc60d93.jpg"
 }
 ]
 },
@@ -3715,7 +4036,8 @@ window.IMAGES = {
 "license": "Public domain",
 "alt": "Lawrence Berkeley Laboratory, California",
 "captionKey": "img.lab",
-"place": "Lawrence Berkeley Laboratory, California"
+"place": "Lawrence Berkeley Laboratory, California",
+"local": "assets/pics/7f4edf210f72089d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ernest_Lawrence.jpg",
@@ -3726,7 +4048,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Ernest Lawrence, inventor of the cyclotron",
 "article": "Ernest Lawrence",
-"alt": "Named after Ernest Lawrence, inventor of the cyclotron"
+"alt": "Named after Ernest Lawrence, inventor of the cyclotron",
+"local": "assets/pics/358afdf7a31a5877.jpg"
 },
 "people": [
 {
@@ -3738,7 +4061,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3752,7 +4076,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Joint Institute for Nuclear Research, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+"place": "Joint Institute for Nuclear Research, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg/500px-Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg",
@@ -3763,7 +4088,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Ernest Rutherford, who discovered the atomic nucleus",
 "article": "Ernest Rutherford",
-"alt": "Named after Ernest Rutherford, who discovered the atomic nucleus"
+"alt": "Named after Ernest Rutherford, who discovered the atomic nucleus",
+"local": "assets/pics/a9bd11acf2f28585.jpg"
 },
 "people": [
 {
@@ -3775,7 +4101,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Georgy Flyorov",
 "article": "Georgy Flyorov",
-"alt": "Portrait of Georgy Flyorov"
+"alt": "Portrait of Georgy Flyorov",
+"local": "assets/pics/8801b1652fc60d93.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3786,7 +4113,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3800,7 +4128,8 @@ window.IMAGES = {
 "license": "Public domain",
 "alt": "Lawrence Berkeley Laboratory, California",
 "captionKey": "img.lab",
-"place": "Lawrence Berkeley Laboratory, California"
+"place": "Lawrence Berkeley Laboratory, California",
+"local": "assets/pics/7f4edf210f72089d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
@@ -3811,7 +4140,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Made at the Joint Institute for Nuclear Research in Dubna, Russia",
 "article": "Joint Institute for Nuclear Research",
-"alt": "Made at the Joint Institute for Nuclear Research in Dubna, Russia"
+"alt": "Made at the Joint Institute for Nuclear Research in Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "people": [
 {
@@ -3823,7 +4153,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Georgy Flyorov",
 "article": "Georgy Flyorov",
-"alt": "Portrait of Georgy Flyorov"
+"alt": "Portrait of Georgy Flyorov",
+"local": "assets/pics/8801b1652fc60d93.jpg"
 },
 {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Ghiorso_ca_1970.jpg/250px-Albert_Ghiorso_ca_1970.jpg",
@@ -3834,7 +4165,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3848,7 +4180,8 @@ window.IMAGES = {
 "license": "Public domain",
 "alt": "Lawrence Berkeley Laboratory, California",
 "captionKey": "img.lab",
-"place": "Lawrence Berkeley Laboratory, California"
+"place": "Lawrence Berkeley Laboratory, California",
+"local": "assets/pics/7f4edf210f72089d.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glenn_Seaborg_-_1964.jpg/500px-Glenn_Seaborg_-_1964.jpg",
@@ -3859,7 +4192,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Glenn Seaborg, who helped discover ten elements",
 "article": "Glenn T. Seaborg",
-"alt": "Named after Glenn Seaborg, who helped discover ten elements"
+"alt": "Named after Glenn Seaborg, who helped discover ten elements",
+"local": "assets/pics/b4b3a0e2d8089fff.jpg"
 },
 "people": [
 {
@@ -3871,7 +4205,8 @@ window.IMAGES = {
 "license": "Public domain",
 "name": "Albert Ghiorso",
 "article": "Albert Ghiorso",
-"alt": "Portrait of Albert Ghiorso"
+"alt": "Portrait of Albert Ghiorso",
+"local": "assets/pics/3ded9a8eaf145264.jpg"
 }
 ]
 },
@@ -3885,7 +4220,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Niels_Bohr.jpg/500px-Niels_Bohr.jpg",
@@ -3896,7 +4232,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Niels Bohr, who explained electron shells",
 "article": "Niels Bohr",
-"alt": "Named after Niels Bohr, who explained electron shells"
+"alt": "Named after Niels Bohr, who explained electron shells",
+"local": "assets/pics/bd228dcaf94b9545.jpg"
 }
 },
 "108": {
@@ -3909,7 +4246,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/9de7918e4679d5e9.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg",
@@ -3920,7 +4258,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Made at the GSI lab in Hesse, Germany",
 "article": "GSI Helmholtz Centre for Heavy Ion Research",
-"alt": "Made at the GSI lab in Hesse, Germany"
+"alt": "Made at the GSI lab in Hesse, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 }
 },
 "109": {
@@ -3933,7 +4272,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lise_Meitner_NatGeo.jpg/500px-Lise_Meitner_NatGeo.jpg",
@@ -3944,7 +4284,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Lise Meitner, a pioneer of nuclear fission",
 "article": "Lise Meitner",
-"alt": "Named after Lise Meitner, a pioneer of nuclear fission"
+"alt": "Named after Lise Meitner, a pioneer of nuclear fission",
+"local": "assets/pics/f972adf1faf40aac.jpg"
 }
 },
 "110": {
@@ -3957,7 +4298,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Luisenplatz%2C_Darmstadt.jpg/500px-Luisenplatz%2C_Darmstadt.jpg",
@@ -3968,7 +4310,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Named after Darmstadt, Germany",
 "article": "Darmstadt",
-"alt": "Named after Darmstadt, Germany"
+"alt": "Named after Darmstadt, Germany",
+"local": "assets/pics/d351573163ed6c32.jpg"
 }
 },
 "111": {
@@ -3981,7 +4324,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg/500px-Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg",
@@ -3992,7 +4336,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Wilhelm Röntgen, who discovered X-rays",
 "article": "Wilhelm Röntgen",
-"alt": "Named after Wilhelm Röntgen, who discovered X-rays"
+"alt": "Named after Wilhelm Röntgen, who discovered X-rays",
+"local": "assets/pics/f11e44d26fc6ab65.jpg"
 }
 },
 "112": {
@@ -4005,7 +4350,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "GSI Helmholtz Centre, Darmstadt, Germany",
 "captionKey": "img.lab",
-"place": "GSI Helmholtz Centre, Darmstadt, Germany"
+"place": "GSI Helmholtz Centre, Darmstadt, Germany",
+"local": "assets/pics/2a41fb03b0325065.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Nikolaus_Kopernikus_MOT.jpg/500px-Nikolaus_Kopernikus_MOT.jpg",
@@ -4016,7 +4362,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after Nicolaus Copernicus, who put the Sun at the center",
 "article": "Nicolaus Copernicus",
-"alt": "Named after Nicolaus Copernicus, who put the Sun at the center"
+"alt": "Named after Nicolaus Copernicus, who put the Sun at the center",
+"local": "assets/pics/234199131ced9300.jpg"
 }
 },
 "113": {
@@ -4029,7 +4376,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "RIKEN Nishina Center, Wako, Japan",
 "captionKey": "img.lab",
-"place": "RIKEN Nishina Center, Wako, Japan"
+"place": "RIKEN Nishina Center, Wako, Japan",
+"local": "assets/pics/850175d7f6e094b7.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Wako_Shiyakusyo.jpg/500px-Wako_Shiyakusyo.jpg",
@@ -4040,7 +4388,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Discovered at RIKEN in Wako, Japan",
 "article": "Wako, Saitama",
-"alt": "Discovered at RIKEN in Wako, Japan"
+"alt": "Discovered at RIKEN in Wako, Japan",
+"local": "assets/pics/003d06b55e8da954.jpg"
 },
 "people": [
 {
@@ -4052,7 +4401,8 @@ window.IMAGES = {
 "license": "CC BY 4.0",
 "name": "Kosuke Morita",
 "article": "Kosuke Morita",
-"alt": "Portrait of Kosuke Morita"
+"alt": "Portrait of Kosuke Morita",
+"local": "assets/pics/5f5b44bb8fae6a7b.jpg"
 }
 ]
 },
@@ -4066,7 +4416,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Flerov Laboratory, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Flerov Laboratory, Dubna, Russia"
+"place": "Flerov Laboratory, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/RUSMARKA-1660.jpg/500px-RUSMARKA-1660.jpg",
@@ -4077,7 +4428,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Named after physicist Georgy Flyorov",
 "article": "Georgy Flyorov",
-"alt": "Named after physicist Georgy Flyorov"
+"alt": "Named after physicist Georgy Flyorov",
+"local": "assets/pics/f8565e1e1b2b669c.jpg"
 },
 "people": [
 {
@@ -4089,7 +4441,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Yuri Oganessian",
 "article": "Yuri Oganessian",
-"alt": "Portrait of Yuri Oganessian"
+"alt": "Portrait of Yuri Oganessian",
+"local": "assets/pics/2764196cd9d3f0d8.jpg"
 }
 ]
 },
@@ -4103,7 +4456,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Joint Institute for Nuclear Research, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+"place": "Joint Institute for Nuclear Research, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%2850116392561%29.jpg/500px-%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%2850116392561%29.jpg",
@@ -4114,7 +4468,8 @@ window.IMAGES = {
 "license": "CC BY 2.0",
 "caption": "Made in Dubna, in the Moscow region",
 "article": "Dubna",
-"alt": "Made in Dubna, in the Moscow region"
+"alt": "Made in Dubna, in the Moscow region",
+"local": "assets/pics/102c36f6541a4097.jpg"
 },
 "people": [
 {
@@ -4126,7 +4481,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Yuri Oganessian",
 "article": "Yuri Oganessian",
-"alt": "Portrait of Yuri Oganessian"
+"alt": "Portrait of Yuri Oganessian",
+"local": "assets/pics/2764196cd9d3f0d8.jpg"
 }
 ]
 },
@@ -4140,7 +4496,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Joint Institute for Nuclear Research, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+"place": "Joint Institute for Nuclear Research, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/IMAG3049-livermore-lab_cropped.jpg",
@@ -4151,7 +4508,8 @@ window.IMAGES = {
 "license": "CC0",
 "caption": "Named after Lawrence Livermore National Laboratory in California",
 "article": "Lawrence Livermore National Laboratory",
-"alt": "Named after Lawrence Livermore National Laboratory in California"
+"alt": "Named after Lawrence Livermore National Laboratory in California",
+"local": "assets/pics/936ab781de01864e.jpg"
 },
 "people": [
 {
@@ -4163,7 +4521,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Yuri Oganessian",
 "article": "Yuri Oganessian",
-"alt": "Portrait of Yuri Oganessian"
+"alt": "Portrait of Yuri Oganessian",
+"local": "assets/pics/2764196cd9d3f0d8.jpg"
 }
 ]
 },
@@ -4177,7 +4536,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "alt": "Joint Institute for Nuclear Research, Dubna, Russia",
 "captionKey": "img.lab",
-"place": "Joint Institute for Nuclear Research, Dubna, Russia"
+"place": "Joint Institute for Nuclear Research, Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Oak_Ridge_National_Laboratory_Aerial_View.jpg/500px-Oak_Ridge_National_Laboratory_Aerial_View.jpg",
@@ -4188,7 +4548,8 @@ window.IMAGES = {
 "license": "Public domain",
 "caption": "Oak Ridge National Laboratory in Tennessee made the berkelium needed to create it",
 "article": "Oak Ridge National Laboratory",
-"alt": "Oak Ridge National Laboratory in Tennessee made the berkelium needed to create it"
+"alt": "Oak Ridge National Laboratory in Tennessee made the berkelium needed to create it",
+"local": "assets/pics/7664e785e8b44813.jpg"
 },
 "people": [
 {
@@ -4200,7 +4561,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Yuri Oganessian",
 "article": "Yuri Oganessian",
-"alt": "Portrait of Yuri Oganessian"
+"alt": "Portrait of Yuri Oganessian",
+"local": "assets/pics/2764196cd9d3f0d8.jpg"
 }
 ]
 },
@@ -4214,7 +4576,8 @@ window.IMAGES = {
 "license": "CC0",
 "alt": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)",
 "captionKey": "img.lab",
-"place": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)"
+"place": "Lawrence Livermore National Laboratory, California (with Dubna, Russia)",
+"local": "assets/pics/936ab781de01864e.jpg"
 },
 "thing": {
 "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dubna.house_of_scientiests.jpg",
@@ -4225,7 +4588,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0",
 "caption": "Made at the Flerov Laboratory in Dubna, Russia",
 "article": "Flerov Laboratory of Nuclear Reactions",
-"alt": "Made at the Flerov Laboratory in Dubna, Russia"
+"alt": "Made at the Flerov Laboratory in Dubna, Russia",
+"local": "assets/pics/aa9f4bc436ef55b4.jpg"
 },
 "people": [
 {
@@ -4237,7 +4601,8 @@ window.IMAGES = {
 "license": "CC BY-SA 3.0 nl",
 "name": "Yuri Oganessian",
 "article": "Yuri Oganessian",
-"alt": "Portrait of Yuri Oganessian"
+"alt": "Portrait of Yuri Oganessian",
+"local": "assets/pics/2764196cd9d3f0d8.jpg"
 }
 ]
 }
