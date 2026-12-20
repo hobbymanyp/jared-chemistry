@@ -51,6 +51,7 @@ window.I18N.en = {
     "account.apple": "Continue with Apple",
     "account.signOut": "Sign out",
     "account.failed": "Sign-in didn't finish. Please try again.",
+    "account.signOutFailed": "Your progress couldn't be saved, so you're still signed in. Check the internet and try again.",
     "account.wechat": "In WeChat, open this page in your phone's browser to sign in, or use a progress code.",
     "learn.button": "📘 Learn",
     "learn.title": "How the periodic table works",

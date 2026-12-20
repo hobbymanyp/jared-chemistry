@@ -740,8 +740,14 @@
       var b = ev.target.closest("[data-account]");
       if (!b || !cloudOn()) return;
       var what = b.getAttribute("data-account");
-      if (what === "out") return Cloud.signOut();
-      Cloud.signIn(what).catch(function () { $("meMsg").textContent = ""; $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.failed")) + "</p>"); });
+      if (what === "out") {
+        return Cloud.signOut().catch(function () {
+          $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.signOutFailed")) + "</p>");
+        });
+      }
+      Cloud.signIn(what).catch(function () {
+        $("meAccount").insertAdjacentHTML("beforeend", '<p class="me-small is-wrong">' + esc(t("account.failed")) + "</p>");
+      });
     });
     $("reviewBtn").addEventListener("click", openReview);
     $("rShow").addEventListener("click", showReviewAnswer);

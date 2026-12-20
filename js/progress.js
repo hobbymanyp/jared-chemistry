@@ -118,6 +118,12 @@
     return true;
   }
 
+  /* Signing out of a shared device: the progress is safe in the account, so this device forgets it. */
+  function clear() {
+    PT.store.keys().forEach(function (k) { if (isSynced(k)) PT.store.remove(k); });
+    listeners.forEach(function (fn) { fn("cards"); });
+  }
+
   function onChange(fn) { listeners.push(fn); }
 
   // Every save of a progress key (including the games' existing best scores) tells the listeners.
@@ -130,6 +136,6 @@
   window.Progress = {
     GAPS: GAPS, MASTERED: MASTERED, today: today, card: card, see: see, grade: grade, due: due, stats: stats,
     isSynced: isSynced, merge: merge, snapshot: snapshot, apply: apply, toCode: toCode, importCode: importCode,
-    onChange: onChange
+    clear: clear, onChange: onChange
   };
 })();

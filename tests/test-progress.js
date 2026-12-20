@@ -108,3 +108,11 @@ test("progress: only progress keys are synced", function () {
     assert(!Progress.isSynced(k), k);
   });
 });
+test("progress: clear() forgets progress but keeps settings", function () {
+  resetProgress();
+  PT.store.set("lang", "zh"); PT.store.set("bestScore", 4); Progress.see(1, at(1));
+  Progress.clear();
+  assertEqual(Progress.stats().explored, 0);
+  assertEqual(PT.store.get("bestScore", null), null);
+  assertEqual(PT.store.get("lang"), "zh");
+});

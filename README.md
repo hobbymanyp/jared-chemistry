@@ -111,6 +111,67 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 
 Kids can type element names in the page's language (铁, fer, hierro), in English, or as symbols. The games follow the language chosen on the main page and have their own 🌐 button. The game logic is in `js/games/` (tested in `tests/test-games.js`); all game wording, in every language, is in `js/games/text.js`.
 
+## My progress, review and sign-in
+
+Everyone can play as a guest. The site remembers, in the browser on that device:
+
+- every element card the kid has opened
+- the quiz best, the Deep Dig best (overall and per day), the Element Hunt best per topic, and the Hot Atom best against the computer
+
+The **👤 … explored** button opens *My progress*: how many elements they've explored, cards to review, best scores, and a progress code.
+
+**Review** follows the Ebbinghaus forgetting curve:
+
+- A card joins the review list the first time it's opened. It's due the next day.
+- Each "I remembered" pushes the next review out: 2, 4, 7, 15 and 30 days, then every 60 days.
+- "I forgot" brings it back tomorrow.
+- The **🔁 Review** button only appears when cards are due, and a session is at most 10 cards. Nothing pops up by itself.
+
+**Progress code:** *Copy my progress code* gives a text code that starts with `EE1:`. Pasting it on another device adds that progress there. Codes only ever add: a better score or a newer card wins, and nothing is deleted. This works with no account, including in mainland China and inside WeChat.
+
+**Sign-in (optional)** keeps progress in the kid's account, so they can pick up where they left off on any device. It is off until `js/cloud-config.js` is filled in. While it's off, no sign-in buttons show and nothing extra is downloaded.
+
+To turn on Google sign-in (free, about 15 minutes):
+
+1. At [console.firebase.google.com](https://console.firebase.google.com), create a project. Google Analytics isn't needed.
+2. Add a **Web app** (the `</>` icon) and copy its `firebaseConfig`.
+3. Set up sign-in:
+   - Under **Build → Authentication → Sign-in method**, turn on **Google**.
+   - Under **Authentication → Settings → Authorized domains**, add `hobbymanyp.github.io`.
+4. Set up the database:
+   - Under **Build → Firestore Database**, create a database in production mode.
+   - Under its **Rules** tab, paste the contents of [firestore.rules](firestore.rules) and publish. Each kid can read and write only their own progress.
+5. In `js/cloud-config.js`, set:
+   ```js
+   window.CLOUD_CONFIG = { firebase: { apiKey: "…", authDomain: "…", projectId: "…", appId: "…" }, apple: false };
+   ```
+   This web config is meant to be public; the rules above are what protect the data.
+6. Run `bash scripts/bump-version.sh`, test, commit and push. The *Continue with Google* button appears in *My progress*.
+
+**What is stored:** one document per kid at `users/{their sign-in id}`, holding the same numbers as above (element numbers, review steps and dates, best scores) and a last-updated time. No names, emails or answers are stored there. The name on the button comes from the sign-in itself and stays in the browser.
+
+**How syncing works:**
+
+- When a kid signs in, the account's copy and the device's copy are merged (bigger scores and newer cards win), and the result is saved to both.
+- After any change, the site saves again 3 seconds later. It also checks again when the tab comes back into view.
+- **Sign out** saves first, then clears progress from that device, so a shared iPad doesn't carry one kid's progress into the next kid's account.
+
+**Apple sign-in:** needs an Apple Developer Program membership (US$99 a year). With it:
+
+1. Create a Services ID and a key, as in Firebase's "Sign in with Apple" guide.
+2. Turn on **Apple** in Firebase's sign-in methods.
+3. Set `apple: true` in `js/cloud-config.js`.
+
+**WeChat sign-in is on hold.** Firebase has no WeChat option. It would need all three of these:
+
+- a WeChat Open Platform "website app" under a verified developer account (300 RMB a year, normally for organizations)
+- a small server that swaps WeChat's login code for a Firebase sign-in token (Firebase Cloud Functions need the paid Blaze plan)
+- in practice, a server reachable from mainland China, since Google services aren't
+
+Until then, kids in WeChat or in China use the progress code. Inside WeChat's built-in browser the sign-in buttons are hidden, because Google blocks sign-in there, and the page says to open the site in the phone's browser instead.
+
+**Languages:** these screens are in English and Chinese. French and Spanish show the English text for now, on purpose. `tests/check_data.py` allows only the `me.`, `review.` and `account.` keys to be missing in those two.
+
 ## Banner and share picture
 
 The banner at the top of the page is drawn in code (an SVG inside `index.html`), with the title as real text so it changes with the language. `assets/social-card.png` is the picture apps show when the link is shared, and `assets/icon-180.png` is the iPhone home-screen icon. After changing the banner, run `python3 scripts/make-social-card.py` to redraw both.
