@@ -129,15 +129,15 @@ The **👤 … explored** button opens *My progress*: how many elements they've 
 
 **Progress code:** *Copy my progress code* gives a text code that starts with `EE1:`. Pasting it on another device adds that progress there. Codes only ever add: a better score or a newer card wins, and nothing is deleted. This works with no account, including in mainland China and inside WeChat.
 
-**Sign-in (optional)** keeps progress in the kid's account, so they can pick up where they left off on any device. It is off until `js/cloud-config.js` is filled in. While it's off, no sign-in form shows and nothing extra is downloaded.
+**Sign-in (optional)** keeps progress in the kid's account, so they can pick up where they left off on any device. It is **on**: `js/cloud-config.js` points at the Firebase project `element-explorers-c1a3d` (free Spark plan), with email and password plus Google. Setting `window.CLOUD_CONFIG = null` turns it off again: then no sign-in form shows and nothing extra is downloaded.
 
 There are three ways to sign in, all through one free Firebase project:
 
 1. **Email and password.** The email is the username. "Forgot password?" emails a link to choose a new password, in English or Chinese to match the page. After resetting, the link's *Continue* button comes back to *My progress*. It's a link rather than a 6-digit code because codes would need a paid server and an email-sending service.
-2. **Google.** Off until `google: true`.
+2. **Google.** On (`google: true`).
 3. **Apple.** Built but off until `apple: true` (needs a paid membership, see below).
 
-To turn sign-in on (free, about 15 minutes):
+How the Firebase project was set up (free, about 15 minutes; repeat these steps for a new project):
 
 1. At [console.firebase.google.com](https://console.firebase.google.com), create a project. Google Analytics isn't needed.
 2. Add a **Web app** (the `</>` icon) and copy its `firebaseConfig`.
