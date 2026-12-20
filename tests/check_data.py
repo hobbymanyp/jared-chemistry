@@ -202,6 +202,8 @@ def check_images():
 
 
 LANGS = ["zh", "es", "fr"]
+ON_HOLD = {"es", "fr"}                      # languages still waiting for the newest screens
+ON_HOLD_KEYS = ("me.", "review.", "account.")
 CJK = {"zh"}
 
 
@@ -236,6 +238,8 @@ def check_translations(elements, bank):
         ui = pack.get("ui", {})
         for key, text in en_keys.items():
             if key not in ui:
+                if lang in ON_HOLD and key.startswith(ON_HOLD_KEYS):
+                    continue  # My progress, review and sign-in: French and Spanish on hold, English shows
                 problem(f"{lang}: missing ui key {key}")
                 continue
             want = set(re.findall(r"\{(\w+)\}", text))

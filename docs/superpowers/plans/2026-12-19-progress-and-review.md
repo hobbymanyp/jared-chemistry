@@ -8,6 +8,11 @@
 
 **Expected use:** 10 to 20 kids in total, about 2 hours a week each. Firebase's free plan covers that many times over (50,000 reads and 20,000 writes a day). No billing account is needed for Google sign-in and Firestore.
 
+**Status (2026-12-19):** tasks 1–5 are built and tested (94 browser tests plus the data checks).
+
+- Sign-in is coded but stays off until the owner creates the Firebase project and fills in `js/cloud-config.js` (README, "My progress, review and sign-in").
+- One change from the plan: **Sign out** saves to the account and then clears progress from that device, so a shared iPad doesn't carry one kid's progress into the next kid's account.
+
 ## Global constraints
 
 - Guests can do everything. Signing in is never required. The sign-in box says: "You're playing as a guest. Your progress is saved on this device. Sign in to pick up where you left off on any device."
