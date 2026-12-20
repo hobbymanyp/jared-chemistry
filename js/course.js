@@ -146,6 +146,11 @@
     return { view: "home", unit: null };
   }
 
+  /* The ids a review can show: every element card, and course cards whose unit is loaded. */
+  function reviewable(ids) {
+    return ids.filter(function (id) { return typeof id === "number" || /^\d+$/.test(id) || !!card(id); });
+  }
+
   function unitsFor(n) {
     return units().filter(function (u) { return u.elements.indexOf(n) >= 0; }).map(function (u) { return u.id; });
   }
@@ -154,6 +159,6 @@
     PASS: PASS, FILES: FILES, load: load, ready: ready, finished: finished, units: units, meta: meta,
     unit: unit, about: about, localize: localize, formulaHtml: formulaHtml, cards: cards, card: card,
     markRead: markRead, saveScore: saveScore, unitProgress: unitProgress, summary: summary,
-    quiz: quiz, finalQuestions: finalQuestions, route: route, unitsFor: unitsFor
+    quiz: quiz, finalQuestions: finalQuestions, route: route, unitsFor: unitsFor, reviewable: reviewable
   };
 })();

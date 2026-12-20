@@ -114,3 +114,14 @@ test("course page: the page script does nothing on a page without #coursePage", 
   assertEqual(document.getElementById("coursePage"), null);
   assertEqual(document.querySelectorAll(".c-unit").length, 0);
 });
+test("course: the review skips course cards it can't show (unit not loaded, or no such card)", function () {
+  withFixture(function () {
+    assertEqual(Course.reviewable([26, "u1.k1", "u1.k9", "u5.k1", 118]), [26, "u1.k1", 118]);
+  });
+  assertEqual(Course.reviewable([]), []);
+});
+test("course: the text for linking the course from other pages exists in English", function () {
+  ["course.inCourse", "course.meTitle", "course.meLine", "course.reviewAsk", "course.unitN", "course.cta", "course.open"].forEach(function (k) {
+    assert(window.I18N.en.ui[k], k);
+  });
+});

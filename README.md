@@ -9,7 +9,7 @@ A fun, interactive periodic table for curious kids (and grown-ups). All 118 elem
 - what it is, what it does and where we use it
 - a funny fact that pops up when you hover (or tap on a phone)
 
-Plus a 10-question quiz, surprise "pop quizzes" while you explore, fun filters ("goes boom", "helps things fly", "in your food"…), search, and a list view for phones.
+Plus a complete middle-school chemistry course (12 units with lessons, labs, equations, study cards and practice tests), a 10-question quiz, surprise "pop quizzes" while you explore, fun filters ("goes boom", "helps things fly", "in your food"…), search, and a list view for phones.
 
 It's a plain static website: HTML, CSS and JavaScript with no build step and nothing to install.
 
@@ -110,6 +110,61 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 - **⚛️ Hot Atom:** name an element that fits the category before your visible countdown hits zero (10, 15 or 20 seconds per turn), and the atom passes on. If it reaches zero, the atom goes critical: you lose a life and see three answers you could have said. Play **👥 pass and play** with 1–6 people on one device, or **🤖 against the computer** at Easy (knows only common elements, sometimes gets stuck), Normal, or Hard (knows rare ones and answers fast). Last one standing wins.
 
 Kids can type element names in the page's language (铁, fer, hierro), in English, or as symbols. The games follow the language chosen on the main page and have their own 🌐 button. The game logic is in `js/games/` (tested in `tests/test-games.js`); all game wording, in every language, is in `js/games/text.js`.
+
+## Middle-school chemistry course
+
+`course.html` (the 🧪 button in the banner) is a full course in the chemistry US middle schools teach in grades 6–8, built on the NGSS standards MS-PS1-1 to 6 (plus particle motion from MS-PS3). Most states' grade 8 science tests are built on these standards. It has 12 units:
+
+1. Lab safety and measurement
+2. Matter and its properties
+3. States of matter and the particle model
+4. Atoms
+5. The periodic table
+6. Bonds, compounds and formulas
+7. Chemical reactions
+8. Balancing equations and reaction types
+9. Energy and reaction rates
+10. Mixtures and solutions
+11. Acids, bases and pH
+12. Chemistry in our world
+
+Each unit has:
+
+- **Lessons:** 3–4 short ones.
+- **Must know for the test:** the key points.
+- **Key equations:** each one balanced.
+- **Labs:** 🏠 kitchen-safe ones to try at home with an adult, or 🏫 school-lab-only ones.
+- **Common mistakes:** each with its correction.
+- **Study cards:** tap to flip.
+- **A mind map.**
+- **A 10-question unit test:** exam-style multiple choice, at least 3 of them built on a story or a data table.
+
+A unit is **done** when every lesson is read and the unit test scores 80% or more. The **final test** takes 2 questions from each unit (24 in all); 80% or more says "Ready for your test". The course home has a 14-week plan: at 2–3 hours a week, one unit a week, then two weeks of review and the final test.
+
+How it connects to the rest of the site:
+
+- **Study cards join the same review** as the element cards, spaced out along the Ebbinghaus curve. They are made from the key points, equations, labs and mistakes. A card is added the first time it is flipped.
+- **Course progress syncs** with sign-in and the progress code, like everything else in My progress:
+  - lessons read (`course.uN.rI`)
+  - best unit test (`course.uN.test`)
+  - best final test (`course.final`)
+- **The periodic table and the course link both ways.** Element cards show "In the chemistry course" links. Units link to their elements on the table. My progress shows how many units are done.
+
+The content is in `js/course/<language>/u1.js` … `u12.js` and `about.js`, as strict JSON, one file per unit. `js/course/units.js` lists the units (emoji, standards, elements, lesson count). `tests/check_data.py` checks every unit, including:
+
+- the counts and the 260-word lesson limit;
+- only `<b> <i> <sub> <sup>` markup;
+- no "all of the above" options;
+- that every equation **balances** and uses real element symbols;
+- that each translation has the same shape as the English.
+
+The page logic is in `js/course.js` (tested in `tests/test-course.js`) and `js/course-page.js`.
+
+**Languages:** `window.COURSE_LANGS` in `js/course/units.js` lists the languages the course is finished in. Other languages show the English course with a note saying a translation is coming. To add one:
+
+1. Copy `js/course/en/` to `js/course/<code>/` and translate every text field. Formulas and the `answer` and `kind` fields stay English.
+2. Translate the `course.*` and `unit.*` keys in `js/i18n/<code>/ui.js`.
+3. Append the code to `COURSE_LANGS`. The checks then require every file and key in that language.
 
 ## My progress, review and sign-in
 
@@ -268,6 +323,8 @@ js/data/                 element facts and quiz statements
 js/table.js              grid layout, search, filters, safe storage
 js/quiz.js               quiz questions, scoring, pop-quiz timing
 js/app.js                connects everything to the page
+course.html              the middle-school chemistry course
+js/course.js, js/course-page.js, js/course/   course logic, page and content (one file per unit per language)
 tests/                   data checks + browser logic tests
 scripts/                 test.sh, screenshot.sh
 docs/superpowers/plans/  the build plan and its five review passes
