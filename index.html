@@ -5,24 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="A fun, interactive periodic table: all 118 elements with fun facts, photos, who discovered them, what they do, lessons and quizzes. Built by Jared Yue.">
   <meta name="theme-color" content="#17215C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Element Explorers: the periodic table with stories">
+  <meta property="og:description" content="All 118 elements with fun facts, photos, lessons and quizzes, in English, 中文, Español and Français. Built by Jared Yue.">
+  <meta property="og:url" content="https://hobbymanyp.github.io/jared-chemistry/">
+  <meta property="og:image" content="https://hobbymanyp.github.io/jared-chemistry/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hobbymanyp.github.io/jared-chemistry/assets/social-card.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Element Explorers">
   <title>Element Explorers: the periodic table with stories</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFE38A'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%2317215C'>EE</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612191742">
+  <link rel="stylesheet" href="css/styles.css?v=202612191746">
 </head>
 <body>
   <a class="skip" href="#ptable" data-i18n="skip">Skip to the table</a>
 
-  <header class="top">
-    <div class="brand">
-      <div class="title-row">
-        <h1 data-i18n="title">Element Explorers</h1>
-        <span class="maker" data-i18n="maker">Built by Jared Yue</span>
-      </div>
+  <header class="banner">
+    <div class="banner-text">
+      <h1 data-i18n="title">Element Explorers</h1>
+      <span class="maker" data-i18n="maker">Built by Jared Yue</span>
       <p class="tagline" id="tagline">118 elements, 118 weird stories. Hover over one to hear its secret.</p>
     </div>
+    <svg class="banner-art" viewBox="0 0 640 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#FFC93C" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="#FFC93C" stop-opacity="0"/>
+        </radialGradient>
+        <path id="spark" d="M0 -11 C1.6 -2.4 2.4 -1.6 11 0 C2.4 1.6 1.6 2.4 0 11 C-1.6 2.4 -2.4 1.6 -11 0 C-2.4 -1.6 -1.6 -2.4 0 -11 Z"/>
+      </defs>
+      <circle cx="420" cy="140" r="170" fill="url(#flameGlow)"/>
+      <!-- the explorer's trail -->
+      <path class="trail" d="M-10 292 C 20 270, 40 250, 72 236 S 150 160, 184 172 S 268 236, 304 222 S 380 130, 414 142 S 520 70, 552 72"
+            fill="none" stroke="#FFC93C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <!-- compass -->
+      <g transform="translate(318 56)">
+        <circle r="27" fill="#222E78" stroke="#F4F2FF" stroke-width="3"/>
+        <circle r="20" fill="none" stroke="#F4F2FF" stroke-opacity="0.35" stroke-width="1.5"/>
+        <g class="needle"><path d="M0 -19 L6 0 L0 19 L-6 0 Z" fill="#F4F2FF"/><path d="M0 -19 L6 0 L-6 0 Z" fill="#FF7A93"/></g>
+        <circle r="3" fill="#17215C"/>
+      </g>
+      <!-- element tiles along the trail -->
+      <g transform="translate(72 236) rotate(-10)">
+        <rect x="-34" y="-34" width="68" height="74" rx="11" fill="#0E1640" opacity="0.45" transform="translate(5 6)"/>
+        <rect x="-34" y="-37" width="68" height="74" rx="11" fill="#8ED8F8"/>
+        <text x="-25" y="-20" class="bn-num">1</text><text y="14" class="bn-sym">H</text>
+      </g>
+      <g transform="translate(184 172) rotate(8)">
+        <rect x="-34" y="-34" width="68" height="74" rx="11" fill="#0E1640" opacity="0.45" transform="translate(5 6)"/>
+        <rect x="-34" y="-37" width="68" height="74" rx="11" fill="#FF9E9E"/>
+        <text x="-25" y="-20" class="bn-num">11</text><text y="14" class="bn-sym">Na</text>
+      </g>
+      <g transform="translate(304 222) rotate(-5)">
+        <rect x="-34" y="-34" width="68" height="74" rx="11" fill="#0E1640" opacity="0.45" transform="translate(5 6)"/>
+        <rect x="-34" y="-37" width="68" height="74" rx="11" fill="#FFE38A"/>
+        <text x="-25" y="-20" class="bn-num">26</text><text y="14" class="bn-sym">Fe</text>
+      </g>
+      <g transform="translate(414 142) rotate(6)">
+        <rect x="-34" y="-34" width="68" height="74" rx="11" fill="#0E1640" opacity="0.45" transform="translate(5 6)"/>
+        <rect x="-34" y="-37" width="68" height="74" rx="11" fill="#FFE38A"/>
+        <text x="-25" y="-20" class="bn-num">79</text><text y="14" class="bn-sym">Au</text>
+      </g>
+      <g transform="translate(552 72) rotate(-8)">
+        <rect x="-34" y="-34" width="68" height="74" rx="11" fill="#0E1640" opacity="0.45" transform="translate(5 6)"/>
+        <rect x="-34" y="-37" width="68" height="74" rx="11" fill="#D3A9FF"/>
+        <text x="-25" y="-20" class="bn-num">2</text><text y="14" class="bn-sym">He</text>
+        <!-- the flag planted at the end of the trail -->
+        <line x1="20" y1="-37" x2="20" y2="-82" stroke="#F4F2FF" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="flag" d="M21 -82 L52 -72 L21 -62 Z" fill="#FF7A93"/>
+      </g>
+      <!-- magnifying glass examining the gold tile -->
+      <g transform="translate(416 154)">
+        <line x1="32" y1="32" x2="64" y2="64" stroke="#FFC93C" stroke-width="13" stroke-linecap="round"/>
+        <circle r="44" fill="#F4F2FF" fill-opacity="0.07" stroke="#F4F2FF" stroke-width="7"/>
+        <path d="M-33 -18 A38 38 0 0 1 -18 -33" fill="none" stroke="#F4F2FF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+      </g>
+      <!-- an atom -->
+      <g transform="translate(584 222)">
+        <g class="orbits" fill="none" stroke="#F4F2FF" stroke-opacity="0.75" stroke-width="2.5">
+          <ellipse rx="46" ry="15"/><ellipse rx="46" ry="15" transform="rotate(60)"/><ellipse rx="46" ry="15" transform="rotate(120)"/>
+        </g>
+        <g class="electrons"><circle cx="46" r="4.5" fill="#FFC93C"/><circle cx="-23" cy="40" r="4.5" fill="#FFC93C"/><circle cx="-23" cy="-40" r="4.5" fill="#FFC93C"/></g>
+        <circle r="10" fill="#FF7A93"/>
+      </g>
+      <!-- sparkles -->
+      <use href="#spark" x="120" y="74" fill="#FFC93C"/>
+      <use href="#spark" x="246" y="118" fill="#F4F2FF" transform="scale(1)" opacity="0.8"/>
+      <use href="#spark" x="488" y="262" fill="#FFC93C"/>
+      <use href="#spark" x="616" y="132" fill="#F4F2FF" opacity="0.8"/>
+      <use href="#spark" x="40" y="128" fill="#8ED8F8" opacity="0.9"/>
+    </svg>
+  </header>
+
+  <div class="top">
     <div class="tools">
       <label class="search">
         <span class="visually-hidden" data-i18n="search.label">Search elements by name, symbol or number</span>
@@ -37,7 +118,7 @@
         <select id="lang"></select>
       </label>
     </div>
-  </header>
+  </div>
 
   <nav class="filters" aria-label="Fun filters" data-i18n-attr="aria-label:filters.aria">
     <span class="filters-label" data-i18n="filters.label">Find elements that…</span>
@@ -196,17 +277,17 @@
 
   <div id="burst" class="burst" aria-hidden="true"></div>
 
-  <script>window.APP_VERSION = "202612191742";</script>
-  <script src="js/data/elements-1.js?v=202612191742"></script>
-  <script src="js/data/elements-2.js?v=202612191742"></script>
-  <script src="js/data/elements-3.js?v=202612191742"></script>
-  <script src="js/data/quiz-bank.js?v=202612191742"></script>
-  <script src="js/data/images.js?v=202612191742"></script>
-  <script src="js/i18n.js?v=202612191742"></script>
-  <script src="js/i18n/en.js?v=202612191742"></script>
-  <script src="js/table.js?v=202612191742"></script>
-  <script src="js/learn.js?v=202612191742"></script>
-  <script src="js/quiz.js?v=202612191742"></script>
-  <script src="js/app.js?v=202612191742"></script>
+  <script>window.APP_VERSION = "202612191746";</script>
+  <script src="js/data/elements-1.js?v=202612191746"></script>
+  <script src="js/data/elements-2.js?v=202612191746"></script>
+  <script src="js/data/elements-3.js?v=202612191746"></script>
+  <script src="js/data/quiz-bank.js?v=202612191746"></script>
+  <script src="js/data/images.js?v=202612191746"></script>
+  <script src="js/i18n.js?v=202612191746"></script>
+  <script src="js/i18n/en.js?v=202612191746"></script>
+  <script src="js/table.js?v=202612191746"></script>
+  <script src="js/learn.js?v=202612191746"></script>
+  <script src="js/quiz.js?v=202612191746"></script>
+  <script src="js/app.js?v=202612191746"></script>
 </body>
 </html>

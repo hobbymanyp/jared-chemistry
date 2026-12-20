@@ -1,5 +1,7 @@
 # Element Explorers
 
+![Element Explorers banner: element tiles along an explorer’s trail](assets/social-card.png)
+
 A fun, interactive periodic table for curious kids (and grown-ups). All 118 elements, each with:
 
 - its atomic number, symbol, name and atomic weight
@@ -98,6 +100,10 @@ To add a language (Japanese or Russian were planned and skipped for now), copy `
 - **Color by:** recolor the table by family, by solid/liquid/gas at room temperature, or by metal/nonmetal/metalloid.
 - **Time machine:** slide back through history to see which elements people knew about in a given year.
 - **Quiz levels:** 🧭 Explorer (grade 4 and up: fun facts, symbols, discoveries) and 🔬 Scientist (middle school: protons, periods and groups, metals, states of matter).
+
+## Banner and share picture
+
+The banner at the top of the page is drawn in code (an SVG inside `index.html`), with the title as real text so it changes with the language. `assets/social-card.png` is the picture apps show when the link is shared, and `assets/icon-180.png` is the iPhone home-screen icon. After changing the banner, run `python3 scripts/make-social-card.py` to redraw both.
 
 ## Share a single element
 
